@@ -6,7 +6,7 @@ status: draft
 created: 2026-12-08
 updated: 2026-12-08
 sources: ["[[raw/sources/SRC-004-robotelos-glossary-docs-architecture-readme-md-2026-12-08]]"]
-related: []
+related: ["[[BB-003-harness]]"]
 tags: [domain-term]
 aliases: []
 translations: {}

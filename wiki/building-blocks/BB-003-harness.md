@@ -6,7 +6,7 @@ status: draft
 created: 2026-12-08
 updated: 2026-12-08
 sources: ["[[raw/sources/SRC-002-robotelos-adrs-and-adr-index-2026-12-08]]"]
-related: []
+related: ["[[DT-015-harness]]"]
 tags: [building-block]
 parent: "[[CTX-001-robotelos-platform-scope]]"
 drivers: ["[[QR-001-accepted-work-survives-restarts-and-lost-clients]]"]

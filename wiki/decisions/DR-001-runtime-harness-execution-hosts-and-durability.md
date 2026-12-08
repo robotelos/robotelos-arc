@@ -40,4 +40,4 @@ Runtime, Harness, execution hosts; the durability part is superseded by 0002.
 
 ## More Information
 
-Status line of the ADR: Accepted direction. Partly superseded by [ADR 0002](0002-engine-owned-progression-and-operation-ledger.md): the Harness no longer owns durable progression, and the durability records merge into one Operation ledger. The choice of a durable engine, left open here, was settled by ADR 0002: no external durable engine is adopted. Everything else here stands.
+Status line of the ADR: Accepted direction. Partly superseded by [ADR 0002](https://github.com/robotelos/robotelos/blob/main/docs/adr/0002-engine-owned-progression-and-operation-ledger.md): the Harness no longer owns durable progression, and the durability records merge into one Operation ledger. The choice of a durable engine, left open here, was settled by ADR 0002: no external durable engine is adopted. Everything else here stands.

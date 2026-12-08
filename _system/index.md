@@ -179,11 +179,56 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[BB-002-data-plane]] Data plane
 - [[BB-003-harness]] Harness
 - [[BB-004-fleet-agent]] Fleet agent
-- [[BB-005-operator]] Operator
+- [[BB-005-kubernetes-operator]] Kubernetes operator
 - [[BB-006-web-ui]] Web UI
 - [[BB-007-cli]] CLI
 - [[BB-008-mcp-server]] MCP server
 - [[BB-009-voice-gateway]] Voice gateway
+- [[BB-010-resource-management]] Resource management
+- [[BB-011-release-compiler]] Release compiler
+- [[BB-012-rollouts-and-environments]] Rollouts and environments
+- [[BB-013-fleet-sync]] Fleet sync
+- [[BB-014-release-store]] Release store
+- [[BB-015-gateway-role]] Gateway role
+- [[BB-016-engine-role]] Engine role
+- [[BB-017-execution-providers]] Execution providers
+- [[BB-018-goal-manager]] Goal Manager
+- [[BB-019-task-planner]] Task Planner
+- [[BB-020-behavior-tree]] Behavior Tree
+- [[BB-021-semantic-capability-layer]] Semantic Capability Layer
+- [[BB-022-react-step-executor]] ReAct step executor
+
+## Runtime scenarios
+
+- [[RS-001-publish-and-roll-out-a-release]] Publish and roll out a release
+- [[RS-002-carry-out-a-goal-task-turn]] Carry out a goal_task turn
+- [[RS-003-recover-an-operation-after-a-crash]] Recover an Operation after a crash
+- [[RS-004-attach-a-second-client-to-a-running-conversation]] Attach a second client to a running conversation
+
+## Deployment nodes
+
+- [[DN-001-kubernetes-cluster]] Kubernetes cluster
+- [[DN-002-identity-provider]] Identity provider
+- [[DN-003-secret-store]] Secret store
+- [[DN-004-control-database]] Control database
+- [[DN-005-data-database]] Data database
+- [[DN-006-control-plane-pod]] Control plane pod
+- [[DN-007-web-ui-pod]] Web UI pod
+- [[DN-008-mcp-server-pod]] MCP server pod
+- [[DN-009-fleet-agent-pod]] Fleet agent pod
+- [[DN-010-operator-pod]] Operator pod
+- [[DN-011-gateway-pod]] Gateway pod
+- [[DN-012-engine-pod]] Engine pod
+
+## Crosscutting concepts
+
+- [[CC-001-tenant-isolation-with-row-level-security]] Tenant isolation with row-level security
+- [[CC-002-the-engine-is-the-credential-broker]] The engine is the credential broker
+- [[CC-003-durable-progress-through-the-operation-ledger]] Durable progress through the Operation ledger
+- [[CC-004-observability-without-payloads]] Observability without payloads
+- [[CC-005-one-operation-every-surface]] One operation, every surface
+- [[CC-006-run-time-configuration-from-the-pinned-release-r-dyn]] Run-time configuration from the pinned release (R-DYN)
+- [[CC-007-verification-gates-and-fault-injection]] Verification gates and fault injection
 
 ## Decisions
 
@@ -240,3 +285,4 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-002-robotelos-adrs-and-adr-index-2026-12-08]] Robotelos ADRs and ADR index (2026-12-08)
 - [[SRC-003-robotelos-open-github-issues-2026-12-08]] Robotelos open GitHub issues (2026-12-08)
 - [[SRC-004-robotelos-glossary-docs-architecture-readme-md-2026-12-08]] Robotelos glossary (docs/architecture/README.md, 2026-12-08)
+- [[SRC-005-robotelos-target-architecture-deployment-charts-and-binaries]] Robotelos target architecture, deployment charts and binaries (2026-12-08)

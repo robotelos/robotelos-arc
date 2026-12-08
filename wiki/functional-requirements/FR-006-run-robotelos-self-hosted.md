@@ -11,7 +11,7 @@ tags: [functional-requirement]
 stereotype: agile
 level: epic
 parent: []
-building-blocks: ["[[BB-004-fleet-agent]]", "[[BB-005-operator]]"]
+building-blocks: ["[[BB-004-fleet-agent]]", "[[BB-005-kubernetes-operator]]"]
 priority: Should
 lane: backbone
 order:

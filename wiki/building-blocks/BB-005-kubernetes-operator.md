@@ -1,7 +1,7 @@
 ---
 id: BB-005
 type: building-block
-title: Operator
+title: Kubernetes operator
 status: draft
 created: 2026-12-08
 updated: 2026-12-08
@@ -17,7 +17,7 @@ state: current
 superseded-by:
 ---
 
-# Operator
+# Kubernetes operator
 
 > follows [[arc42]] (section 5, black box)
 
