@@ -91,7 +91,7 @@ The Robotelos logo and colours live in [`brand/`](brand/). The
 
 ## Licence
 
-The Robotelos content in `wiki/`, `raw/` and `brand/` belongs to the Robotelos
-project; this repository has no licence file for it yet. The Systems42 method
-files (templates, metamodel, anchors, workflows, skills, docs) are CC BY-SA 4.0;
-see [ABOUT-SYSTEMS42.md](ABOUT-SYSTEMS42.md).
+The Robotelos content (`wiki/`, `raw/`, `brand/`, `custom/` and this README) is
+licensed under [Apache-2.0](LICENSE), like robotelos itself. The Systems42 method
+files (`_system/`, `docs/`, `.agents/skills/`, `AGENTS.md`) keep their own licence,
+CC BY-SA 4.0; see [ABOUT-SYSTEMS42.md](ABOUT-SYSTEMS42.md).
