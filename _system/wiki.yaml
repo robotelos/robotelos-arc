@@ -2,7 +2,7 @@
 #
 # The dashboard reads this file live; edit it and refresh the browser.
 system_name: "Robotelos"  # the system whose requirements this vault holds
-tagline: "Durable agent platform: goals, tasks, effects and conversations"  # one line, shown under the name in the dashboard hero
+tagline: "Engineering purposeful autonomy"  # one line, shown under the name in the dashboard hero
 # about: docs/<folder>/README.md  # optional: a page under docs/ shown at /about (hero mark + link)
 # about_label: ""                  # optional: link text and page title; empty → "About <system_name>"
 # default_stereotypes: {functional-requirement: agile}  # optional: the stereotype new pages get, per type (FR-004)
