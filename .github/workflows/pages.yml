@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: MIT
+# Publishes this wiki as a read-only static dashboard on GitHub Pages.
+#
+# It uses the static export of the Systems42 dashboard (site/build.py in
+# systems42-org/systems42-dashboard), pinned to `dashboard_version` in
+# _system/wiki.yaml, and serves only its /demo/ part, rewritten to this
+# repository's Pages path (https://<owner>.github.io/<repo>/).
+#
+# Repository setup: Settings -> Pages -> Source: GitHub Actions.
+# On GitHub Free, Pages needs a public repository; on a paid plan the site of a
+# private repository is still public unless access control is available.
+name: pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout wiki
+        uses: actions/checkout@v5
+        with:
+          path: wiki-repo
+
+      - name: Read dashboard version
+        id: version
+        run: |
+          v=$(sed -nE 's/^dashboard_version: *"?([0-9][^" #]*)"?.*/\1/p' wiki-repo/_system/wiki.yaml)
+          test -n "$v"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout Systems42 dashboard v${{ steps.version.outputs.version }}
+        uses: actions/checkout@v5
+        with:
+          repository: systems42-org/systems42-dashboard
+          ref: v${{ steps.version.outputs.version }}
+          path: dashboard
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Build static export
+        run: |
+          python -m pip install -q -r dashboard/_system/apps/dashboard/requirements.txt
+          python dashboard/site/build.py --repo "$PWD/dashboard" --demo-wiki "$PWD/wiki-repo" --out "$PWD/_site"
+
+      - name: Rewrite paths for the Pages subpath
+        env:
+          PREFIX: /${{ github.event.repository.name }}
+        run: |
+          mv _site/demo public
+          grep -rlE '/demo|href="/(docs|downloads)?/"' public | xargs -r sed -i -E \
+            -e "s#([\"'])/demo/#\1${PREFIX}/#g" \
+            -e "s#([\"'])/demo([\"'])#\1${PREFIX}/\2#g" \
+            -e "s#href=\"/\"#href=\"${PREFIX}/\"#g" \
+            -e "s#href=\"/(docs|downloads)/\"#href=\"https://dashboard.systems42.org/\1/\"#g"
+          if grep -rqE "[\"']/demo[/\"']" public; then echo "unrewritten /demo links left"; exit 1; fi
+
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
