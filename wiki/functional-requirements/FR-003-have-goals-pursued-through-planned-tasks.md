@@ -15,7 +15,7 @@ building-blocks: ["[[BB-002-data-plane]]"]
 priority: Must
 lane: backbone
 order:
-goal: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
+goal: ["[[GOAL-007-planner-quality-proven-with-small-models]]"]
 delivery:
 delivery-checked:
 ---

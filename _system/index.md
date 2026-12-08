@@ -29,6 +29,12 @@ every capture (`_system/workflows/capture.md`, step 7).
 ## Goals
 
 - [[GOAL-001-durable-recoverable-agents-that-people-talk-to]] Vision: durable, recoverable agents that people talk to
+- [[GOAL-002-no-accepted-work-lost-no-effect-duplicated]] No accepted work lost, no effect duplicated
+- [[GOAL-003-continue-any-conversation-on-any-client]] Continue any conversation on any client
+- [[GOAL-004-tenants-never-see-each-other]] Tenants never see each other
+- [[GOAL-005-install-and-run-fully-self-hosted]] Install and run fully self-hosted
+- [[GOAL-006-voice-conversations-as-reliable-as-text]] Voice conversations as reliable as text
+- [[GOAL-007-planner-quality-proven-with-small-models]] Planner quality proven with small models
 
 ## Stakeholders
 
@@ -155,6 +161,20 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[QR-003-tenant-isolation]] Tenant isolation
 - [[QR-004-the-model-cannot-grant-authority]] The model cannot grant authority
 - [[QR-005-executions-are-pinned-to-an-immutable-release]] Executions are pinned to an immutable release
+- [[QR-006-control-api-stays-responsive-under-load]] Control API stays responsive under load
+- [[QR-007-control-api-recovers-from-database-and-restart-faults]] Control API recovers from database and restart faults
+- [[QR-008-a-command-is-applied-at-most-once]] A command is applied at most once
+- [[QR-009-exactly-one-reply-per-turn]] Exactly one reply per turn
+- [[QR-010-voice-turns-answer-quickly]] Voice turns answer quickly
+- [[QR-011-barge-in-stops-the-agent-at-once]] Barge-in stops the agent at once
+- [[QR-012-speech-is-understood-correctly]] Speech is understood correctly
+- [[QR-013-one-noisy-principal-does-not-starve-others]] One noisy principal does not starve others
+- [[QR-014-no-secrets-or-payloads-in-telemetry]] No secrets or payloads in telemetry
+- [[QR-015-an-approval-request-expires]] An approval request expires
+- [[QR-016-fleet-sync-survives-network-and-pod-faults]] Fleet sync survives network and pod faults
+- [[QR-017-delivery-performance-does-not-regress]] Delivery performance does not regress
+- [[QR-018-clarify-at-most-twice-then-hand-off]] Clarify at most twice, then hand off
+- [[QR-019-a-rollout-needs-no-redeployment]] A rollout needs no redeployment
 
 ## Constraints
 
@@ -296,3 +316,4 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-003-robotelos-open-github-issues-2026-12-08]] Robotelos open GitHub issues (2026-12-08)
 - [[SRC-004-robotelos-glossary-docs-architecture-readme-md-2026-12-08]] Robotelos glossary (docs/architecture/README.md, 2026-12-08)
 - [[SRC-005-robotelos-target-architecture-deployment-charts-and-binaries]] Robotelos target architecture, deployment charts and binaries (2026-12-08)
+- [[SRC-006-robotelos-quality-documents-2026-12-08]] Robotelos quality documents (2026-12-08)

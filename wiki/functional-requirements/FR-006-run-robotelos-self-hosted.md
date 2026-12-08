@@ -15,7 +15,7 @@ building-blocks: ["[[BB-004-fleet-agent]]", "[[BB-005-kubernetes-operator]]"]
 priority: Should
 lane: backbone
 order:
-goal: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
+goal: ["[[GOAL-005-install-and-run-fully-self-hosted]]"]
 delivery:
 delivery-checked:
 ---

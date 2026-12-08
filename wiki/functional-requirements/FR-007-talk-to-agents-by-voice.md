@@ -15,7 +15,7 @@ building-blocks: ["[[BB-009-voice-gateway]]"]
 priority: Should
 lane: backbone
 order:
-goal: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
+goal: ["[[GOAL-006-voice-conversations-as-reliable-as-text]]"]
 delivery:
 delivery-checked:
 ---
