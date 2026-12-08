@@ -5,7 +5,7 @@ title: Task
 status: draft
 created: 2026-12-08
 updated: 2026-12-08
-sources: []
+sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]"]
 related: ["[[DT-001-agentexecution]]", "[[DT-002-effect]]"]
 tags: [domain-term]
 aliases: []
