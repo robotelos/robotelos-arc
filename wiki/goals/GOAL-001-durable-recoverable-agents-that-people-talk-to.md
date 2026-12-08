@@ -6,7 +6,7 @@ status: draft
 created: 2026-12-08
 updated: 2026-12-08
 sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]"]
-related: ["[[STK-001-core-maintainer]]", "[[DT-001-agentexecution]]", "[[DT-002-effect]]", "[[DT-003-task]]"]
+related: ["[[STK-001-core-maintainer]]", "[[DT-001-run]]", "[[DT-002-effect]]", "[[DT-003-task]]"]
 tags: [goal]
 stereotype: vision
 beneficiary: ["[[STK-001-core-maintainer]]"]

@@ -5,7 +5,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Domain terms
 
-- [[DT-001-agentexecution]] AgentExecution (contested: Run)
+- [[DT-001-run]] Run (alias AgentExecution)
 - [[DT-002-effect]] Effect
 - [[DT-003-task]] Task
 - [[DT-004-goal]] Goal
@@ -51,7 +51,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[CON-003-self-hostable-with-no-vendor-operated-service-in-the-path]] Self-hostable with no vendor-operated service in the path
 - [[CON-004-projections-never-become-command-authority]] Projections never become command authority
 - [[CON-005-adapters-never-redefine-domain-state]] Adapters never redefine domain state
-- [[CON-006-go-control-plane-and-data-plane-on-postgresql]] Go control plane and data plane on PostgreSQL
+- [[CON-006-go-control-plane-and-data-plane-on-postgresql]] Go control plane and data plane with separate PostgreSQL databases
 
 ## Resources
 

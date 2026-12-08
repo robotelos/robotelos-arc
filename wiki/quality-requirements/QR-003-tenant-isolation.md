@@ -25,7 +25,7 @@ testable: false
 - **Response.** Tenant identity comes from authenticated server context; row security denies access to another tenant's rows.
 - **Measure.** Proposed: 0 cross-tenant rows readable in the row-security test suite.
 
-> [!assumption] The measure is proposed by the agent; the PRD (PRD invariant 8.) states the rule without a threshold.
+> [!note] The measure is a draft, proposed by the agent and kept as such by the core maintainer ([[raw/sources/SRC-001-robotelos-prd-2026-12-02]], closing round Q3); set `testable: true` once a test suite checks it. The PRD states the rule without a threshold.
 
 **Applies to.** No FRs captured yet.
 **Tensions.** None captured yet.

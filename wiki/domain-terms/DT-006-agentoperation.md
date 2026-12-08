@@ -21,4 +21,4 @@ stereotype:
 
 **In context.** PRD invariant 1 names it; the code calls it Operation (`robotelos_engine_operations`).
 
-**Distinguish from.** [[DT-002-effect]], which is the outcome of a capability Operation, and [[DT-001-agentexecution]], which contains it.
+**Distinguish from.** [[DT-002-effect]], which is the outcome of a capability Operation, and [[DT-001-run]], which contains it.

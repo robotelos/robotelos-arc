@@ -25,7 +25,7 @@ testable: false
 - **Response.** The effect keeps its idempotency identity, is reconciled, and stays UNKNOWN until reconciled; it is never retried as a fresh create nor reported as a failure.
 - **Measure.** Proposed: 0 duplicate effects and 0 UNKNOWN outcomes reported as success or failure in the fault-injection suite.
 
-> [!assumption] The measure is proposed by the agent; the PRD (PRD invariant 6.) states the rule without a threshold.
+> [!note] The measure is a draft, proposed by the agent and kept as such by the core maintainer ([[raw/sources/SRC-001-robotelos-prd-2026-12-02]], closing round Q3); set `testable: true` once a test suite checks it. The PRD states the rule without a threshold.
 
 **Applies to.** No FRs captured yet.
 **Tensions.** None captured yet.
