@@ -5,7 +5,7 @@ must do and how it is built**, in a form you can read without opening the code.
 Robotelos is an open-source platform for durable, recoverable AI agents that people
 talk to on any channel, text or voice.
 
-**Browse it:** [robotelos.github.io/robotelos-arc](https://robotelos.github.io/robotelos-arc/)
+**Browse it:** [arc.robotelos.dev](https://arc.robotelos.dev/)
 (rebuilt on every push to `main`).
 
 ## Where to start
