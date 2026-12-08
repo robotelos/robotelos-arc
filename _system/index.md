@@ -12,6 +12,19 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[DT-005-conversation]] Conversation
 - [[DT-006-agentoperation]] AgentOperation
 - [[DT-007-taskresult]] TaskResult
+- [[DT-008-strategy]] Strategy
+- [[DT-009-capability]] Capability
+- [[DT-010-skill]] Skill
+- [[DT-011-tool]] Tool
+- [[DT-012-release]] Release
+- [[DT-013-rollout]] Rollout
+- [[DT-014-engine]] Engine
+- [[DT-015-harness]] Harness
+- [[DT-016-harness-message-set]] Harness message set
+- [[DT-017-execution-provider]] Execution Provider
+- [[DT-018-sandbox-provider]] Sandbox Provider
+- [[DT-019-control-plane-and-data-plane]] Control plane and data plane
+- [[DT-020-mcp-and-mcop]] MCP and MCoP
 
 ## Goals
 
@@ -35,6 +48,105 @@ every capture (`_system/workflows/capture.md`, step 7).
 ## Diagrams
 
 ## Functional requirements
+
+- [[FR-001-manage-agents-and-releases-declaratively]] Manage agents and releases declaratively
+- [[FR-002-converse-with-agents-from-any-client]] Converse with agents from any client
+- [[FR-003-have-goals-pursued-through-planned-tasks]] Have goals pursued through planned tasks
+- [[FR-004-execute-work-durably-with-safe-effects]] Execute work durably with safe effects
+- [[FR-005-isolate-tenants-and-authorize-every-access]] Isolate tenants and authorize every access
+- [[FR-006-run-robotelos-self-hosted]] Run Robotelos self-hosted
+- [[FR-007-talk-to-agents-by-voice]] Talk to agents by voice
+- [[FR-008-manage-secrets-and-credentials-safely]] Manage secrets and credentials safely
+- [[FR-009-work-and-inspect-in-the-web-console]] Work and inspect in the web console
+- [[FR-010-script-the-platform-from-the-cli]] Script the platform from the CLI
+- [[FR-011-keep-the-platform-verifiably-correct]] Keep the platform verifiably correct
+- [[FR-012-publish-an-immutable-release-and-pin-it-to-new-work]] Publish an immutable release and pin it to new work
+- [[FR-013-roll-out-promote-pause-and-roll-back-a-release-by-cohort]] Roll out, promote, pause and roll back a release by cohort
+- [[FR-014-attach-a-client-to-a-running-conversation-with-snapshot-and]] Attach a client to a running conversation with snapshot and replay
+- [[FR-015-send-idempotent-version-checked-commands-from-several-client]] Send idempotent, version-checked commands from several clients
+- [[FR-016-see-progress-and-approvals-without-private-model-data]] See progress and approvals without private model data
+- [[FR-017-activate-a-goal-only-by-an-authorized-decision]] Activate a goal only by an authorized decision
+- [[FR-018-decompose-a-goal-into-tasks-and-delegate-within-an-attenuate]] Decompose a goal into tasks and delegate within an attenuated grant
+- [[FR-019-approve-the-exact-effect-before-it-happens]] Approve the exact effect before it happens
+- [[FR-020-resume-accepted-work-after-a-process-restart]] Resume accepted work after a process restart
+- [[FR-021-reconcile-an-ambiguous-effect-instead-of-retrying-it]] Reconcile an ambiguous effect instead of retrying it
+- [[FR-022-deny-cross-tenant-reads-writes-replay-and-subscriptions]] Deny cross-tenant reads, writes, replay and subscriptions
+- [[FR-023-install-on-own-postgresql-identity-provider-secret-store-and]] Install on own PostgreSQL, identity provider, secret store and cluster
+- [[FR-024-an-open-question-is-told-even-when-its-report-cannot-be-writ]] An open question is told even when its report cannot be written
+- [[FR-025-a-reply-that-asks-for-a-value-names-the-values-already-kept]] A reply that asks for a value names the values already kept
+- [[FR-026-an-answer-s-time-is-taken-only-when-the-answer-s-words-show]] An answer's time is taken only when the answer's words show it
+- [[FR-027-a-day-given-in-one-message-and-a-time-in-another-make-one-re]] A day given in one message and a time in another make one reminder
+- [[FR-028-a-person-s-correction-of-a-value-already-given-is-taken-not]] A person's correction of a value already given is taken, not dropped
+- [[FR-029-failed-fallback-runs-are-reported-by-class]] Failed fallback runs are reported by class
+- [[FR-030-the-next-fallback-choice-runs-only-after-a-refusal-with-evid]] The next fallback choice runs only after a refusal with evidence
+- [[FR-031-the-first-choice-of-a-fallback-is-the-one-the-person-named-f]] The first choice of a fallback is the one the person named first
+- [[FR-032-four-step-and-longer-plans-are-measured-before-the-step-limi]] Four-step and longer plans are measured before the step limit is raised
+- [[FR-033-a-refused-step-stops-only-the-steps-that-depend-on-it]] A refused step stops only the steps that depend on it
+- [[FR-034-next-improvements-task-list]] Next improvements (task list)
+- [[FR-035-coverage-and-security-scores-show-on-the-readme-and-in-secur]] Coverage and security scores show on the README and in Security
+- [[FR-036-a-repeated-request-in-one-conversation-does-not-create-a-sec]] A repeated request in one conversation does not create a second booking
+- [[FR-037-a-revoked-rollout-can-be-deleted-with-its-history-so-the-age]] A revoked rollout can be deleted with its history, so the agent can be deleted
+- [[FR-038-the-install-test-removes-the-agent-prompt-and-model-it-creat]] The install test removes the agent, prompt and model it creates
+- [[FR-039-codecov-ignores-generated-protobuf-code-so-its-figure-matche]] Codecov ignores generated protobuf code, so its figure matches the gate
+- [[FR-040-local-stack-state-env-file-readiness-and-secret-writes-are-t]] Local stack state, env file, readiness and secret writes are tested without Docker
+- [[FR-041-the-livekit-tone-and-captions-test-runs-in-ci-instead-of-ski]] The LiveKit tone and captions test runs in CI instead of skipping
+- [[FR-042-mock-user-spec-files-keep-every-field-they-carry-and-refuse]] Mock-user spec files keep every field they carry and refuse unknown keys
+- [[FR-043-expected-version-and-force-are-refused-together-before-any-r]] --expected-version and --force are refused together before any request is sent
+- [[FR-044-a-version-conflict-shows-its-reason-and-the-stored-version]] A version conflict shows its reason and the stored version
+- [[FR-045-the-pause-cause-of-a-failed-stop-check-is-named-in-the-repor]] The pause cause of a failed stop check is named in the report
+- [[FR-046-prompt-skill-and-model-forms-show-their-help-text-not-a-raw]] Prompt, skill and model forms show their help text, not a raw key
+- [[FR-047-the-prompt-content-editor-fits-its-card-in-the-create-wizard]] The prompt content editor fits its card in the create wizard
+- [[FR-048-the-playground-offers-the-agents-that-have-a-rollout-in-the]] The playground offers the agents that have a rollout in the chosen environment
+- [[FR-049-the-agent-review-step-shows-the-ai-model-the-agent-will-use]] The agent review step shows the AI model the agent will use
+- [[FR-050-a-placeholder-in-a-prompt-is-filled-in-before-the-model-read]] A placeholder in a prompt is filled in before the model reads it
+- [[FR-051-an-environment-with-no-rollout-lets-a-person-deploy-a-publis]] An environment with no rollout lets a person deploy a published release
+- [[FR-052-a-person-can-store-a-credential-in-a-fleet-through-a-signed]] A person can store a credential in a fleet through a signed single-use grant
+- [[FR-053-a-turn-s-span-carries-the-load-run-id-so-the-run-link-finds]] A turn's span carries the load run id, so the run link finds its store spans
+- [[FR-054-a-number-that-is-not-a-time-must-not-prove-a-time]] A number that is not a time must not prove a time
+- [[FR-055-the-time-check-understands-more-than-english-markers]] The time check understands more than English markers
+- [[FR-056-the-release-robotelos-links-no-server-code-and-dev-up-runs-t]] The release robotelos links no server code, and dev up runs the released servers as child processes
+- [[FR-057-robotelos-load-ships-as-its-own-archive-in-every-release]] Robotelos-load ships as its own archive in every release
+- [[FR-058-harden-robocop-realtime-delivery-recovery-and-backpressure-c]] Harden RoboCoP realtime delivery, recovery and backpressure (Centrifuge-inspired)
+- [[FR-059-add-an-execution-explorer-backed-by-authoritative-execution]] Add an Execution Explorer backed by authoritative execution state
+- [[FR-060-visualize-goal-plans-and-behavior-tree-execution-with-react]] Visualize goal plans and behavior-tree execution with React Flow
+- [[FR-061-build-a-reusable-agent-activity-transcript-and-execution-tim]] Build a reusable agent activity transcript and execution timeline
+- [[FR-062-record-logical-llm-invocations-and-physical-attempts-for-aut]] Record logical LLM invocations and physical attempts for authorized diagnostics
+- [[FR-063-harden-provider-resilience-health-reporting-and-policy-based]] Harden provider resilience, health reporting and policy-based fallback
+- [[FR-064-ship-a-contract-compatible-standalone-interactive-demo]] Ship a contract-compatible standalone interactive demo
+- [[FR-065-expose-execution-artifacts-and-evidence-in-a-secure-workspac]] Expose execution artifacts and evidence in a secure workspace browser
+- [[FR-066-add-operational-dashboards-using-existing-telemetry-and-exec]] Add operational dashboards using existing telemetry and execution projections
+- [[FR-067-compose-a-resizable-conversation-and-execution-workspace]] Compose a resizable conversation and execution workspace
+- [[FR-068-evaluate-node-free-web-console-distribution-and-embedded-go]] Evaluate Node-free web console distribution and embedded Go assets
+- [[FR-069-audit-postgresql-locking-migration-coordination-and-graceful]] Audit PostgreSQL locking, migration coordination and graceful shutdown
+- [[FR-070-evaluate-frontend-compiler-and-tooling-and-strengthen-isolat]] Evaluate frontend compiler and tooling, and strengthen isolated test fixtures
+- [[FR-071-a-fleet-s-own-intake-stores-a-credential-once-for-a-valid-gr]] A fleet's own intake stores a credential once for a valid grant and refuses every replay
+- [[FR-072-a-revoked-fleet-secret-version-stops-resolving-and-its-state]] A revoked fleet secret version stops resolving and its state is visible
+- [[FR-073-a-voice-client-can-record-how-much-of-an-agent-message-was-h]] A voice client can record how much of an agent message was heard
+- [[FR-074-a-message-shows-whether-it-was-interrupted]] A message shows whether it was interrupted
+- [[FR-075-the-gateway-tells-the-journal-what-the-person-heard-when-spe]] The gateway tells the journal what the person heard when speech is cut off
+- [[FR-076-a-spoken-answer-does-not-bind-to-a-choice-the-person-did-not]] A spoken answer does not bind to a choice the person did not hear
+- [[FR-077-an-unheard-choice-is-asked-again-and-the-old-question-is-sup]] An unheard choice is asked again, and the old question is superseded
+- [[FR-078-the-model-is-told-which-replies-were-cut-off]] The model is told which replies were cut off
+- [[FR-079-the-chat-shows-that-a-reply-was-interrupted]] The chat shows that a reply was interrupted
+- [[FR-080-conversation-messages-say-whether-they-were-interrupted]] Conversation messages say whether they were interrupted
+- [[FR-081-the-console-and-the-web-ui-show-an-interrupted-reply]] The console and the web UI show an interrupted reply
+- [[FR-082-a-barge-in-spec-fails-when-the-journal-does-not-say-what-was]] A barge-in spec fails when the journal does not say what was heard
+- [[FR-083-a-spoken-answer-given-before-the-question-was-played-is-not]] A spoken answer given before the question was played is not taken
+- [[FR-084-a-call-is-recorded-only-when-the-caller-process-and-the-star]] A call is recorded only when the caller process and the start request both allow it
+- [[FR-085-a-voice-run-keeps-its-audio-with-one-flag]] A voice run keeps its audio with one flag
+- [[FR-086-a-failed-voice-chain-keeps-its-recordings-for-seven-days]] A failed voice chain keeps its recordings for seven days
+- [[FR-087-gate-q6-passes-on-three-consecutive-main-runs-of-the-voice-c]] Gate Q6 passes on three consecutive main runs of the voice chain
+- [[FR-088-a-postgresql-lock-wait-ends-at-a-set-bound-with-a-lock-timeo]] A PostgreSQL lock wait ends at a set bound with a lock-timeout error
+- [[FR-089-the-accounts-engine-and-gateway-roles-stop-within-a-bound-an]] The accounts, engine and gateway roles stop within a bound and report not ready first
+- [[FR-090-the-owner-decides-what-a-shutdown-does-with-a-cancelled-disp]] The owner decides what a shutdown does with a cancelled dispatch claim
+- [[FR-091-robotelos-delete-removes-a-prompt-model-skill-or-mcp-server]] Robotelos delete removes a prompt, model, skill or MCP server by name
+- [[FR-092-an-agent-file-names-its-model-prompt-personality-skills-and]] An Agent file names its model, prompt, personality, skills and sub-agents
+- [[FR-093-get-agent-writes-an-agent-file-that-apply-reads-unchanged]] Get agent writes an Agent file that apply reads unchanged
+- [[FR-094-a-prompt-or-skill-name-identifies-one-resource-in-its-accoun]] A prompt or skill name identifies one resource in its account
+- [[FR-095-no-named-resource-takes-a-uuid-shaped-name]] No named resource takes a UUID-shaped name
+- [[FR-096-the-two-rounds-scenario-tests-pass-in-the-coverage-check-on]] The two Rounds scenario tests pass in the coverage check on every open PR
+- [[FR-097-a-cancelled-table-can-be-booked-again-with-the-same-request]] A cancelled table can be booked again with the same request
+- [[FR-098-a-real-livekit-test-call-keeps-what-the-agent-said]] A real LiveKit test call keeps what the agent said
 
 ## Quality requirements
 
@@ -71,6 +183,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[BB-006-web-ui]] Web UI
 - [[BB-007-cli]] CLI
 - [[BB-008-mcp-server]] MCP server
+- [[BB-009-voice-gateway]] Voice gateway
 
 ## Decisions
 
@@ -125,3 +238,5 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 - [[SRC-001-robotelos-prd-2026-12-02]] Robotelos PRD (2026-12-02)
 - [[SRC-002-robotelos-adrs-and-adr-index-2026-12-08]] Robotelos ADRs and ADR index (2026-12-08)
+- [[SRC-003-robotelos-open-github-issues-2026-12-08]] Robotelos open GitHub issues (2026-12-08)
+- [[SRC-004-robotelos-glossary-docs-architecture-readme-md-2026-12-08]] Robotelos glossary (docs/architecture/README.md, 2026-12-08)
