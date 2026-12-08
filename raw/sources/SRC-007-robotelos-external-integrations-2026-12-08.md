@@ -18,7 +18,11 @@ ingested-pages: ["[[EIF-001-model-provider]]", "[[EIF-002-mcp-servers]]", "[[EIF
 Extract of the external systems Robotelos talks to, from its configuration variables, integration code and ADRs, at the current main.
 
 ## Closing round
-1. Pending: asked on 2026-12-08.
+1. PostgreSQL inside the boundary or external? → Inside: Robotelos owns its schema and both databases; they stay deployment nodes ([[DN-004-control-database]], [[DN-005-data-database]]).
+2. Channels (WhatsApp, Teams, telephony) as planned interfaces now? → No, add them when a channel gateway exists; [[CTX-001-robotelos-platform-scope]] names them as not built.
+3. Tenant backend for party identity (ADR 0036) now? → No, add it when that slice starts.
+4. Capability providers: one generic page or one per service? → One generic page, [[EIF-006-capability-provider]].
+5. ElevenLabs: planned speech provider or catalog only? → Catalog only until the owner says otherwise ([[EIF-008-speech-provider]]).
 
 ## Decisions while grilling
-- None yet.
+- The owner accepted all five recommendations of the closing round (2026-12-08).

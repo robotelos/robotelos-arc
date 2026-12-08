@@ -21,7 +21,7 @@ flows:
 
 **Purpose.** Turns speech into text and back for voice conversations.
 
-**Flows.** The voice gateway chooses the provider by configuration: LiveKit Inference (default) or Speaches, a local server with OpenAI-compatible endpoints. The control plane reads the list of selectable voices from the ElevenLabs API.
+**Flows.** The voice gateway chooses the provider by configuration: LiveKit Inference (default) or Speaches, a local server with OpenAI-compatible endpoints. The control plane reads the list of selectable voices from the ElevenLabs API; ElevenLabs is a voice catalog only, not a speech provider of the gateway ([[raw/sources/SRC-007-robotelos-external-integrations-2026-12-08]], closing round Q5).
 
 **Belongs to.** [[CTX-001-robotelos-platform-scope]]
 
