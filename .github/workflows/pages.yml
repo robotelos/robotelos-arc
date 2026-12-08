@@ -69,6 +69,18 @@ jobs:
             -e "s#href=\"/(docs|downloads)/\"#href=\"https://dashboard.systems42.org/\1/\"#g"
           if grep -rqE "[\"']/demo[/\"']" public; then echo "unrewritten /demo links left"; exit 1; fi
 
+      - name: Apply the Robotelos colours
+        run: |
+          test -f public/static/style.css
+          if [ -f wiki-repo/brand/theme.css ]; then
+            printf '\n' >> public/static/style.css
+            cat wiki-repo/brand/theme.css >> public/static/style.css
+            # The dashboard writes the block colours of its Mermaid diagrams into
+            # the page (project/architecture.py and friends): blue to violet.
+            grep -rliE '#2f6fb3|#7fc0ff|#e3ecf7' public --include='*.html' | xargs -r sed -i \
+              -e 's/#2f6fb3/#6558D3/gI' -e 's/#7fc0ff/#A5B4FC/gI' -e 's/#e3ecf7/#EEECFC/gI'
+          fi
+
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request'
         with:
