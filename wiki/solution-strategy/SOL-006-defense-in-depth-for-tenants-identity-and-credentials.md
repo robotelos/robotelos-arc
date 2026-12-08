@@ -1,0 +1,27 @@
+---
+id: SOL-006
+type: solution-strategy
+title: Defense in depth for tenants, identity and credentials
+status: draft
+created: 2026-12-08
+updated: 2026-12-08
+sources: ["[[raw/sources/SRC-002-robotelos-adrs-and-adr-index-2026-12-08]]", "[[raw/sources/SRC-005-robotelos-target-architecture-deployment-charts-and-binaries]]"]
+related: []
+tags: [solution-strategy]
+drivers: ["[[QR-003-tenant-isolation]]", "[[QR-004-the-model-cannot-grant-authority]]", "[[CON-003-self-hostable-with-no-vendor-operated-service-in-the-path]]"]
+decisions: ["[[DR-025-agent-visibility-addressing-and-tenant-isolation-on-the-data]]", "[[DR-031-delegated-identity-for-engine-calls-to-the-control-api-and-c]]", "[[DR-016-openbao-as-a-portable-secrets-and-key-backend]]", "[[DR-005-secrets-and-credential-encryption-on-aws]]", "[[DR-027-delegated-credentials-for-mcp-servers-broker]]", "[[DR-039-fine-grained-authorization-extend-the-native-model-no-relati]]", "[[DR-040-party-access-to-agents]]"]
+state: current
+superseded-by:
+---
+
+# Defense in depth for tenants, identity and credentials
+
+> follows [[arc42]] (section 4)
+
+## Strategy
+
+- Tenant isolation on three layers: authenticated context, explicit account predicates, forced row-level security with separate database roles ([[DR-025-agent-visibility-addressing-and-tenant-isolation-on-the-data]]).
+- The engine is the only holder of credentials and calls the Control API with a short-lived delegation assertion per attempt ([[DR-031-delegated-identity-for-engine-calls-to-the-control-api-and-c]]).
+- Secrets behind a portable backend (OpenBao proposed, AWS as one deployment option), resolved on every call ([[DR-016-openbao-as-a-portable-secrets-and-key-backend]], [[DR-005-secrets-and-credential-encryption-on-aws]]).
+- Authorization extends the native model with task grants instead of a relationship store; party access through token exchange and audiences ([[DR-039-fine-grained-authorization-extend-the-native-model-no-relati]], [[DR-040-party-access-to-agents]]).
+- Delegated user credentials for MCP servers through a broker is still open ([[DR-027-delegated-credentials-for-mcp-servers-broker]]).

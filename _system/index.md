@@ -172,6 +172,16 @@ every capture (`_system/workflows/capture.md`, step 7).
 ## Solution strategy
 
 - [[SOL-001-durable-engine-with-separate-planes-on-postgresql]] Durable engine with separate planes on PostgreSQL
+- [[SOL-002-technology-stack-go-postgresql-and-protobuf-first-apis]] Technology stack: Go, PostgreSQL and protobuf-first APIs
+- [[SOL-003-decomposition-two-servers-with-roles-connected-through-the-d]] Decomposition: two servers with roles, connected through the database
+- [[SOL-004-durable-execution-without-an-external-workflow-engine]] Durable execution without an external workflow engine
+- [[SOL-005-trusted-code-decides-the-model-only-proposes]] Trusted code decides, the model only proposes
+- [[SOL-006-defense-in-depth-for-tenants-identity-and-credentials]] Defense in depth for tenants, identity and credentials
+- [[SOL-007-immutable-releases-delivered-as-desired-state]] Immutable releases delivered as desired state
+- [[SOL-008-scale-out-on-postgresql-colocated-by-conversation]] Scale out on PostgreSQL, colocated by conversation
+- [[SOL-009-privacy-by-design]] Privacy by design
+- [[SOL-010-conversations-as-a-durable-journal-with-live-delivery]] Conversations as a durable journal with live delivery
+- [[SOL-011-architecture-rules-enforced-by-tests-and-gates]] Architecture rules enforced by tests and gates
 
 ## Building blocks
 
