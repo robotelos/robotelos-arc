@@ -1,50 +1,97 @@
-# Systems42 Dashboard: requirements wiki
+# Robotelos architecture and requirements
 
-This repository holds the **requirements** for the Systems42 dashboard: the
-browsable, read-only view over a Systems42 requirements wiki. It is itself a
-[Systems42](https://github.com/systems42-org) requirements wiki, structured along
-[req42](https://req42.de), and it carries a copy of the dashboard it describes.
-Everything here is written in English.
+This repository describes **what [Robotelos](https://github.com/robotelos/robotelos)
+must do and how it is built**, in a form you can read without opening the code.
+Robotelos is an open-source platform for durable, recoverable AI agents that people
+talk to on any channel, text or voice.
 
-The dashboard code under `_system/apps/dashboard/` was copied from the iSAQB
-atrium wiki, where it is developed. Here it is the subject of the requirements
-and the viewer for them.
+**Browse it:** [robotelos.github.io/robotelos-arc](https://robotelos.github.io/robotelos-arc/)
+(rebuilt on every push to `main`).
 
-## The pattern
+## Where to start
 
-`raw/` holds the sources: notes, drafts, transcripts. They are dropped in and
-never edited. `wiki/` holds the structured, interlinked requirements (glossary,
-stakeholders, goals, requirements, decisions, issues and more), written from those
-sources. `AGENTS.md`, `_system/templates/`, `_system/anchors/` and `_system/metamodel/`
-define the content types and conventions.
+| If you want to know… | Read |
+|---|---|
+| Why Robotelos exists and what success means | [GOAL-001 vision](wiki/goals/GOAL-001-durable-recoverable-agents-that-people-talk-to.md) and its objectives in [`wiki/goals/`](wiki/goals/) |
+| What is in and out of scope | [CTX-001 platform scope](wiki/context/CTX-001-robotelos-platform-scope.md) |
+| Who uses it | [`wiki/stakeholders/`](wiki/stakeholders/): customer, agent builder, tenant administrator, operator, integrator, core maintainer |
+| What it must do | [`wiki/functional-requirements/`](wiki/functional-requirements/): 11 epics, their features and the stories from open GitHub issues |
+| How well it must do it | [`wiki/quality-requirements/`](wiki/quality-requirements/): durability, no duplicate effects, tenant isolation, voice latency and more, each as a testable scenario |
+| The big architecture choices, in short | [`wiki/solution-strategy/`](wiki/solution-strategy/), starting with [SOL-001](wiki/solution-strategy/SOL-001-durable-engine-with-separate-planes-on-postgresql.md) |
+| The parts and how they fit | [building blocks](wiki/building-blocks/), [runtime scenarios](wiki/runtime-scenarios/), [deployment nodes](wiki/deployment-nodes/), [crosscutting concepts](wiki/crosscutting-concepts/) |
+| Why a decision was made | [`wiki/decisions/`](wiki/decisions/): one page per robotelos ADR, with problem, options and outcome |
+| What a word means | [`wiki/domain-terms/`](wiki/domain-terms/): Run, Goal, Task, Effect, Operation ledger, fencing, release, rollout, R-DYN… |
 
-## Quick start
+Every page links the sources it was derived from (`raw/sources/`) and the pages it
+relates to, so you can follow a requirement to the building block that answers it
+and the decision behind that.
 
-1. Start the dashboard in one of three ways:
-   - **Docker:** `./dashboard.sh` (or `make dev`) starts the release that
-     `dashboard_version:` in `_system/wiki.yaml` names at
-     `http://localhost:8080`. Set `local` there to build from the code in
-     this repository.
-   - **uv (no Docker):** `./dashboard.sh uv` (or `make uv`) starts the same
-     pinned release with [uv](https://docs.astral.sh/uv/).
-   - **Desktop app (no Docker, uv or Python):** install **Systems42 Dashboard**
-     from the release `.dmg` on macOS and open any Systems42 wiki folder (or run
-     `make app-start` / `make app-bundle` in this repository). See
-     [`docs/go-dashboard-requirements-summary.md`](docs/go-dashboard-requirements-summary.md).
-2. Open this folder in Obsidian with **Open folder as vault**.
-3. Point your agent at this folder. `AGENTS.md` holds the rules; Claude Code reads
-   it through `CLAUDE.md` and finds the skills in `.claude/skills/`.
-4. To turn a file in `raw/` into wiki pages, ask for a capture
-   (`_system/workflows/capture.md`).
+## How it relates to the robotelos repository
 
-Every step to install, start and update each of the three: [`docs/INSTALL.md`](docs/INSTALL.md).
-For the full walkthrough, see [`docs/GETTING-STARTED.md`](docs/GETTING-STARTED.md).
-What changed in the method: [`CHANGELOG.md`](CHANGELOG.md).
+The [robotelos repository](https://github.com/robotelos/robotelos) is the authority.
+Its PRD, ADRs and architecture documents win wherever this wiki disagrees, and the
+decision records here mirror its ADRs instead of making new ones
+([custom/conventions.md](custom/conventions.md)). This wiki is a structured,
+cross-linked view of those documents, the open issues and the code, kept readable
+for developers and architects who are new to the code base.
 
-## Public website (`dashboard.systems42.org`)
+What has been captured so far:
 
-`site/` holds the public showcase, docs, downloads and static `/demo/` export, deployed from `site/_site/` by [`.github/workflows/site.yml`](.github/workflows/site.yml) using GitHub Actions Pages.
+| Source | Became |
+|---|---|
+| [PRD](raw/sources/SRC-001-robotelos-prd-2026-12-02.md) | vision, scope, stakeholders, constraints, the first quality requirements, 11 epics and their features |
+| [ADRs](raw/sources/SRC-002-robotelos-adrs-and-adr-index-2026-12-08.md) | 44 decision records, solution strategies, level-1 building blocks |
+| [Open issues](raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08.md) | stories with acceptance criteria, linked to their issue |
+| [Glossary](raw/sources/SRC-004-robotelos-glossary-docs-architecture-readme-md-2026-12-08.md) | domain terms |
+| [Target architecture, charts, binaries](raw/sources/SRC-005-robotelos-target-architecture-deployment-charts-and-binaries.md) | building blocks, runtime scenarios, deployment nodes, crosscutting concepts |
+| [Quality documents](raw/sources/SRC-006-robotelos-quality-documents-2026-12-08.md) | quality requirements and objectives |
 
-- `make site` builds the static site into `site/_site/` in Docker.
-- `make site-show` / `make site-down` start and stop a local Docker preview server at `http://localhost:8090`.
-- See [`site/README.md`](site/README.md) for switching the demo wiki (for example to `isaqb-atrium`).
+Not captured yet: the external interfaces (model providers, MCP servers, identity
+provider, secret store, telephony).
+
+## Page status
+
+Every page carries a `status`. Almost everything is `draft`: derived from the
+sources by an agent and not yet confirmed by a maintainer. A page becomes
+`accepted` only through a pull request that a maintainer approves. Anything marked
+`> [!assumption]` is a proposal without a source.
+
+## Working on it
+
+The wiki follows the [Systems42](ABOUT-SYSTEMS42.md) method: sources go into
+`raw/`, an agent turns them into typed pages in `wiki/` after stress-testing them
+with you, and `AGENTS.md` holds the rules every agent follows.
+
+- **Add a source:** drop the file into `raw/` and ask your agent to capture it
+  (`_system/workflows/capture.md`). It asks you questions before it writes pages.
+- **Change a page:** edit it, or ask the agent to. Drafts are committed straight
+  to `main`. Promotions to `accepted` and changes to `_system/` or `AGENTS.md` go
+  through a pull request.
+- **Commits** are signed off (`git commit -s`), as in robotelos.
+- **Agents:** Claude Code reads `AGENTS.md` through `CLAUDE.md` and finds the
+  skills in `.claude/skills/`. Other agents read `AGENTS.md` directly.
+
+### Run the dashboard locally
+
+- **Docker:** `./dashboard.sh` (or `make dev`) serves the pinned release
+  (`dashboard_version:` in [`_system/wiki.yaml`](_system/wiki.yaml)) at
+  `http://localhost:8080`.
+- **Without Docker:** `./dashboard.sh uv` (or `make uv`) runs the same release with
+  [uv](https://docs.astral.sh/uv/).
+- **Obsidian:** open this folder with *Open folder as vault* to browse and edit the
+  pages with their graph.
+
+Details: [docs/INSTALL.md](docs/INSTALL.md) and [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
+
+### Branding and publishing
+
+The Robotelos logo and colours live in [`brand/`](brand/). The
+[Pages workflow](.github/workflows/pages.yml) builds the static dashboard from
+`main` with that branding and publishes it to GitHub Pages.
+
+## Licence
+
+The Robotelos content in `wiki/`, `raw/` and `brand/` belongs to the Robotelos
+project; this repository has no licence file for it yet. The Systems42 method
+files (templates, metamodel, anchors, workflows, skills, docs) are CC BY-SA 4.0;
+see [ABOUT-SYSTEMS42.md](ABOUT-SYSTEMS42.md).
