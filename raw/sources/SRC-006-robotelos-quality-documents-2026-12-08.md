@@ -18,7 +18,8 @@ ingested-pages: ["[[QR-006-control-api-stays-responsive-under-load]]", "[[QR-007
 Six robotelos quality documents (interaction reliability, stress tests, voice quality, benchmarks, fault injection, observability); measures taken from them where stated.
 
 ## Closing round
-Pending: questions sent to the human on 2026-12-08.
+1. Horizons for GOAL-002 to GOAL-007 → tie them to the release milestones of robotelos ADR 0037 once those are set; open until then.
+2. Own tests for QR-013 and QR-015 → QR-013 already has a unit test (TestOneFloodingPrincipalDoesNotStarveAnother); QR-015 has none, filed as robotelos#275.
 
 ## Decisions while grilling
 - None yet.

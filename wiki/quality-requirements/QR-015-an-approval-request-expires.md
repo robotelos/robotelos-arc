@@ -23,7 +23,7 @@ testable: false
 - **Stimulus.** The approval wait reaches its expiry.
 - **Environment.** Any channel.
 - **Response.** The wait expires and the effect is not carried out.
-- **Measure.** Approval TTL of 15 minutes.
+- **Measure.** Approval TTL of 30 minutes by default (engine.DefaultApprovalTTL, set per engine); no test yet proves that a lapsed approval never runs its step, filed as [robotelos#275](https://github.com/robotelos/robotelos/issues/275).
 
 Origin: robotelos observability.md, approval.time_to_answer.
 

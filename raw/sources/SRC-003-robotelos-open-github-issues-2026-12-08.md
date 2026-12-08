@@ -18,7 +18,7 @@ ingested-pages: ["[[BB-009-voice-gateway]]", "[[FR-001-manage-agents-and-release
 The 75 open issues of robotelos/robotelos on 2026-12-08; each becomes a story (two tracking issues become features) under an epic.
 
 ## Closing round
-Pending: questions sent to the human on 2026-12-08.
+1. Story assignment to epics by labels and title prefix → kept; the core maintainer reviews E3 and E9 when convenient.
 
 ## Decisions while grilling
 - None yet.

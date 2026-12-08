@@ -18,7 +18,9 @@ ingested-pages: ["[[DR-001-runtime-harness-execution-hosts-and-durability]]", "[
 The 44 files of `docs/adr/` on robotelos main and the ADR table of `docs/README.md`, concatenated; each ADR is mirrored as one decision record.
 
 ## Closing round
-Pending: questions sent to the human on 2026-12-08.
+1. Duplicate ADR numbers 0019, 0020, 0033, 0034: renumber? → No; a test now rejects new duplicates (robotelos PR 274, TestEveryADRNumberIsUsedOnce).
+2. ADRs that fail the decision test (0019 avatars, 0020 account deletion, 0040 test-call audio): keep as decision records? → Yes, the wiki mirrors robotelos.
+3. MCP server block without an ADR? → Leave it, marked as an assumption.
 
 ## Decisions while grilling
 - Every ADR is mirrored as a slim decision record that links the ADR instead of restating it (`custom/conventions.md`).

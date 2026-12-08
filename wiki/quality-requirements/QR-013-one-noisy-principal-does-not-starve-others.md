@@ -10,7 +10,7 @@ related: []
 tags: [quality-requirement]
 dimensions: [efficient, secure]
 priority: should
-testable: false
+testable: true
 ---
 
 # One noisy principal does not starve others
@@ -23,7 +23,7 @@ testable: false
 - **Stimulus.** Flood traffic next to a quiet principal.
 - **Environment.** Load test flood-vs-quiet.
 - **Response.** The flooding principal is refused beyond its limits; the quiet one is served normally.
-- **Measure.** p99 latency of the quiet principal stays within its objective (value not set yet).
+- **Measure.** the quiet principal is never refused while the flooder gets rate_limited with a retry hint (unit test TestOneFloodingPrincipalDoesNotStarveAnother in protocol/server/limits_test.go); the p99 of the quiet principal under load (flood-vs-quiet) has no value yet.
 
 Origin: robotelos stress-test-plan.md, row B2.
 

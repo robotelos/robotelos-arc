@@ -18,7 +18,8 @@ ingested-pages: ["[[BB-010-resource-management]]", "[[BB-011-release-compiler]]"
 The robotelos target architecture (ROBOTELOS-AGENT-ARCHITECTURE.md), an observability excerpt, the Helm chart templates and the binaries under cmd/.
 
 ## Closing round
-Pending: questions sent to the human on 2026-12-08.
+1. Return arrows in RS-002 without uses: edges → leave them as findings; they are replies, not dependencies.
+2. Voice gateway has no Helm chart → add a deployment node once voice deployment is known.
 
 ## Decisions while grilling
 - None yet.
