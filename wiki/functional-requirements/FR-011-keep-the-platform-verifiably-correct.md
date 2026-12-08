@@ -44,7 +44,6 @@ No objective yet. Proposed measure: every quality requirement with `testable: tr
 - **Children:** [[FR-035-coverage-and-security-scores-show-on-the-readme-and-in-secur]], [[FR-038-the-install-test-removes-the-agent-prompt-and-model-it-creat]], [[FR-039-codecov-ignores-generated-protobuf-code-so-its-figure-matche]], [[FR-069-audit-postgresql-locking-migration-coordination-and-graceful]], [[FR-070-evaluate-frontend-compiler-and-tooling-and-strengthen-isolat]], [[FR-085-a-voice-run-keeps-its-audio-with-one-flag]], [[FR-086-a-failed-voice-chain-keeps-its-recordings-for-seven-days]], [[FR-088-a-postgresql-lock-wait-ends-at-a-set-bound-with-a-lock-timeo]], [[FR-089-the-accounts-engine-and-gateway-roles-stop-within-a-bound-an]], [[FR-096-the-two-rounds-scenario-tests-pass-in-the-coverage-check-on]].
 
 > [!note] Open points
-> The proposed measure is not from a source and needs the owner's confirmation.
-> No success metric in the sources.
+> The measure was proposed by the agent and confirmed by the owner on 2026-12-08.
 
 ## History

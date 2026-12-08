@@ -44,7 +44,6 @@ No objective yet. Proposed measure: the common diagnosis questions (which releas
 - **Children:** [[FR-046-prompt-skill-and-model-forms-show-their-help-text-not-a-raw]], [[FR-047-the-prompt-content-editor-fits-its-card-in-the-create-wizard]], [[FR-048-the-playground-offers-the-agents-that-have-a-rollout-in-the]], [[FR-049-the-agent-review-step-shows-the-ai-model-the-agent-will-use]], [[FR-051-an-environment-with-no-rollout-lets-a-person-deploy-a-publis]], [[FR-059-add-an-execution-explorer-backed-by-authoritative-execution]], [[FR-060-visualize-goal-plans-and-behavior-tree-execution-with-react]], [[FR-061-build-a-reusable-agent-activity-transcript-and-execution-tim]], [[FR-064-ship-a-contract-compatible-standalone-interactive-demo]], [[FR-065-expose-execution-artifacts-and-evidence-in-a-secure-workspac]], [[FR-066-add-operational-dashboards-using-existing-telemetry-and-exec]], [[FR-067-compose-a-resizable-conversation-and-execution-workspace]], [[FR-068-evaluate-node-free-web-console-distribution-and-embedded-go]], [[FR-081-the-console-and-the-web-ui-show-an-interrupted-reply]].
 
 > [!note] Open points
-> The proposed measure is not from a source and needs the owner's confirmation.
-> No success metric in the sources.
+> The measure was proposed by the agent and confirmed by the owner on 2026-12-08.
 
 ## History

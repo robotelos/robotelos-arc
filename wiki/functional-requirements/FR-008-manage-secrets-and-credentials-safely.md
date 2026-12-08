@@ -44,7 +44,6 @@ No objective yet. Proposed measure: 0 plaintext credentials in the database, log
 - **Children:** [[FR-052-a-person-can-store-a-credential-in-a-fleet-through-a-signed]], [[FR-071-a-fleet-s-own-intake-stores-a-credential-once-for-a-valid-gr]], [[FR-072-a-revoked-fleet-secret-version-stops-resolving-and-its-state]].
 
 > [!note] Open points
-> The proposed measure is not from a source and needs the owner's confirmation.
-> No success metric in the sources.
+> The measure was proposed by the agent and confirmed by the owner on 2026-12-08.
 
 ## History

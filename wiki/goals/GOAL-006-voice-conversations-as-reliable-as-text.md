@@ -34,7 +34,4 @@ horizon: "the first release that ships the voice gateway (not v0.1.0)"
 - **Served by:** projected from the FRs that name this goal.
 
 > [!note] Open points
-> No horizon in the sources.
-
-> [!assumption]
-> Horizon "the first release that ships the voice gateway (not v0.1.0)" is proposed from [ADR 0037](https://github.com/robotelos/robotelos/blob/main/docs/adr/0037-release-versioning-and-publishing.md) (first release v0.1.0; the voice gateway is not part of it). Not confirmed by the owner.
+> None. The horizon was proposed from ADR 0037 and confirmed by the owner on 2026-12-08.

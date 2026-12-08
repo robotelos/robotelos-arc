@@ -44,7 +44,6 @@ No objective yet. Proposed measure: every resource the console can change can al
 - **Children:** [[FR-040-local-stack-state-env-file-readiness-and-secret-writes-are-t]], [[FR-042-mock-user-spec-files-keep-every-field-they-carry-and-refuse]], [[FR-043-expected-version-and-force-are-refused-together-before-any-r]], [[FR-044-a-version-conflict-shows-its-reason-and-the-stored-version]], [[FR-056-the-release-robotelos-links-no-server-code-and-dev-up-runs-t]], [[FR-057-robotelos-load-ships-as-its-own-archive-in-every-release]], [[FR-079-the-chat-shows-that-a-reply-was-interrupted]], [[FR-091-robotelos-delete-removes-a-prompt-model-skill-or-mcp-server]], [[FR-092-an-agent-file-names-its-model-prompt-personality-skills-and]], [[FR-093-get-agent-writes-an-agent-file-that-apply-reads-unchanged]].
 
 > [!note] Open points
-> The proposed measure is not from a source and needs the owner's confirmation.
-> No success metric in the sources.
+> The measure was proposed by the agent and confirmed by the owner on 2026-12-08.
 
 ## History
