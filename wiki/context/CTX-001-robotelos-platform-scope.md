@@ -5,7 +5,7 @@ title: Robotelos platform scope
 status: draft
 created: 2026-12-08
 updated: 2026-12-08
-sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]"]
+sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]", "[[raw/sources/SRC-007-robotelos-external-integrations-2026-12-08]]"]
 related: []
 tags: [context]
 kind: business
@@ -27,7 +27,7 @@ user roles' `provides:`/`receives:` edges; not hand-maintained here.
 - A dedicated process or Kubernetes Pod per execution by default.
 - Wire compatibility with another product's client/server contract.
 
-**External interfaces.** Not captured yet: model providers, MCP servers, identity provider, secret store, Kubernetes and Agent Substrate are candidates.
+**External interfaces.** [[EIF-001-model-provider]], [[EIF-002-mcp-servers]], [[EIF-003-ai-assistant-mcp-client]], [[EIF-004-identity-provider]], [[EIF-005-secret-and-key-backend]], [[EIF-006-capability-provider]], [[EIF-007-livekit]], [[EIF-008-speech-provider]], [[EIF-009-agent-substrate]], [[EIF-010-telemetry-backend]], [[EIF-011-kubernetes-api]], [[EIF-012-container-registry]]. PostgreSQL is not among them: Robotelos owns its databases ([[DN-004-control-database]], [[DN-005-data-database]]).
 
 **User roles.**
 - [[STK-002-customer-or-represented-party]] — Customer or represented party
@@ -39,4 +39,4 @@ user roles' `provides:`/`receives:` edges; not hand-maintained here.
 **Explanation.** Robotelos owns the customer-facing work and authority model; Kubernetes, kagent, Agent Substrate and AX are infrastructure or design references (PRD section 1).
 
 > [!note] Open points
-> External interfaces are not captured yet.
+> Channel gateways (WhatsApp, Teams, telephony) and the tenant backend for party identity ([[DR-040-party-access-to-agents]]) are not built and have no interface page yet.

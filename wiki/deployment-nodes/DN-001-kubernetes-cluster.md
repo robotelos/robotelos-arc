@@ -6,7 +6,7 @@ status: draft
 created: 2026-12-08
 updated: 2026-12-08
 sources: ["[[raw/sources/SRC-005-robotelos-target-architecture-deployment-charts-and-binaries]]"]
-related: []
+related: ["[[EIF-011-kubernetes-api]]"]
 tags: [deployment-node]
 stereotype: environment
 parent:

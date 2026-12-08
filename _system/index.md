@@ -60,6 +60,18 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[CTX-001-robotelos-platform-scope]] Robotelos platform scope
 
 ## External interfaces
+- [[EIF-001-model-provider]] Model provider
+- [[EIF-002-mcp-servers]] MCP servers
+- [[EIF-003-ai-assistant-mcp-client]] AI assistant (MCP client)
+- [[EIF-004-identity-provider]] Identity provider
+- [[EIF-005-secret-and-key-backend]] Secret and key backend
+- [[EIF-006-capability-provider]] Capability provider
+- [[EIF-007-livekit]] LiveKit
+- [[EIF-008-speech-provider]] Speech provider
+- [[EIF-009-agent-substrate]] Agent Substrate
+- [[EIF-010-telemetry-backend]] Telemetry backend
+- [[EIF-011-kubernetes-api]] Kubernetes API
+- [[EIF-012-container-registry]] Container registry
 
 ## Diagrams
 
@@ -327,3 +339,4 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-004-robotelos-glossary-docs-architecture-readme-md-2026-12-08]] Robotelos glossary (docs/architecture/README.md, 2026-12-08)
 - [[SRC-005-robotelos-target-architecture-deployment-charts-and-binaries]] Robotelos target architecture, deployment charts and binaries (2026-12-08)
 - [[SRC-006-robotelos-quality-documents-2026-12-08]] Robotelos quality documents (2026-12-08)
+- [[SRC-007-robotelos-external-integrations-2026-12-08]] Robotelos external integrations (2026-12-08)
