@@ -21,4 +21,4 @@ stereotype:
 
 **In context.** It is not code and not a capability. As built: Control-plane resources `skills`, `skill_versions`, `skill_version_tools`; service `Skills` (`api/proto/robotelos/controlplane/v1/skills.proto`); skills-slice.md.
 
-**Distinguish from.** See the robotelos glossary, section 2 (https://github.com/robotelos/robotelos/blob/main/docs/architecture/README.md).
+**Distinguish from.** A [[DT-011-tool]] does something; a skill only tells the model how and when to use tools, and may narrow which ones it may call.

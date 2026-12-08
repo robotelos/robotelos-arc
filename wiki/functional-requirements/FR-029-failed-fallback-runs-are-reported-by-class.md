@@ -24,17 +24,21 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that failed fallback runs are reported by class**, so that **"Book a table on Friday, or on Saturday if Friday is not possible" is a set of alternatives**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **failed runs with alternatives ("Friday, or Saturday if not") reported by kind of failure**, so that **we fix the failure that happens most instead of guessing**.
 
 Issue: [robotelos#45](https://github.com/robotelos/robotelos/issues/45).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Given the recorded fallback reports, when the report is generated, then every failed fallback run is in exactly one class, and the counts add up to the failed runs.
+- Given a run that wrote the wanted set in the wrong order, then it is in "wrong order" and not in "no set". (negative)
+- Given a run that wrote a set that was refused, then it is in "set refused". (negative: not counted as a wrong order)
+- Given a run with no usable plan, then it is in "no usable plan".
+- Given a run that fits none of the classes, then it is in "other" with its text and the report shows it.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-003-have-goals-pursued-through-planned-tasks]].
 - **Children:** none.
 
 > [!note] Open points

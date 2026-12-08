@@ -21,4 +21,4 @@ stereotype:
 
 **In context.**  As built: Interface `hosts.ExecutionHost` (`runtime/dataplane/internal/execution/hosts/contracts.go`), with the Agent Substrate adapter in `hosts/substrate`. ADR 0022.
 
-**Distinguish from.** See the robotelos glossary, section 2 (https://github.com/robotelos/robotelos/blob/main/docs/architecture/README.md).
+**Distinguish from.** An [[DT-017-execution-provider]] runs one call; a sandbox provider prepares the place where agent code runs and is only used for runs in a sandbox.

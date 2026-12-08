@@ -21,4 +21,4 @@ stereotype:
 
 **In context.** Capabilities belong to `goal_task` only; `react` never sees them. As built: Go literals in `runtime/dataplane/capabilities` (`registry.go` and the sub-packages). Target: a control-plane resource and a list of capability ids in the release (ADR 0019).
 
-**Distinguish from.** See the robotelos glossary, section 2 (https://github.com/robotelos/robotelos/blob/main/docs/architecture/README.md).
+**Distinguish from.** A [[DT-011-tool]] is an MCP function a `react` model calls directly; a capability has a typed contract and is chosen by the `goal_task` planner. A [[DT-010-skill]] is instruction text, not executable work.

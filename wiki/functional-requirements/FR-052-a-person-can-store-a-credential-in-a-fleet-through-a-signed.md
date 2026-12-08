@@ -24,17 +24,23 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-004-tenant-administrator|tenant administrator]] I want **that a person can store a credential in a fleet through a signed single-use grant**, so that **a person who may manage an account's credentials can store a credential, such as a model provider key, in the fleet that runs an environment**.
+As a [[STK-004-tenant-administrator|tenant administrator]] I want **to store a credential in a fleet through a signed, single-use grant**, so that **the control plane never sees the secret value, and a grant can't be reused**.
 
 Issue: [robotelos#124](https://github.com/robotelos/robotelos/issues/124).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Given a session with the account role and permission, when the control plane is asked for a grant for account A, environment E, secret S, then it returns a grant that names A, E, S and one new version id, and it writes one audit record with the actor and the secret reference and no value. Run `go test` on the grant and verification packages, and `make test-integration` for the audit record.
+- Given a session without the permission (negative), when it asks for a grant, then no grant is returned and no version id is allocated.
+- Given a valid grant, when a value is sent to the fleet intake with it, then the value is stored under that version and the answer holds `has_credential` true and the version id, and nothing else. Run `go test ./runtime/internal/...` for the intake and the integration test against PostgreSQL.
+- Given an expired grant (negative), when it is used, then it is refused and no row is written.
+- Given a grant already spent (negative), when it is used again, then it is refused and the stored row is unchanged.
+- Given two concurrent uses of one grant, when both reach the intake at once, then exactly one stores and the other is refused.
+- Further criteria: see the issue.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-008-manage-secrets-and-credentials-safely]].
 - **Children:** none.
 
 > [!note] Open points

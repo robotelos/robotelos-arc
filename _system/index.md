@@ -25,6 +25,16 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[DT-018-sandbox-provider]] Sandbox Provider
 - [[DT-019-control-plane-and-data-plane]] Control plane and data plane
 - [[DT-020-mcp-and-mcop]] MCP and MCoP
+- [[DT-021-operation-ledger]] Operation ledger
+- [[DT-022-fencing]] Fencing
+- [[DT-023-lease]] Lease
+- [[DT-024-fleet-and-fleet-agent]] Fleet and fleet agent
+- [[DT-025-runtime-pool]] Runtime pool
+- [[DT-026-desired-state]] Desired state
+- [[DT-027-grant]] Grant
+- [[DT-028-r-dyn]] R-DYN
+- [[DT-029-broker]] Broker
+- [[DT-030-unknown-outcome]] UNKNOWN outcome
 
 ## Goals
 

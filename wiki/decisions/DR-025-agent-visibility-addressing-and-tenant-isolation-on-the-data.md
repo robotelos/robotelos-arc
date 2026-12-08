@@ -25,15 +25,21 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0023](https://github.com/robotelos/robotelos/blob/main/docs/adr/0023-agent-visibility-addressing-and-tenant-isolation.md), section "Context".
+The gateway served one fixed agent chosen by an environment variable, and an agent deployed through the control plane never reached it. Visibility and tenant isolation of agents on the data plane were undefined.
+
+Details: [ADR 0023](https://github.com/robotelos/robotelos/blob/main/docs/adr/0023-agent-visibility-addressing-and-tenant-isolation.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0023](https://github.com/robotelos/robotelos/blob/main/docs/adr/0023-agent-visibility-addressing-and-tenant-isolation.md).
+- Register every active agent in the gateway at start
+- Keep the default visibility `internal`
+- Read everything per agent at run time from the release store
+
+The reasons for and against each are in [ADR 0023](https://github.com/robotelos/robotelos/blob/main/docs/adr/0023-agent-visibility-addressing-and-tenant-isolation.md).
 
 ## Decision Outcome
 
-Agent visibility, addressing and tenant isolation on the data plane.
+A rollout never needs a redeployment of the gateway or the engine (requirement R-DYN, see [[DT-028-r-dyn]]): everything that varies per agent is read at run time from the data plane's release store. An agent of another account is reported as unknown, never as forbidden.
 
 - **robotelos status:** Accepted
 - **Implemented:** partly

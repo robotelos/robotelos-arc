@@ -28,18 +28,20 @@ As a [[STK-005-operator|operator]] I want **to install and run the whole platfor
 
 **PROBLEM / GOAL**
 
-Source: PRD 1 and 10.8; acceptance outcome 8.
+Regulated organizations can't send customer conversations through a vendor-operated service. They need to run the whole platform on their own database, identity provider, secret store and cluster.
+
+Sources: PRD 1 and 10.8; acceptance outcome 8.
 
 **Success metric(s).**
 
-Not stated in the sources; the stories below carry testable acceptance criteria.
+See [[GOAL-005-install-and-run-fully-self-hosted]]: 0 calls to vendor-operated services during a documented on-premises install (PRD acceptance outcome 8). The stories below carry the testable acceptance criteria.
 
 **Scope.** in: the features and stories below · out: see [[CTX-001-robotelos-platform-scope]].
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** none (top level).
+- **Children:** [[FR-023-install-on-own-postgresql-identity-provider-secret-store-and]].
 
 > [!note] Open points
 > No success metric in the sources.

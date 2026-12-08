@@ -24,17 +24,23 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-001-core-maintainer|core maintainer]] I want **that the accounts, engine and gateway roles stop within a bound and report not ready first**, so that **when the platform stops a pod, the process should stop within its grace period, and it should stop reporting ready before it stops accepting work**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **the accounts, engine and gateway roles to report not-ready first and then stop within a bound**, so that **rolling deployments don't drop work or hang**.
 
 Issue: [robotelos#216](https://github.com/robotelos/robotelos/issues/216).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Given the accounts role with a native gRPC client that never ends its stream, When the role is cancelled, Then it returns within its documented bound and logs which step timed out. (negative: an open stream must not block the return)
+- Given the accounts role is shutting down, When the platform readiness probe is requested, Then it answers not ready before the listener closes.
+- Given the engine role receives SIGTERM, When its readiness probe is requested before the listener closes, Then it answers 503.
+- Given a progress emitter whose sink blocks on every line, When the engine role stops, Then the stop returns within the overall bound and not after the sum of the per-line timeouts.
+- Given a gateway whose data pool has a connection held by a stuck query, When the gateway closes, Then the close returns within its bound and logs the pool that did not close.
+- Given a telemetry exporter for traces that hangs, When the flush runs, Then the metrics and log exporters still get their own share of the budget. (negative)
+- Further criteria: see the issue.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-011-keep-the-platform-verifiably-correct]].
 - **Children:** none.
 
 > [!note] Open points

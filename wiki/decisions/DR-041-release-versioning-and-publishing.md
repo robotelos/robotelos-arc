@@ -25,15 +25,22 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0037](https://github.com/robotelos/robotelos/blob/main/docs/adr/0037-release-versioning-and-publishing.md), section "Context".
+Six release binaries were built without version information, and images, charts and versions had no single scheme.
+
+Details: [ADR 0037](https://github.com/robotelos/robotelos/blob/main/docs/adr/0037-release-versioning-and-publishing.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0037](https://github.com/robotelos/robotelos/blob/main/docs/adr/0037-release-versioning-and-publishing.md).
+- A VERSION file in the repository
+- Version variables in each main package
+- Only Go build info
+- Version from the git tag, one version package
+
+The reasons for and against each are in [ADR 0037](https://github.com/robotelos/robotelos/blob/main/docs/adr/0037-release-versioning-and-publishing.md).
 
 ## Decision Outcome
 
-Release versioning and publishing: version from the git tag, GoReleaser, GHCR images and OCI charts, snapshots, signing (all decisions agreed by the owner on 2026-12-03).
+The git tag is the only source of the version, injected into one `internal/version` package. Images and charts are published under `ghcr.io/robotelos`.
 
 - **robotelos status:** Accepted
 - **Implemented:** partly (R1 to R3 built; R4 to R8 not)

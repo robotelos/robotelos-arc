@@ -24,17 +24,20 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-001-core-maintainer|core maintainer]] I want **that evaluate frontend compiler and tooling, and strengthen isolated test fixtures**, so that **see the issue**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **an evaluation of frontend compiler and tooling, and stronger isolated test fixtures**, so that **UI tests are faster and don't interfere with each other**.
 
 Issue: [robotelos#176](https://github.com/robotelos/robotelos/issues/176).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Document baseline and measured results, compatibility and maintenance implications; adoption is conditional on evidence.
+- If adopted, CI runs formatter/lint checks and representative unit/E2E tests; existing tests remain green.
+- Identify actual DB test interference (if any) and isolate affected tests without weakening coverage.
+- No mass formatting or dependency migration unrelated to validated findings; update contributor docs.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-011-keep-the-platform-verifiably-correct]].
 - **Children:** none.
 
 > [!note] Open points

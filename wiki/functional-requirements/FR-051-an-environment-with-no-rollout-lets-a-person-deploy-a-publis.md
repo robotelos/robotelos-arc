@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-005-operator|operator]] I want **that an environment with no rollout lets a person deploy a published release**, so that **when an agent has nothing deployed in an environment, the deployments page says "Nothing is deployed to dev" and shows only a command to run in a terminal**.
+As a [[STK-003-agent-builder|agent builder]] I want **to deploy a published release from the console when an environment has none**, so that **I don't need a terminal for the first deployment**.
 
 Issue: [robotelos#121](https://github.com/robotelos/robotelos/issues/121).
 
@@ -42,7 +42,7 @@ Issue: [robotelos#121](https://github.com/robotelos/robotelos/issues/121).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-009-work-and-inspect-in-the-web-console]].
 - **Children:** none.
 
 > [!note] Open points

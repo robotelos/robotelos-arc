@@ -28,20 +28,23 @@ As a [[STK-004-tenant-administrator|tenant administrator]] I want **to store and
 
 **PROBLEM / GOAL**
 
-Source: robotelos secrets issues; ADR 0016.
+Agents act with credentials for external services. A leaked or stale credential lets someone act as the customer, so credentials must be stored encrypted, scoped to a fleet and revocable at once.
+
+Sources: robotelos secrets issues; ADR 0016.
 
 **Success metric(s).**
 
-Not stated in the sources; the stories below carry testable acceptance criteria.
+No objective yet. Proposed measure: 0 plaintext credentials in the database, logs or releases, and a revoked credential is refused on the next call. The stories below carry the testable acceptance criteria.
 
 **Scope.** in: the features and stories below · out: see [[CTX-001-robotelos-platform-scope]].
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** none (top level).
+- **Children:** [[FR-052-a-person-can-store-a-credential-in-a-fleet-through-a-signed]], [[FR-071-a-fleet-s-own-intake-stores-a-credential-once-for-a-valid-gr]], [[FR-072-a-revoked-fleet-secret-version-stops-resolving-and-its-state]].
 
 > [!note] Open points
+> The proposed measure is not from a source and needs the owner's confirmation.
 > No success metric in the sources.
 
 ## History

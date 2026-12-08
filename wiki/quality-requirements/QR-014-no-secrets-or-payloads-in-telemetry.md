@@ -27,5 +27,5 @@ testable: true
 
 Origin: robotelos observability.md; target architecture section 10.
 
-**Applies to.** No FRs linked yet.
-**Tensions.** None captured yet.
+**Applies to.** [[FR-062-record-logical-llm-invocations-and-physical-attempts-for-aut]], [[FR-066-add-operational-dashboards-using-existing-telemetry-and-exec]]
+**Tensions.** Diagnosis ([[FR-062-record-logical-llm-invocations-and-physical-attempts-for-aut]]) wants more detail than telemetry may carry; that detail goes to authorized stores, not to telemetry.

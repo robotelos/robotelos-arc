@@ -25,15 +25,20 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0005](https://github.com/robotelos/robotelos/blob/main/docs/adr/0005-aws-secrets-and-credential-encryption.md), section "Context".
+Robotelos stores tenant credentials (keys and tokens that let an agent act for a customer) and platform secrets (database URLs, provider keys). Whoever can decrypt a tenant credential can act as the customer.
+
+Details: [ADR 0005](https://github.com/robotelos/robotelos/blob/main/docs/adr/0005-aws-secrets-and-credential-encryption.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0005](https://github.com/robotelos/robotelos/blob/main/docs/adr/0005-aws-secrets-and-credential-encryption.md).
+- One secret store for everything
+- Three classes of secret in three stores, with the key authority in AWS KMS
+
+The reasons for and against each are in [ADR 0005](https://github.com/robotelos/robotelos/blob/main/docs/adr/0005-aws-secrets-and-credential-encryption.md).
 
 ## Decision Outcome
 
-Secrets and credential encryption on AWS.
+Tenant credentials are stored in PostgreSQL as ciphertext with envelope encryption, keyed by AWS KMS, and only the engine's broker sees the plaintext, for one call. Platform secrets live in AWS Secrets Manager and reach pods through the External Secrets Operator.
 
 - **robotelos status:** Proposed
 - **Implemented:** no

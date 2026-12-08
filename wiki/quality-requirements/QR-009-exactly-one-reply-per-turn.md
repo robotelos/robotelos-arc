@@ -28,4 +28,4 @@ testable: true
 Origin: robotelos fault-injection-strategy.md, exactly-once replies.
 
 **Applies to.** [[FR-020-resume-accepted-work-after-a-process-restart]]
-**Tensions.** None captured yet.
+**Tensions.** None known.

@@ -24,22 +24,26 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **to see progress and approvals without private model data**, so that **the outcome named in the PRD holds**.
+As a [[STK-002-customer-or-represented-party|customer]] I want **to see progress and approvals without private model data**, so that **I can follow what the agent is doing for me without seeing internal reasoning or secrets**.
 
 **PROBLEM / GOAL**
 
-From the PRD; see the parent epic.
+People want to see progress and answer approvals, but model reasoning, tool inputs and secrets must never leak into what clients see.
 
 **Success metric(s).**
 
-- Given a projected timeline, when it is read, then it shows message parts, task progress, pending input and approvals, and no model reasoning, tool inputs or secrets.
+Projected timelines that contain model reasoning, tool inputs or secrets: 0.
 
-**Scope.** see the parent epic.
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+
+- **Given** a projected timeline **when** it is read **then** it shows message parts, task progress, pending input and approvals, and no model reasoning, tool inputs or secrets.
+
+**Scope.** in: the behaviour above · out: what the parent epic and [[CTX-001-robotelos-platform-scope]] exclude.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** [[FR-002-converse-with-agents-from-any-client]].
+- **Children:** none.
 
 > [!note] Open points
 > None.

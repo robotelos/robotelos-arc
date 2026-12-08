@@ -25,15 +25,21 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0028](https://github.com/robotelos/robotelos/blob/main/docs/adr/0028-measurement-and-the-small-model-benchmark-protocol.md), section "Context".
+The product's key claims (small models do reliable work with `goal_task`; how it compares with `react`) had no agreed way to be tested, and three documents described measurement differently.
+
+Details: [ADR 0028](https://github.com/robotelos/robotelos/blob/main/docs/adr/0028-measurement-and-the-small-model-benchmark-protocol.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0028](https://github.com/robotelos/robotelos/blob/main/docs/adr/0028-measurement-and-the-small-model-benchmark-protocol.md).
+- A new measurement document beside the others
+- A custom token counter
+- One measurement design as the single authority
+
+The reasons for and against each are in [ADR 0028](https://github.com/robotelos/robotelos/blob/main/docs/adr/0028-measurement-and-the-small-model-benchmark-protocol.md).
 
 ## Decision Outcome
 
-Measurement and the small-model benchmark protocol.
+`docs/architecture/measurement-design.md` is the single authority for metrics, the benchmark protocol, statistics, gates and results. Benchmarks run on the owner's development machine against the reference model `qwen3:8b`, with five runs per case for a gate.
 
 - **robotelos status:** Accepted
 - **Implemented:** partly

@@ -25,15 +25,21 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0022](https://github.com/robotelos/robotelos/blob/main/docs/adr/0022-execution-providers-sandboxes-and-webassembly.md), section "Context".
+The owner's target picture showed five execution columns (native Go, embedded Wasm, remote Wasm, stateful sandbox, remote service). The code had two abstractions, and the question was whether a third layer was needed.
+
+Details: [ADR 0022](https://github.com/robotelos/robotelos/blob/main/docs/adr/0022-execution-providers-sandboxes-and-webassembly.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0022](https://github.com/robotelos/robotelos/blob/main/docs/adr/0022-execution-providers-sandboxes-and-webassembly.md).
+- A sandbox layer every execution passes through
+- A provider-selection package
+- Two abstractions: execution provider and sandbox provider
+
+The reasons for and against each are in [ADR 0022](https://github.com/robotelos/robotelos/blob/main/docs/adr/0022-execution-providers-sandboxes-and-webassembly.md).
 
 ## Decision Outcome
 
-Execution providers, sandboxes and WebAssembly.
+There are two abstractions and no third. An execution provider runs one Operation. A sandbox provider manages an isolated environment that outlives a call, and only agent runs in a sandbox use it. A native function, a Wasm call or a remote call need no environment and don't pass through it.
 
 - **robotelos status:** Accepted
 - **Implemented:** partly

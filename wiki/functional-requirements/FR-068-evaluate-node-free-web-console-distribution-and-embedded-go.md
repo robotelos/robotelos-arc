@@ -24,17 +24,20 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-005-operator|operator]] I want **that evaluate Node-free web console distribution and embedded Go assets**, so that **see the issue**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **an evaluation of shipping the web console without a Node runtime**, so that **the decision on console distribution rests on evidence**.
 
 Issue: [robotelos#174](https://github.com/robotelos/robotelos/issues/174).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- ADR lists concrete incompatible routes/features and migration cost, security and operations trade-offs.
+- PoC demonstrates deep links, auth/cookies/origin checks, API routing, SSE/reconnect and cache headers with Go-served assets.
+- Compare embedded versus independently deployed UI; document appropriate binary/image ownership and build-tag strategy.
+- Decision includes rollback, testing and distribution approach; implementation only in separate approved follow-up.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-009-work-and-inspect-in-the-web-console]].
 - **Children:** none.
 
 > [!note] Open points

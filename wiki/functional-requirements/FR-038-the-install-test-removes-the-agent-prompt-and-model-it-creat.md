@@ -24,17 +24,20 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-001-core-maintainer|core maintainer]] I want **that the install test removes the agent, prompt and model it creates**, so that **the install test creates an agent, a prompt and a model on each run and never removes them, so the environment fills up**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **the install test to remove the agent, prompt and model it creates**, so that **test environments don't fill up with leftovers**.
 
 Issue: [robotelos#64](https://github.com/robotelos/robotelos/issues/64).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Given a successful install test run, when the test ends, then the agent, prompt and model it created no longer exist.
+- Given cleanup fails for one resource, when the test ends, then the test fails and names that resource. (negative)
+- Given a previous run left nothing behind, when the test runs again, then it passes without touching resources from earlier runs.
+- Given the gateway after cleanup, when a request for that agent is sent, then it is refused. (negative)
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-011-keep-the-platform-verifiably-correct]].
 - **Children:** none.
 
 > [!note] Open points

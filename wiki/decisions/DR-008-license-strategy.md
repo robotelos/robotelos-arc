@@ -25,15 +25,21 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0008](https://github.com/robotelos/robotelos/blob/main/docs/adr/0008-license-strategy.md), section "Context".
+The project had to choose between an OSI open-source licence and source-available licences, and wanted to keep the path to the Cloud Native Computing Foundation open.
+
+Details: [ADR 0008](https://github.com/robotelos/robotelos/blob/main/docs/adr/0008-license-strategy.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0008](https://github.com/robotelos/robotelos/blob/main/docs/adr/0008-license-strategy.md).
+- Source-available (FSL, BSL)
+- AGPL
+- Apache-2.0 for the whole repository
+
+The reasons for and against each are in [ADR 0008](https://github.com/robotelos/robotelos/blob/main/docs/adr/0008-license-strategy.md).
 
 ## Decision Outcome
 
-Apache-2.0 for the whole repository.
+Everything in the repository is Apache-2.0, with no second licence for any directory. Every file carries an SPDX header or is covered by `REUSE.toml`, and a CI check enforces it.
 
 - **robotelos status:** Accepted
 - **Implemented:** yes

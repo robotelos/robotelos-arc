@@ -27,5 +27,5 @@ testable: true
 
 Origin: robotelos stress-test-plan.md, soak test row.
 
-**Applies to.** No FRs linked yet.
-**Tensions.** None captured yet.
+**Applies to.** [[FR-001-manage-agents-and-releases-declaratively]], [[FR-010-script-the-platform-from-the-cli]]
+**Tensions.** None known.

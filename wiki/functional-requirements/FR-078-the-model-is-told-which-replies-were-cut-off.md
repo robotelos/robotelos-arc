@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that the model is told which replies were cut off**, so that **when the agent builds its next answer, it reads the earlier replies in the conversation as if the person heard them all**.
+As a [[STK-002-customer-or-represented-party|customer]] I want **the model to be told which of its replies were cut off**, so that **its next answer doesn't rely on things I never heard**.
 
 Issue: [robotelos#202](https://github.com/robotelos/robotelos/issues/202).
 
@@ -37,7 +37,7 @@ Issue: [robotelos#202](https://github.com/robotelos/robotelos/issues/202).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-002-converse-with-agents-from-any-client]].
 - **Children:** none.
 
 > [!note] Open points

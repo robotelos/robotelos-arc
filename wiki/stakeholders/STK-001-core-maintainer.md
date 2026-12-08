@@ -5,7 +5,7 @@ title: Core maintainer
 status: draft
 created: 2026-12-08
 updated: 2026-12-08
-sources: []
+sources: ["[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]"]
 related: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
 tags: [stakeholder]
 aliases: []
@@ -34,4 +34,4 @@ without separate PR approval.
 - Docs drifting from code; agents implementing from outdated or proposed
   material.
 
-**Interactions.** None captured yet.
+**Interactions.** Reviews and merges the work of contributors and coding agents; sets the rules [[STK-003-agent-builder]] and [[STK-006-integrator]] build on.

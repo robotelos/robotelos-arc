@@ -25,15 +25,21 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0024](https://github.com/robotelos/robotelos/blob/main/docs/adr/0024-react-on-the-operation-ledger.md), section "Context".
+An earlier decision put ReAct on legacy scaffold tables, which have no fenced decisions and are marked not to be extended.
+
+Details: [ADR 0024](https://github.com/robotelos/robotelos/blob/main/docs/adr/0024-react-on-the-operation-ledger.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0024](https://github.com/robotelos/robotelos/blob/main/docs/adr/0024-react-on-the-operation-ledger.md).
+- The legacy tables
+- New ReAct tables
+- The engine's own tables
+
+The reasons for and against each are in [ADR 0024](https://github.com/robotelos/robotelos/blob/main/docs/adr/0024-react-on-the-operation-ledger.md).
 
 ## Decision Outcome
 
-ReAct on the Operation ledger: mapping, serving connections, secret resolver, lease handling, trace shape (decisions 5 and 9 accepted and 10 added in the fix round).
+A `react` run is an ordinary engine run on the engine's tables; no table is added. Each harness message maps to an Operation in the ledger, which also covers serving connections, resolving secrets and lease handling.
 
 - **robotelos status:** Accepted
 - **Implemented:** no

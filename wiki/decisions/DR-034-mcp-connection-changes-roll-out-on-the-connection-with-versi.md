@@ -25,15 +25,20 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0032](https://github.com/robotelos/robotelos/blob/main/docs/adr/0032-connection-rollout-and-versioned-credentials.md), section "Context".
+Re-applying an agent rollout after an MCP connection changed created no new generation, so a new URL or credential never reached the environment.
+
+Details: [ADR 0032](https://github.com/robotelos/robotelos/blob/main/docs/adr/0032-connection-rollout-and-versioned-credentials.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0032](https://github.com/robotelos/robotelos/blob/main/docs/adr/0032-connection-rollout-and-versioned-credentials.md).
+- Roll connection changes out through agent rollouts
+- A separate rollout on the connection
+
+The reasons for and against each are in [ADR 0032](https://github.com/robotelos/robotelos/blob/main/docs/adr/0032-connection-rollout-and-versioned-credentials.md).
 
 ## Decision Outcome
 
-MCP connection changes roll out on the connection, with versioned credentials (design open).
+A change of URL or credential gets its own gradual rollout on the connection, and credentials are versioned. Tool changes still go through a new server version and an agent rollout.
 
 - **robotelos status:** Accepted as direction
 - **Implemented:** no

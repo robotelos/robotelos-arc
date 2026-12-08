@@ -18,6 +18,8 @@ superseded-by:
 
 > follows [[arc42]] (section 4)
 
+**In short.** The platform is written in Go on PostgreSQL, with one API contract (protobuf) shared by the web console, the CLI, the MCP server and automation. The choice favours few moving parts that a small team and coding agents can maintain.
+
 ## Strategy
 
 - Platform services in Go, one module, standard library first, small packages with consumer-defined interfaces → maintainable by a small team and coding agents.

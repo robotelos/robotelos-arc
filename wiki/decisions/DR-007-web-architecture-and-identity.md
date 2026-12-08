@@ -25,15 +25,22 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0007](https://github.com/robotelos/robotelos/blob/main/docs/adr/0007-web-architecture-and-identity.md), section "Context".
+The old web UI was built on a commercial starter kit and on Supabase, coupled through hundreds of files. That code cannot go into an Apache-2.0 repository, and a paid licence would block contributors and self-hosters.
+
+Details: [ADR 0007](https://github.com/robotelos/robotelos/blob/main/docs/adr/0007-web-architecture-and-identity.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0007](https://github.com/robotelos/robotelos/blob/main/docs/adr/0007-web-architecture-and-identity.md).
+- Better Auth
+- Zitadel as the only identity provider
+- Keep Supabase
+- A Go control role with a REST API, and an external OIDC identity provider
+
+The reasons for and against each are in [ADR 0007](https://github.com/robotelos/robotelos/blob/main/docs/adr/0007-web-architecture-and-identity.md).
 
 ## Decision Outcome
 
-Web architecture and identity; the web hosting part is superseded by 0012.
+A Go control role offers a versioned REST API with an OpenAPI description. Identity comes from an external OIDC provider, Keycloak by default, and Robotelos stores no passwords. The web part of this record was later refined by [[DR-012-next-js-web-application-with-go-control-api]].
 
 - **robotelos status:** Proposed
 - **Implemented:** partly

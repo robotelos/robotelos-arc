@@ -21,4 +21,4 @@ stereotype:
 
 **In context.**  As built: Service `AgentRollouts` (`api/proto/robotelos/controlplane/v1/platform.proto`); ADR 0018; canary-and-blue-green-plan.md.
 
-**Distinguish from.** See the robotelos glossary, section 2 (https://github.com/robotelos/robotelos/blob/main/docs/architecture/README.md).
+**Distinguish from.** A [[DT-012-release]] is what can run; a rollout says which release should run in which environment. A promotion moves a release from one environment to the next.

@@ -18,6 +18,8 @@ superseded-by:
 
 > follows [[arc42]] (section 4)
 
+**In short.** Personal data is planned for from the start: conversations expire and can be erased, users can delete their accounts, telemetry carries no message content, and the product stores no audio.
+
 ## Strategy
 
 - Retention classes and erasure designed into the schema; GDPR handling as a first-class concern ([[DR-004-retention-erasure-and-gdpr]], proposed, partly built).

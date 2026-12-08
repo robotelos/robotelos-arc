@@ -25,15 +25,20 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0020](https://github.com/robotelos/robotelos/blob/main/docs/adr/0020-delete-personal-account.md), section "Context".
+Users must be able to delete their own account, but team ownership and foreign keys can block it, and credentials live in the identity provider.
+
+Details: [ADR 0020](https://github.com/robotelos/robotelos/blob/main/docs/adr/0020-delete-personal-account.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0020](https://github.com/robotelos/robotelos/blob/main/docs/adr/0020-delete-personal-account.md).
+- Admin-only deletion
+- Self-service deletion with confirmation and blocking rules
+
+The reasons for and against each are in [ADR 0020](https://github.com/robotelos/robotelos/blob/main/docs/adr/0020-delete-personal-account.md).
 
 ## Decision Outcome
 
-Self-service deletion of a personal account.
+A user deletes their account by confirming their email. Deletion is blocked while they own a team account or other blocking resources, which they must transfer or delete first.
 
 - **robotelos status:** Accepted
 - **Implemented:** yes

@@ -21,4 +21,4 @@ stereotype:
 
 **In context.** MCP servers are control-plane resources. In `react` the model calls tools directly; in `goal_task` a capability may be implemented by a tool through that path's own binding. As built: Resources `mcp_servers`, `mcp_tools` and their versions; service `McpServers`; client `runtime/controlplane/mcpclient`; mcp-servers-slice.md. Calling tools inside a run is not built (see robotelos-agent/README.md).
 
-**Distinguish from.** See the robotelos glossary, section 2 (https://github.com/robotelos/robotelos/blob/main/docs/architecture/README.md).
+**Distinguish from.** A [[DT-009-capability]] has a typed contract and belongs to `goal_task`; a tool belongs to `react` and is described only by the MCP server's schema.

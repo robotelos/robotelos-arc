@@ -24,17 +24,21 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-005-operator|operator]] I want **that build a reusable agent activity transcript and execution timeline**, so that **see the issue**.
+As a [[STK-005-operator|operator]] I want **one reusable activity transcript and timeline per run**, so that **I can follow and share what an agent did, step by step**.
 
 Issue: [robotelos#167](https://github.com/robotelos/robotelos/issues/167).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- History/live overlap, duplicate events, ordering and reconnect are covered by deterministic tests.
+- Pending inputs and approvals resolve consistently across multiple clients; mutations use existing commands.
+- Sensitive model reasoning, credentials and unauthorized details are never exposed.
+- Long transcripts remain usable; lazy loading, stable scrolling and accessibility are tested.
+- Update event-to-presentation mapping documentation.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-009-work-and-inspect-in-the-web-console]].
 - **Children:** none.
 
 > [!note] Open points

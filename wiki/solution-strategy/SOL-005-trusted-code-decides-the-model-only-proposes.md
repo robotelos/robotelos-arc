@@ -18,6 +18,8 @@ superseded-by:
 
 > follows [[arc42]] (section 4)
 
+**In short.** A language model may suggest what to do, but it never decides on its own. Ordinary, tested code checks every plan and every tool call against the agent's release and the user's rights before anything runs. Two ways of running an agent exist side by side, a planned one and a free tool loop, so they can be compared on the same tasks.
+
 ## Strategy
 
 - The model proposes semantic work; deterministic code validates, admits, compiles and authorizes it → a model cannot grant capabilities or invent executable topology (PRD invariant 5).

@@ -28,18 +28,20 @@ As a [[STK-005-operator|operator]] I want **to have accepted work survive failur
 
 **PROBLEM / GOAL**
 
-Source: PRD 5.2 and 5.4; acceptance outcome 6.
+Processes crash and networks fail in the middle of an external call, such as a booking. Retrying blindly can book twice; giving up loses accepted work. The platform must know exactly what happened and recover without guessing.
+
+Sources: PRD 5.2 and 5.4; acceptance outcome 6.
 
 **Success metric(s).**
 
-Not stated in the sources; the stories below carry testable acceptance criteria.
+See [[GOAL-002-no-accepted-work-lost-no-effect-duplicated]]: 0 duplicate or lost effects in the fault-injection suite (PRD acceptance outcome 6). The stories below carry the testable acceptance criteria.
 
 **Scope.** in: the features and stories below · out: see [[CTX-001-robotelos-platform-scope]].
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** none (top level).
+- **Children:** [[FR-020-resume-accepted-work-after-a-process-restart]], [[FR-021-reconcile-an-ambiguous-effect-instead-of-retrying-it]], [[FR-062-record-logical-llm-invocations-and-physical-attempts-for-aut]], [[FR-063-harden-provider-resilience-health-reporting-and-policy-based]], [[FR-090-the-owner-decides-what-a-shutdown-does-with-a-cancelled-disp]].
 
 > [!note] Open points
 > No success metric in the sources.

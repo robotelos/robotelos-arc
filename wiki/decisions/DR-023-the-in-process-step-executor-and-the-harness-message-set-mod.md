@@ -25,15 +25,21 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0021](https://github.com/robotelos/robotelos/blob/main/docs/adr/0021-in-process-step-executor-and-the-harness-message-set.md), section "Context".
+The `react` strategy needs a loop: ask the model, run tools, ask again. Four documents described different owners for that loop, and the remote harness stream wasn't built.
+
+Details: [ADR 0021](https://github.com/robotelos/robotelos/blob/main/docs/adr/0021-in-process-step-executor-and-the-harness-message-set.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0021](https://github.com/robotelos/robotelos/blob/main/docs/adr/0021-in-process-step-executor-and-the-harness-message-set.md).
+- A framework loop (Genkit or ADK)
+- Build the remote harness stream first
+- An engine-owned loop with an in-process step executor
+
+The reasons for and against each are in [ADR 0021](https://github.com/robotelos/robotelos/blob/main/docs/adr/0021-in-process-step-executor-and-the-harness-message-set.md).
 
 ## Decision Outcome
 
-The in-process step executor and the harness message set.
+The engine owns the loop. A strategy is a pure decision over committed state, and Genkit performs one model step without running tools. The harness speaks four messages (Model, Invoke, Emit, Yield), executed in-process for now.
 
 - **robotelos status:** Accepted
 - **Implemented:** no

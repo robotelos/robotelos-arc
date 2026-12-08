@@ -24,17 +24,21 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-005-operator|operator]] I want **that add operational dashboards using existing telemetry and execution projections**, so that **see the issue**.
+As a [[STK-005-operator|operator]] I want **operational dashboards built from existing telemetry and execution data**, so that **I can watch the platform's health without extra tooling**.
 
 Issue: [robotelos#172](https://github.com/robotelos/robotelos/issues/172).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Dashboard distinguishes no data, stale data and zero values; units, time ranges and definitions are explicit.
+- All aggregations respect account scope and avoid unbounded queries or cardinality growth.
+- Fixture tests validate counts and distributions; charts have accessible text/table equivalents.
+- Usage/cost is labeled estimated when appropriate; no invented metrics or sensitive payloads.
+- Document data sources and performance budget.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-009-work-and-inspect-in-the-web-console]].
 - **Children:** none.
 
 > [!note] Open points

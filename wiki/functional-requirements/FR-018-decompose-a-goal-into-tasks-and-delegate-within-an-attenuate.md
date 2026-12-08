@@ -24,22 +24,26 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-003-agent-builder|agent builder]] I want **to decompose a goal into tasks and delegate within an attenuated grant**, so that **the outcome named in the PRD holds**.
+As a [[STK-003-agent-builder|agent builder]] I want **to decompose a goal into tasks and delegate within an attenuated grant**, so that **a large request is split into checked steps, and work handed to a sub-agent can never do more than the parent was allowed to**.
 
 **PROBLEM / GOAL**
 
-From the PRD; see the parent epic.
+Big goals need several steps, and some steps are better done by a specialised agent. A delegated step must not gain rights, budget or a different release along the way.
 
 **Success metric(s).**
 
-- Given one goal, when it is planned, then it produces tasks, and a delegated task runs as a pinned child execution with attenuated capability and budget.
+Delegated tasks that exceed the parent's capability or budget: 0.
 
-**Scope.** see the parent epic.
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+
+- **Given** one goal **when** it is planned **then** it produces tasks, and a delegated task runs as a pinned child execution with attenuated capability and budget.
+
+**Scope.** in: the behaviour above · out: what the parent epic and [[CTX-001-robotelos-platform-scope]] exclude.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** [[FR-003-have-goals-pursued-through-planned-tasks]].
+- **Children:** none.
 
 > [!note] Open points
 > None.

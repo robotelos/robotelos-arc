@@ -32,11 +32,11 @@ and can run fully self-hosted with no vendor-operated service in the path.
 > (https://github.com/robotelos/robotelos/blob/main/docs/PRD.md) and the README tagline "Engineering purposeful autonomy". No
 > workshop took place; [[STK-001-core-maintainer]] confirms or rewrites it.
 
-**Objectives.** see `parent:` backlinks.
+**Objectives.** [[GOAL-002-no-accepted-work-lost-no-effect-duplicated]], [[GOAL-003-continue-any-conversation-on-any-client]], [[GOAL-004-tenants-never-see-each-other]], [[GOAL-005-install-and-run-fully-self-hosted]], [[GOAL-006-voice-conversations-as-reliable-as-text]], [[GOAL-007-planner-quality-proven-with-small-models]].
 
 ## Impact
 
-- **Addressed stakeholders:** see `beneficiary:`.
+- **Addressed stakeholders:** [[STK-001-core-maintainer]].
 - **Served by:** projected from the FRs that name this goal.
 
 > [!note] Open points

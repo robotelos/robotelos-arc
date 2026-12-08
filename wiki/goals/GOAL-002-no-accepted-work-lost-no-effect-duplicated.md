@@ -15,7 +15,7 @@ parent: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
 metric: "duplicate or lost effects in the fault-injection suite"
 baseline: "not measured as one number"
 target: "0"
-horizon: "not stated"
+horizon: "first release v0.1.0"
 ---
 
 # No accepted work lost, no effect duplicated
@@ -26,12 +26,15 @@ horizon: "not stated"
 - **Advantage.** Operators recover without double bookings or guessed outcomes
 - **Metric.** duplicate or lost effects in the fault-injection suite (origin: PRD acceptance outcome 6).
 
-**Parent.** see `parent:`.
+**Parent.** [[GOAL-001-durable-recoverable-agents-that-people-talk-to]].
 
 ## Impact
 
-- **Addressed stakeholders:** see `beneficiary:`.
+- **Addressed stakeholders:** [[STK-005-operator]], [[STK-002-customer-or-represented-party]].
 - **Served by:** projected from the FRs that name this goal.
 
 > [!note] Open points
 > No horizon in the sources.
+
+> [!assumption]
+> Horizon "first release v0.1.0" is proposed from [ADR 0037](https://github.com/robotelos/robotelos/blob/main/docs/adr/0037-release-versioning-and-publishing.md) (first release v0.1.0; the voice gateway is not part of it). Not confirmed by the owner.

@@ -25,15 +25,20 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0006](https://github.com/robotelos/robotelos/blob/main/docs/adr/0006-opentelemetry-api-in-core-packages.md), section "Context".
+The core packages were standard-library only, but logs, metrics and traces must follow the call stack through core code.
+
+Details: [ADR 0006](https://github.com/robotelos/robotelos/blob/main/docs/adr/0006-opentelemetry-api-in-core-packages.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0006](https://github.com/robotelos/robotelos/blob/main/docs/adr/0006-opentelemetry-api-in-core-packages.md).
+- Keep the core free of dependencies and wrap telemetry behind own interfaces
+- Allow the OpenTelemetry API, but not the SDK, in the core
+
+The reasons for and against each are in [ADR 0006](https://github.com/robotelos/robotelos/blob/main/docs/adr/0006-opentelemetry-api-in-core-packages.md).
 
 ## Decision Outcome
 
-The OpenTelemetry API is allowed in the core packages.
+Core packages may import the small, stable OpenTelemetry API, which does nothing until a process installs an SDK. Only the server processes install the SDK and exporters.
 
 - **robotelos status:** Accepted
 - **Implemented:** yes

@@ -24,17 +24,21 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-005-operator|operator]] I want **that add an Execution Explorer backed by authoritative execution state**, so that **see the issue**.
+As a [[STK-005-operator|operator]] I want **an Execution Explorer in the console, backed by the engine's real state**, so that **I can see what a run did without querying the database**.
 
 Issue: [robotelos#165](https://github.com/robotelos/robotelos/issues/165).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Authorized user can find an execution and open the same canonical detail from all entry points.
+- Status and progress are derived from persisted state; reload/reconnect does not reset them.
+- Account isolation is enforced on list and detail queries; missing/unauthorized IDs are handled consistently.
+- A deterministic dinner scenario demonstrates execution, pending input, completion and failure in Playwright.
+- Document query contracts, ownership and UI navigation.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-009-work-and-inspect-in-the-web-console]].
 - **Children:** none.
 
 > [!note] Open points

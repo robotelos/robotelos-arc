@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-003-agent-builder|agent builder]] I want **that an Agent file names its model, prompt, personality, skills and sub-agents**, so that **the declared-resources plan needs agent files that people can read and write by hand, and that a later `get` can produce**.
+As a [[STK-003-agent-builder|agent builder]] I want **an Agent file that names its model, prompt, personality, skills and sub-agents**, so that **I can write and review agent definitions by hand in version control**.
 
 Issue: [robotelos#225](https://github.com/robotelos/robotelos/issues/225).
 
@@ -42,7 +42,7 @@ Issue: [robotelos#225](https://github.com/robotelos/robotelos/issues/225).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-010-script-the-platform-from-the-cli]].
 - **Children:** none.
 
 > [!note] Open points

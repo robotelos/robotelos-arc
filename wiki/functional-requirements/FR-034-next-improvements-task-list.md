@@ -24,23 +24,23 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that next improvements (task list)**, so that **see the issue**.
+As a [[STK-002-customer-or-represented-party|customer]] I want **the goal agent to handle everyday requests the way people actually phrase them: days and times in separate messages, corrections, alternatives and repeated wishes**, so that **I get what I meant without repeating myself and without wrong or duplicate bookings**.
 
 Issue: [robotelos#50](https://github.com/robotelos/robotelos/issues/50).
 
 **PROBLEM / GOAL**
 
-Tracking issue with sub-tasks: [robotelos#50](https://github.com/robotelos/robotelos/issues/50).
+Recorded runs show the goal agent losing open questions, inventing times, dropping corrections and trying alternatives in the wrong order. The tracking issue [robotelos#50](https://github.com/robotelos/robotelos/issues/50) collects the fixes as the stories below.
 
 **Success metric(s).**
 
-See the issue.
+Every story below passes its acceptance criteria, and the narrator and planner evaluations show no regression (see [[GOAL-007-planner-quality-proven-with-small-models]]).
 
-**Scope.** see the issue.
+**Scope.** in: the sub-tasks of the tracking issue · out: what the parent epic excludes.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-003-have-goals-pursued-through-planned-tasks]].
 - **Children:** none.
 
 > [!note] Open points

@@ -24,22 +24,26 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **to activate a goal only by an authorized decision**, so that **the outcome named in the PRD holds**.
+As a [[STK-002-customer-or-represented-party|customer]] I want **to activate a goal only by an authorized decision**, so that **asking again, or a message that only sounds like a request, never starts duplicate or unwanted work**.
 
 **PROBLEM / GOAL**
 
-From the PRD; see the parent epic.
+A model reading a conversation may think a goal was requested when it wasn't, or the person may repeat a request that is already being handled. Only an authorized, checked decision may start work.
 
 **Success metric(s).**
 
-- Given a goal already satisfied, when the person asks again, then no duplicate work is created.
+Duplicate goals created by a repeated request: 0.
 
-**Scope.** see the parent epic.
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+
+- **Given** a goal already satisfied **when** the person asks again **then** no duplicate work is created.
+
+**Scope.** in: the behaviour above · out: what the parent epic and [[CTX-001-robotelos-platform-scope]] exclude.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** [[FR-003-have-goals-pursued-through-planned-tasks]].
+- **Children:** none.
 
 > [!note] Open points
 > None.

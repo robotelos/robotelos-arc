@@ -28,4 +28,4 @@ testable: false
 Origin: robotelos interaction-reliability.md (PROPOSED), section 3.
 
 **Applies to.** [[FR-003-have-goals-pursued-through-planned-tasks]]
-**Tensions.** None captured yet.
+**Tensions.** [[QR-012-speech-is-understood-correctly]]: fewer clarifying questions means more risk of acting on a misunderstanding.

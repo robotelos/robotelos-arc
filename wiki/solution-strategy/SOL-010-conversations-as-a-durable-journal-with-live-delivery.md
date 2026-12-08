@@ -18,6 +18,8 @@ superseded-by:
 
 > follows [[arc42]] (section 4)
 
+**In short.** A conversation is a durable, ordered log. A client that reconnects catches up from where it left off, and live updates only tell clients that something new is there. On voice calls, Robotelos records what the person actually heard before they interrupted.
+
 ## Strategy
 
 - The conversation is a durable, ordered journal; clients attach with snapshot and replay; notifications are wakeups only → any client can reconnect without losing or repeating work ([[DR-010-delivery-layer-for-the-robotelos-conversation-protocol]]).

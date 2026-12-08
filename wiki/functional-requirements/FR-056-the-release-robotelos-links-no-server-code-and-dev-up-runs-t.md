@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-003-agent-builder|agent builder]] I want **that the release robotelos links no server code, and dev up runs the released servers as child processes**, so that **today `robotelos dev up` used to run the server code inside the command-line program and needed Docker to run Postgres**.
+As a [[STK-003-agent-builder|agent builder]] I want **the released CLI to contain no server code, with `dev up` running the released servers**, so that **the local stack runs the same binaries as production, without Docker**.
 
 Issue: [robotelos#139](https://github.com/robotelos/robotelos/issues/139).
 
@@ -41,7 +41,7 @@ Issue: [robotelos#139](https://github.com/robotelos/robotelos/issues/139).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-010-script-the-platform-from-the-cli]].
 - **Children:** none.
 
 > [!note] Open points

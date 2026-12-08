@@ -27,5 +27,5 @@ testable: true
 
 Origin: robotelos fault-injection-strategy.md, tier 3.
 
-**Applies to.** No FRs linked yet.
-**Tensions.** None captured yet.
+**Applies to.** [[FR-008-manage-secrets-and-credentials-safely]], [[FR-006-run-robotelos-self-hosted]]
+**Tensions.** None known.

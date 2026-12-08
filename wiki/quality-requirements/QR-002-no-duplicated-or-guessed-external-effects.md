@@ -27,5 +27,5 @@ testable: false
 
 > [!note] The measure is a draft, proposed by the agent and kept as such by the core maintainer ([[raw/sources/SRC-001-robotelos-prd-2026-12-02]], closing round Q3); set `testable: true` once a test suite checks it. The PRD states the rule without a threshold.
 
-**Applies to.** No FRs captured yet.
-**Tensions.** None captured yet.
+**Applies to.** [[FR-004-execute-work-durably-with-safe-effects]], [[FR-021-reconcile-an-ambiguous-effect-instead-of-retrying-it]], [[FR-030-the-next-fallback-choice-runs-only-after-a-refusal-with-evid]], [[FR-036-a-repeated-request-in-one-conversation-does-not-create-a-sec]]
+**Tensions.** [[QR-001-accepted-work-survives-restarts-and-lost-clients]]: an UNKNOWN outcome stops automatic progress until it is reconciled.

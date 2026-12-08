@@ -24,22 +24,26 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-005-operator|operator]] I want **to reconcile an ambiguous effect instead of retrying it**, so that **the outcome named in the PRD holds**.
+As a [[STK-005-operator|operator]] I want **to reconcile an ambiguous effect instead of retrying it**, so that **an external change is never done twice or reported as done when nobody knows**.
 
 **PROBLEM / GOAL**
 
-From the PRD; see the parent epic.
+A process can fail after an external provider made a change but before Robotelos stored the answer. Retrying could duplicate it, and assuming success could be wrong.
 
 **Success metric(s).**
 
-- Given a fault after the provider committed but before the response is stored, when the run recovers, then the effect is UNKNOWN, is reconciled by idempotency key or evidence, and causes no duplicate booking.
+Duplicate bookings in the commit-then-crash fault test: 0.
 
-**Scope.** see the parent epic.
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+
+- **Given** a fault after the provider committed but before the response is stored **when** the run recovers **then** the effect is UNKNOWN, is reconciled by idempotency key or evidence, and causes no duplicate booking.
+
+**Scope.** in: the behaviour above · out: what the parent epic and [[CTX-001-robotelos-platform-scope]] exclude.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** [[FR-004-execute-work-durably-with-safe-effects]].
+- **Children:** none.
 
 > [!note] Open points
 > None.

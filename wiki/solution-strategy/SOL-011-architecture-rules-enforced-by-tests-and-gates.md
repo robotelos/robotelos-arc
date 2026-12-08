@@ -18,6 +18,8 @@ superseded-by:
 
 > follows [[arc42]] (section 4)
 
+**In short.** Architecture rules are checked by tests and CI gates rather than by convention: forbidden imports fail the build, coverage never goes down, and the database is tested against a real PostgreSQL.
+
 ## Strategy
 
 - Dependency direction is enforced by Go internal visibility, depguard rules and the internal/architecture tests, not by convention ([[DR-035-monorepo-application-and-module-boundaries]]).

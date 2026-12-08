@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-004-tenant-administrator|tenant administrator]] I want **that a revoked fleet secret version stops resolving and its state is visible**, so that **today a credential stored in a fleet can be replaced, but no one can take an old value out of use**.
+As a [[STK-004-tenant-administrator|tenant administrator]] I want **to revoke one version of a fleet secret and see its state**, so that **a leaked or rotated key stops working at once**.
 
 Issue: [robotelos#193](https://github.com/robotelos/robotelos/issues/193).
 
@@ -42,7 +42,7 @@ Issue: [robotelos#193](https://github.com/robotelos/robotelos/issues/193).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-008-manage-secrets-and-credentials-safely]].
 - **Children:** none.
 
 > [!note] Open points

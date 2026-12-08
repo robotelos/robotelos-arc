@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that the gateway tells the journal what the person heard when speech is cut off**, so that **when the person talks over the agent and the agent stops, the journal currently has no record of how much of the reply was heard**.
+As a [[STK-002-customer-or-represented-party|customer]] I want **the voice gateway to record what I heard when I cut the agent off**, so that **the agent doesn't assume I heard everything**.
 
 Issue: [robotelos#198](https://github.com/robotelos/robotelos/issues/198).
 
@@ -39,7 +39,7 @@ Issue: [robotelos#198](https://github.com/robotelos/robotelos/issues/198).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-007-talk-to-agents-by-voice]].
 - **Children:** none.
 
 > [!note] Open points

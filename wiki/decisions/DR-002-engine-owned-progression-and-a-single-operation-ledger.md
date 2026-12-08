@@ -25,15 +25,22 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0002](https://github.com/robotelos/robotelos/blob/main/docs/adr/0002-engine-owned-progression-and-operation-ledger.md), section "Context".
+The earlier TypeScript system had five records describing the progress of the same run (a workflow journal, a tick ledger, an outbox, a harness journal and an operation record), and three documents named the owner of retries differently. Recovery after a crash depended on which of them was right.
+
+Details: [ADR 0002](https://github.com/robotelos/robotelos/blob/main/docs/adr/0002-engine-owned-progression-and-operation-ledger.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0002](https://github.com/robotelos/robotelos/blob/main/docs/adr/0002-engine-owned-progression-and-operation-ledger.md).
+- Keep the harness as owner of progression, with three separate durability records
+- Use Temporal or Restate as the workflow engine
+- Use DBOS Go
+- Let a Robotelos engine own progression, with one ledger in PostgreSQL
+
+The reasons for and against each are in [ADR 0002](https://github.com/robotelos/robotelos/blob/main/docs/adr/0002-engine-owned-progression-and-operation-ledger.md).
 
 ## Decision Outcome
 
-Engine-owned progression, one Operation ledger, fencing.
+A Robotelos engine owns progression. It claims a run with a fence epoch, decides the next step and commits state, intents and wake-ups in one PostgreSQL transaction. The harness only runs a bounded step and keeps no authoritative state. One Operation ledger replaces all earlier progress records. Temporal and Restate were rejected because their state lives outside PostgreSQL, so no step could commit atomically with Robotelos data; DBOS was excluded by the owner.
 
 - **robotelos status:** Accepted
 - **Implemented:** partly

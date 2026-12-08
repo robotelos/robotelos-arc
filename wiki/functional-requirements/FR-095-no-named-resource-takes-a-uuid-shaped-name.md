@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-004-tenant-administrator|tenant administrator]] I want **that no named resource takes a UUID-shaped name**, so that **a name must mean the resource it names, and an id must mean one resource**.
+As a [[STK-004-tenant-administrator|tenant administrator]] I want **no named resource to accept a UUID-shaped name**, so that **a name can never be confused with an id**.
 
 Issue: [robotelos#230](https://github.com/robotelos/robotelos/issues/230).
 
@@ -42,7 +42,7 @@ Issue: [robotelos#230](https://github.com/robotelos/robotelos/issues/230).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-001-manage-agents-and-releases-declaratively]].
 - **Children:** none.
 
 > [!note] Open points

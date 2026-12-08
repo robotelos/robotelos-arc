@@ -28,4 +28,4 @@ testable: false
 Origin: robotelos voice-quality-test-plan.md, gates table.
 
 **Applies to.** [[FR-007-talk-to-agents-by-voice]]
-**Tensions.** None captured yet.
+**Tensions.** [[QR-012-speech-is-understood-correctly]]: answering faster leaves less time to be sure what was said.

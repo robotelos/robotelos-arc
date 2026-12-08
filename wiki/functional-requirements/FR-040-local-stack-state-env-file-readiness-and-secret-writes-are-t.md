@@ -24,17 +24,23 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-003-agent-builder|agent builder]] I want **that local stack state, env file, readiness and secret writes are tested without Docker**, so that **the local development stack (`robotelos` CLI) has a coverage floor of 49% for its package, and the package is at about 50%**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **the local stack's state, env file, readiness and secret writes tested without Docker**, so that **the CLI's local stack stays reliable and its coverage can rise**.
 
 Issue: [robotelos#67](https://github.com/robotelos/robotelos/issues/67).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- *Given* a directory that does not exist yet, *when* the directory check runs on it, *then* the directory is created, the check returns no error, and no temporary file is left behind.
+- *Given* a path whose parent is a regular file, *when* the directory check runs on it, *then* it returns an error that names the path.
+- *Given* a stack directory, *when* the environment file is written, *then* the file holds the database password and the database name from the state, and its permissions are owner-only.
+- *Given* an environment file path whose parent cannot be created, *when* the environment file is written, *then* it returns an error and writes nothing.
+- *Given* a database address on a loopback port with nothing listening and a short timeout, *when* waiting for the database, *then* it returns an error that names the timeout, and it returns within a few seconds of that timeout.
+- *Given* a cancelled context, *when* waiting for the database, *then* it returns the context's error without waiting for the timeout.
+- Further criteria: see the issue.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-010-script-the-platform-from-the-cli]].
 - **Children:** none.
 
 > [!note] Open points

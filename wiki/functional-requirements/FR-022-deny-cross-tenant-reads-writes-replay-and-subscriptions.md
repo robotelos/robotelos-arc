@@ -24,22 +24,26 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-004-tenant-administrator|tenant administrator]] I want **to deny cross-tenant reads, writes, replay and subscriptions**, so that **the outcome named in the PRD holds**.
+As a [[STK-004-tenant-administrator|tenant administrator]] I want **to deny cross-tenant reads, writes, replay and subscriptions**, so that **my customers' data stays mine, whatever path a request or a background job takes**.
 
 **PROBLEM / GOAL**
 
-From the PRD; see the parent epic.
+Tenants share tables and connection pools. Isolation has to hold for every kind of access, including replay, subscriptions, reused pooled connections and background jobs.
 
 **Success metric(s).**
 
-- Given two tenants, when one reads, mutates, replays, links or subscribes to the other's rows or events, including after pooled-connection reuse and in background jobs, then access is denied.
+Cross-tenant accesses in the row-security and replay tests: 0.
 
-**Scope.** see the parent epic.
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+
+- **Given** two tenants **when** one reads, mutates, replays, links or subscribes to the other's rows or events, including after pooled-connection reuse and in background jobs **then** access is denied.
+
+**Scope.** in: the behaviour above · out: what the parent epic and [[CTX-001-robotelos-platform-scope]] exclude.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** [[FR-005-isolate-tenants-and-authorize-every-access]].
+- **Children:** none.
 
 > [!note] Open points
 > None.

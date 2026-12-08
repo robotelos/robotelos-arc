@@ -28,18 +28,20 @@ As a [[STK-002-customer-or-represented-party|customer]] I want **to start work i
 
 **PROBLEM / GOAL**
 
-Source: PRD 5.5; acceptance outcome 5.
+People switch devices and lose connections. If a conversation is tied to one connection, a reconnect loses messages or makes the person repeat a request, and the agent may do the work twice.
+
+Sources: PRD 5.5; acceptance outcome 5.
 
 **Success metric(s).**
 
-Not stated in the sources; the stories below carry testable acceptance criteria.
+See [[GOAL-003-continue-any-conversation-on-any-client]]: the two-client attach scenario (PRD acceptance outcome 5) passes with identical committed state on every main run. The stories below carry the testable acceptance criteria.
 
 **Scope.** in: the features and stories below · out: see [[CTX-001-robotelos-platform-scope]].
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** none (top level).
+- **Children:** [[FR-014-attach-a-client-to-a-running-conversation-with-snapshot-and]], [[FR-015-send-idempotent-version-checked-commands-from-several-client]], [[FR-016-see-progress-and-approvals-without-private-model-data]], [[FR-053-a-turn-s-span-carries-the-load-run-id-so-the-run-link-finds]], [[FR-058-harden-robocop-realtime-delivery-recovery-and-backpressure-c]], [[FR-073-a-voice-client-can-record-how-much-of-an-agent-message-was-h]], [[FR-074-a-message-shows-whether-it-was-interrupted]], [[FR-076-a-spoken-answer-does-not-bind-to-a-choice-the-person-did-not]], [[FR-077-an-unheard-choice-is-asked-again-and-the-old-question-is-sup]], [[FR-078-the-model-is-told-which-replies-were-cut-off]], [[FR-080-conversation-messages-say-whether-they-were-interrupted]].
 
 > [!note] Open points
 > No success metric in the sources.

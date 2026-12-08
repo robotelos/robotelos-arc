@@ -25,15 +25,21 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0033](https://github.com/robotelos/robotelos/blob/main/docs/adr/0033-robotelos-assistant-starts-as-a-react-agent.md), section "Context".
+The earlier product had a data-defined assistant (a prompt, skills and platform tools) and a hand-coded agent service. Robotelos needed a first version of its assistant.
+
+Details: [ADR 0033](https://github.com/robotelos/robotelos/blob/main/docs/adr/0033-robotelos-assistant-starts-as-a-react-agent.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0033](https://github.com/robotelos/robotelos/blob/main/docs/adr/0033-robotelos-assistant-starts-as-a-react-agent.md).
+- Port the hand-coded service
+- Start with `goal_task`
+- Port the data-defined assistant as a `react` agent
+
+The reasons for and against each are in [ADR 0033](https://github.com/robotelos/robotelos/blob/main/docs/adr/0033-robotelos-assistant-starts-as-a-react-agent.md).
 
 ## Decision Outcome
 
-The Robotelos Assistant starts as a `react` agent; a `goal_task` version later.
+The assistant starts as a `react` agent with its prompt, five skills and the platform MCP tools. A `goal_task` version follows later, and the two are compared.
 
 - **robotelos status:** Accepted
 - **Implemented:** no

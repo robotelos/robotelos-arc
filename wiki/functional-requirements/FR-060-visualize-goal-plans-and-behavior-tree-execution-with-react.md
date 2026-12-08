@@ -24,17 +24,20 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-005-operator|operator]] I want **that visualize goal plans and behavior-tree execution with React Flow**, so that **see the issue**.
+As a [[STK-005-operator|operator]] I want **goal plans and behavior-tree execution shown as a graph**, so that **I can see at a glance which step a run is on and why it stopped**.
 
 Issue: [robotelos#166](https://github.com/robotelos/robotelos/issues/166).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Deterministic goal/task/BT fixtures render correct hierarchy, node types, status and selected details.
+- Live committed changes update graph without replacing stable node identities or losing selection.
+- Large graph fixture has measured rendering cost and usable layout; keyboard-accessible textual alternative exists.
+- No client-side mutation of the plan or orchestration; tests cover unknown node type and incomplete data.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-009-work-and-inspect-in-the-web-console]].
 - **Children:** none.
 
 > [!note] Open points

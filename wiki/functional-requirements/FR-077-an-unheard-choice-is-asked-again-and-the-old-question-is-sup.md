@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that an unheard choice is asked again, and the old question is superseded**, so that **when a spoken answer is refused because the question was not heard, the agent has no open question left to act on**.
+As a [[STK-002-customer-or-represented-party|customer]] I want **a choice I didn't hear to be asked again, replacing the old question**, so that **I can still answer, and the old question can't be acted on**.
 
 Issue: [robotelos#201](https://github.com/robotelos/robotelos/issues/201).
 
@@ -37,7 +37,7 @@ Issue: [robotelos#201](https://github.com/robotelos/robotelos/issues/201).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-002-converse-with-agents-from-any-client]].
 - **Children:** none.
 
 > [!note] Open points

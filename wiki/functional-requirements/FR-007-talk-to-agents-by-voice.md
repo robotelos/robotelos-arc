@@ -28,18 +28,20 @@ As a [[STK-002-customer-or-represented-party|customer]] I want **to talk to an a
 
 **PROBLEM / GOAL**
 
-Source: robotelos voice issues; ADR 0038.
+On the phone, people interrupt, pause and talk over the agent. If the platform assumes everything it said was heard, or cuts in at the wrong moment, the conversation goes wrong in ways text never does.
+
+Sources: robotelos voice issues; ADR 0038.
 
 **Success metric(s).**
 
-Not stated in the sources; the stories below carry testable acceptance criteria.
+See [[GOAL-006-voice-conversations-as-reliable-as-text]]: voice gates Q1 to Q6 pass on three consecutive main runs. The stories below carry the testable acceptance criteria.
 
 **Scope.** in: the features and stories below · out: see [[CTX-001-robotelos-platform-scope]].
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** none (top level).
+- **Children:** [[FR-041-the-livekit-tone-and-captions-test-runs-in-ci-instead-of-ski]], [[FR-045-the-pause-cause-of-a-failed-stop-check-is-named-in-the-repor]], [[FR-075-the-gateway-tells-the-journal-what-the-person-heard-when-spe]], [[FR-082-a-barge-in-spec-fails-when-the-journal-does-not-say-what-was]], [[FR-083-a-spoken-answer-given-before-the-question-was-played-is-not]], [[FR-084-a-call-is-recorded-only-when-the-caller-process-and-the-star]], [[FR-087-gate-q6-passes-on-three-consecutive-main-runs-of-the-voice-c]], [[FR-098-a-real-livekit-test-call-keeps-what-the-agent-said]].
 
 > [!note] Open points
 > No success metric in the sources.

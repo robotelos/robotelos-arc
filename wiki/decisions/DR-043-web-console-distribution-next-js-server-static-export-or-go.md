@@ -25,15 +25,21 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0039](https://github.com/robotelos/robotelos/blob/main/docs/adr/0039-web-console-distribution.md), section "Context".
+An issue asked whether the web console could ship without a Node runtime, as a static export or a single-page app served by Go.
+
+Details: [ADR 0039](https://github.com/robotelos/robotelos/blob/main/docs/adr/0039-web-console-distribution.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0039](https://github.com/robotelos/robotelos/blob/main/docs/adr/0039-web-console-distribution.md).
+- A. Keep the Next.js server
+- B. Next.js static export
+- C. A single-page app served by Go
+
+The reasons for and against each are in [ADR 0039](https://github.com/robotelos/robotelos/blob/main/docs/adr/0039-web-console-distribution.md).
 
 ## Decision Outcome
 
-Web console distribution: keep the Next.js server, no static export, Go-served SPA only on stated triggers (issue #174).
+Keep the Next.js server for now. A static export isn't feasible without removing server features, and a Go-served app would be a rewrite of the console's data layer. New code is written so that option C stays possible.
 
 - **robotelos status:** Proposed
 - **Implemented:** no

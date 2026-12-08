@@ -25,15 +25,21 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0035](https://github.com/robotelos/robotelos/blob/main/docs/adr/0035-fine-grained-authorization.md), section "Context".
+Authorization is account roles, ownership rules and row-level security. The capability policy allows everything and is checked at plan admission rather than at dispatch.
+
+Details: [ADR 0035](https://github.com/robotelos/robotelos/blob/main/docs/adr/0035-fine-grained-authorization.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0035](https://github.com/robotelos/robotelos/blob/main/docs/adr/0035-fine-grained-authorization.md).
+- A. Extend the native model in PostgreSQL
+- B. OpenFGA now
+- C. Another relationship store
+
+The reasons for and against each are in [ADR 0035](https://github.com/robotelos/robotelos/blob/main/docs/adr/0035-fine-grained-authorization.md).
 
 ## Decision Outcome
 
-Fine-grained authorization: extend the native model, task grants, no relationship store now.
+Extend the native model: rights, the ledger and fencing stay in one database and transaction. A relationship store like OpenFGA is not introduced now, because it could not check atomically with the ledger and would add a second source of truth.
 
 - **robotelos status:** Proposed
 - **Implemented:** no

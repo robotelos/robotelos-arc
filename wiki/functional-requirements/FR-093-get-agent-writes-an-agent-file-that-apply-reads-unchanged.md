@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-003-agent-builder|agent builder]] I want **that get agent writes an Agent file that apply reads unchanged**, so that **the round trip is the proof that the file format and the stored agent agree**.
+As a [[STK-003-agent-builder|agent builder]] I want **`get agent` to write a file that `apply` reads back unchanged**, so that **the file is a faithful copy of the stored agent**.
 
 Issue: [robotelos#226](https://github.com/robotelos/robotelos/issues/226).
 
@@ -42,7 +42,7 @@ Issue: [robotelos#226](https://github.com/robotelos/robotelos/issues/226).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-010-script-the-platform-from-the-cli]].
 - **Children:** none.
 
 > [!note] Open points

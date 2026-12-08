@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that a call is recorded only when the caller process and the start request both allow it**, so that **a test call should be recorded only when the caller service was started to allow it and the test asks for it**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **a test call recorded only when both the caller process and the start request allow it**, so that **nobody is recorded by accident**.
 
 Issue: [robotelos#209](https://github.com/robotelos/robotelos/issues/209).
 
@@ -38,7 +38,7 @@ Issue: [robotelos#209](https://github.com/robotelos/robotelos/issues/209).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-007-talk-to-agents-by-voice]].
 - **Children:** none.
 
 > [!note] Open points

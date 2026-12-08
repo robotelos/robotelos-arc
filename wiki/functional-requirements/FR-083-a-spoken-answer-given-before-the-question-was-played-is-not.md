@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that a spoken answer given before the question was played is not taken**, so that **nothing tests the case where the person answers a question before it was played to them**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **a test for an answer given before the question was played**, so that **the protection against answering unheard questions is proven**.
 
 Issue: [robotelos#207](https://github.com/robotelos/robotelos/issues/207).
 
@@ -36,7 +36,7 @@ Issue: [robotelos#207](https://github.com/robotelos/robotelos/issues/207).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-007-talk-to-agents-by-voice]].
 - **Children:** none.
 
 > [!note] Open points

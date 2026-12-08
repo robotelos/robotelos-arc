@@ -24,22 +24,26 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-005-operator|operator]] I want **to resume accepted work after a process restart**, so that **the outcome named in the PRD holds**.
+As a [[STK-005-operator|operator]] I want **to resume accepted work after a process restart**, so that **a crash or a deployment never loses work a customer already handed over**.
 
 **PROBLEM / GOAL**
 
-From the PRD; see the parent epic.
+Data plane processes are restarted for deployments and crash on faults. Work that was accepted before the restart must carry on from where it stopped.
 
 **Success metric(s).**
 
-- Given a run with accepted work, when the data plane is killed and restarted, then the run resumes from its last recorded Operation.
+Accepted runs lost after a kill and restart of the data plane: 0.
 
-**Scope.** see the parent epic.
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+
+- **Given** a run with accepted work **when** the data plane is killed and restarted **then** the run resumes from its last recorded Operation.
+
+**Scope.** in: the behaviour above · out: what the parent epic and [[CTX-001-robotelos-platform-scope]] exclude.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** [[FR-004-execute-work-durably-with-safe-effects]].
+- **Children:** none.
 
 > [!note] Open points
 > None.

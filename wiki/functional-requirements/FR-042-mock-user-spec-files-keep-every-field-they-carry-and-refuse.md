@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-003-agent-builder|agent builder]] I want **that mock-user spec files keep every field they carry and refuse unknown keys**, so that **`robotelos mock-user create` and `robotelos mock-user update` read their `--spec-file` and silently drop some of its fields**.
+As a [[STK-003-agent-builder|agent builder]] I want **mock-user spec files to keep every field and refuse unknown keys**, so that **a typo or a dropped field in my file never goes unnoticed**.
 
 Issue: [robotelos#92](https://github.com/robotelos/robotelos/issues/92).
 
@@ -39,7 +39,7 @@ Issue: [robotelos#92](https://github.com/robotelos/robotelos/issues/92).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-010-script-the-platform-from-the-cli]].
 - **Children:** none.
 
 > [!note] Open points

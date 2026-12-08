@@ -28,4 +28,4 @@ testable: false
 Origin: robotelos observability.md, approval.time_to_answer.
 
 **Applies to.** [[FR-019-approve-the-exact-effect-before-it-happens]]
-**Tensions.** None captured yet.
+**Tensions.** [[QR-001-accepted-work-survives-restarts-and-lost-clients]]: an expired approval ends a step that was already accepted.

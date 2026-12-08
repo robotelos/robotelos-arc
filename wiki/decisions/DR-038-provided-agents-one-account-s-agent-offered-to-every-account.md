@@ -25,15 +25,20 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0034](https://github.com/robotelos/robotelos/blob/main/docs/adr/0034-provided-agents.md), section "Context".
+The earlier product offered its assistant to every workspace through a publisher account. In Robotelos an agent belongs to one account.
+
+Details: [ADR 0034](https://github.com/robotelos/robotelos/blob/main/docs/adr/0034-provided-agents.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0034](https://github.com/robotelos/robotelos/blob/main/docs/adr/0034-provided-agents.md).
+- Build provided agents now
+- Accept the direction and defer it
+
+The reasons for and against each are in [ADR 0034](https://github.com/robotelos/robotelos/blob/main/docs/adr/0034-provided-agents.md).
 
 ## Decision Outcome
 
-Provided agents: one account's agent offered to every account (deferred, design open).
+Robotelos will be able to offer one account's agent to every account, but it is deferred. Until then the assistant lives in one account.
 
 - **robotelos status:** Accepted as direction
 - **Implemented:** no

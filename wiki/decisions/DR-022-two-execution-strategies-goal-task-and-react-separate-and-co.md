@@ -25,15 +25,22 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0020](https://github.com/robotelos/robotelos/blob/main/docs/adr/0020-two-execution-strategies-goal-task-and-react.md), section "Context".
+Robotelos had one execution path (goal, plan, behavior tree over capabilities). The owner wanted a second one that developers already know, a model loop with tools. Sharing machinery between the two would have made them impossible to compare.
+
+Details: [ADR 0020](https://github.com/robotelos/robotelos/blob/main/docs/adr/0020-two-execution-strategies-goal-task-and-react.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0020](https://github.com/robotelos/robotelos/blob/main/docs/adr/0020-two-execution-strategies-goal-task-and-react.md).
+- One universal loop
+- Strategy inferred from name or prompt
+- One shared provider and policy per binding type
+- Two separate strategies chosen by one field
+
+The reasons for and against each are in [ADR 0020](https://github.com/robotelos/robotelos/blob/main/docs/adr/0020-two-execution-strategies-goal-task-and-react.md).
 
 ## Decision Outcome
 
-Two execution strategies, `goal_task` and `react`, separate and comparable.
+Agents choose `goal_task` or `react` with one field, and the immutable release pins it. The two strategies share the engine and ledger but no strategy-specific machinery, so they can be compared on the same tasks.
 
 - **robotelos status:** Accepted
 - **Implemented:** partly

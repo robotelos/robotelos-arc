@@ -21,4 +21,4 @@ stereotype:
 
 **In context.**  As built: Interface `engine.Provider` with `Invoke` and `Lookup` (`runtime/dataplane/engine/types.go`). ADR 0022 fixes this as one of two abstractions; no third is added.
 
-**Distinguish from.** See the robotelos glossary, section 2 (https://github.com/robotelos/robotelos/blob/main/docs/architecture/README.md).
+**Distinguish from.** A [[DT-018-sandbox-provider]] manages an isolated environment that outlives a call; an execution provider runs one call. The [[DT-029-broker]] supplies its credential.

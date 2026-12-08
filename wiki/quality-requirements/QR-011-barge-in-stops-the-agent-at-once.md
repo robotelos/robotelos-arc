@@ -28,4 +28,4 @@ testable: false
 Origin: robotelos voice-quality-test-plan.md, gates table.
 
 **Applies to.** [[FR-007-talk-to-agents-by-voice]]
-**Tensions.** None captured yet.
+**Tensions.** [[QR-012-speech-is-understood-correctly]]: stopping at the first sound also stops on noise and backchannels ("mhm").

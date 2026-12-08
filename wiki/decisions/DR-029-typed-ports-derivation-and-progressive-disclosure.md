@@ -25,15 +25,22 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0027](https://github.com/robotelos/robotelos/blob/main/docs/adr/0027-typed-ports-derivation-and-progressive-disclosure.md), section "Context".
+The planner prompt carried every capability with every input, so it grew with the catalog, and a step could not use the output of an earlier step.
+
+Details: [ADR 0027](https://github.com/robotelos/robotelos/blob/main/docs/adr/0027-typed-ports-derivation-and-progressive-disclosure.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0027](https://github.com/robotelos/robotelos/blob/main/docs/adr/0027-typed-ports-derivation-and-progressive-disclosure.md).
+- Hand-written decompositions per task
+- Let the model compose everything
+- Types inferred from field names
+- Typed inputs and outputs, with derivation and progressive disclosure
+
+The reasons for and against each are in [ADR 0027](https://github.com/robotelos/robotelos/blob/main/docs/adr/0027-typed-ports-derivation-and-progressive-disclosure.md).
 
 ## Decision Outcome
 
-Typed ports, derivation and progressive disclosure.
+Capability inputs and outputs carry semantic types. An unfilled typed input becomes a precondition the planner must satisfy, a typed output is an effect, and steps are derived from these contracts. The model sees capabilities progressively instead of the whole catalog.
 
 - **robotelos status:** Accepted
 - **Implemented:** yes

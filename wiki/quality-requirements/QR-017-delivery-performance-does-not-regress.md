@@ -27,5 +27,5 @@ testable: true
 
 Origin: robotelos benchmarks.md.
 
-**Applies to.** No FRs linked yet.
-**Tensions.** None captured yet.
+**Applies to.** [[FR-058-harden-robocop-realtime-delivery-recovery-and-backpressure-c]]
+**Tensions.** None known.

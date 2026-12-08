@@ -25,15 +25,21 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0016](https://github.com/robotelos/robotelos/blob/main/docs/adr/0016-openbao-as-portable-secrets-backend.md), section "Context".
+[[DR-005-secrets-and-credential-encryption-on-aws]] chose AWS, which doesn't fit on-premises or multi-cloud installations.
+
+Details: [ADR 0016](https://github.com/robotelos/robotelos/blob/main/docs/adr/0016-openbao-as-portable-secrets-backend.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0016](https://github.com/robotelos/robotelos/blob/main/docs/adr/0016-openbao-as-portable-secrets-backend.md).
+- AWS only
+- HashiCorp Vault
+- OpenBao as an additional backend
+
+The reasons for and against each are in [ADR 0016](https://github.com/robotelos/robotelos/blob/main/docs/adr/0016-openbao-as-portable-secrets-backend.md).
 
 ## Decision Outcome
 
-OpenBao as a portable secrets and key backend.
+OpenBao is an additional key backend, chosen by configuration at start-up, and AWS stays correct for AWS deployments. Tenant credentials keep the same structure: ciphertext in PostgreSQL and wrapped data keys, with OpenBao's Transit engine as the key authority.
 
 - **robotelos status:** Proposed
 - **Implemented:** partly

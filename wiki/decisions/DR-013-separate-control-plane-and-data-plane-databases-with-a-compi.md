@@ -25,15 +25,21 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0013](https://github.com/robotelos/robotelos/blob/main/docs/adr/0013-separate-control-plane-and-data-plane-databases.md), section "Context".
+Both servers used one database and one migration chain, although their workloads differ: the control plane has rare writes and strong consistency needs, the data plane has a high write rate and must scale out.
+
+Details: [ADR 0013](https://github.com/robotelos/robotelos/blob/main/docs/adr/0013-separate-control-plane-and-data-plane-databases.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0013](https://github.com/robotelos/robotelos/blob/main/docs/adr/0013-separate-control-plane-and-data-plane-databases.md).
+- One database, separated only by roles
+- Control tables as reference tables in a Citus cluster
+- Two logical databases
+
+The reasons for and against each are in [ADR 0013](https://github.com/robotelos/robotelos/blob/main/docs/adr/0013-separate-control-plane-and-data-plane-databases.md).
 
 ## Decision Outcome
 
-Separate control and data databases; compiled flat release; distribution by pull.
+There are two logical databases, a control database and a data database, and no query or foreign key crosses between them. They may share one PostgreSQL instance in small installations. A publish compiles an agent into a flat, immutable release, which the fleet agent pulls into the data plane.
 
 - **robotelos status:** Accepted
 - **Implemented:** partly

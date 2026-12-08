@@ -21,4 +21,4 @@ stereotype:
 
 **In context.** It is a message set, not the `harness/` runner. As built: Target. Not built.
 
-**Distinguish from.** See the robotelos glossary, section 2 (https://github.com/robotelos/robotelos/blob/main/docs/architecture/README.md).
+**Distinguish from.** MCoP messages ([[DT-020-mcp-and-mcop]]) travel between clients and conversations; the harness message set travels between the engine and the step executor.

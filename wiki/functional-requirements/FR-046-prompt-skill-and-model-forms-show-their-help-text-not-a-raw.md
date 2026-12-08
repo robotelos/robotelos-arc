@@ -24,17 +24,21 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-005-operator|operator]] I want **that prompt, skill and model forms show their help text, not a raw key**, so that **three forms show a translation key where a sentence belongs**.
+As a [[STK-003-agent-builder|agent builder]] I want **the prompt, skill and model forms to show their help text instead of raw translation keys**, so that **I understand what each field expects**.
 
 Issue: [robotelos#107](https://github.com/robotelos/robotelos/issues/107).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Given the English UI, when Create Prompt opens at Basics, then the line under Name is the sentence, not the word nameFormatHelp.
+- Given the English UI, when Create Skill and the AI model form open, then no raw key appears.
+- Given the German UI, when the same forms open, then the help text is German (the catalog has the key).
+- Given a check over the form code, when a key used by a form is missing from its English catalog, then the check fails (negative).
+- Given a check over the form code, when all keys exist, then the check passes (negative control).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-009-work-and-inspect-in-the-web-console]].
 - **Children:** none.
 
 > [!note] Open points

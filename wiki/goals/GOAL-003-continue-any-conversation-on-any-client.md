@@ -15,7 +15,7 @@ parent: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
 metric: "two-client attach scenario passes with identical committed state"
 baseline: "not stated"
 target: "passes on every main run"
-horizon: "not stated"
+horizon: "first release v0.1.0"
 ---
 
 # Continue any conversation on any client
@@ -26,12 +26,15 @@ horizon: "not stated"
 - **Advantage.** Customers switch devices and channels freely
 - **Metric.** two-client attach scenario passes with identical committed state (origin: PRD acceptance outcome 5).
 
-**Parent.** see `parent:`.
+**Parent.** [[GOAL-001-durable-recoverable-agents-that-people-talk-to]].
 
 ## Impact
 
-- **Addressed stakeholders:** see `beneficiary:`.
+- **Addressed stakeholders:** [[STK-002-customer-or-represented-party]].
 - **Served by:** projected from the FRs that name this goal.
 
 > [!note] Open points
 > No horizon in the sources.
+
+> [!assumption]
+> Horizon "first release v0.1.0" is proposed from [ADR 0037](https://github.com/robotelos/robotelos/blob/main/docs/adr/0037-release-versioning-and-publishing.md) (first release v0.1.0; the voice gateway is not part of it). Not confirmed by the owner.

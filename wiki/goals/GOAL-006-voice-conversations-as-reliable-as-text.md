@@ -15,7 +15,7 @@ parent: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
 metric: "voice gates Q1 to Q6 on the voice chain"
 baseline: "gate Q6 not yet passing three consecutive main runs (issue 213)"
 target: "all gates pass on three consecutive main runs"
-horizon: "not stated"
+horizon: "the first release that ships the voice gateway (not v0.1.0)"
 ---
 
 # Voice conversations as reliable as text
@@ -26,12 +26,15 @@ horizon: "not stated"
 - **Advantage.** Customers can use the phone as their channel
 - **Metric.** voice gates Q1 to Q6 on the voice chain (origin: voice-quality-test-plan.md; issue 213).
 
-**Parent.** see `parent:`.
+**Parent.** [[GOAL-001-durable-recoverable-agents-that-people-talk-to]].
 
 ## Impact
 
-- **Addressed stakeholders:** see `beneficiary:`.
+- **Addressed stakeholders:** [[STK-002-customer-or-represented-party]].
 - **Served by:** projected from the FRs that name this goal.
 
 > [!note] Open points
 > No horizon in the sources.
+
+> [!assumption]
+> Horizon "the first release that ships the voice gateway (not v0.1.0)" is proposed from [ADR 0037](https://github.com/robotelos/robotelos/blob/main/docs/adr/0037-release-versioning-and-publishing.md) (first release v0.1.0; the voice gateway is not part of it). Not confirmed by the owner.

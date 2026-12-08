@@ -28,4 +28,4 @@ testable: false
 Origin: robotelos voice-quality-test-plan.md, gates table.
 
 **Applies to.** [[FR-007-talk-to-agents-by-voice]]
-**Tensions.** None captured yet.
+**Tensions.** [[QR-010-voice-turns-answer-quickly]] and [[QR-011-barge-in-stops-the-agent-at-once]]: waiting longer improves recognition but slows replies and barge-in.

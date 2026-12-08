@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that a spoken answer does not bind to a choice the person did not hear**, so that **if the person says "the second one" before the question was played to them, the agent can act on an answer to something nobody heard**.
+As a [[STK-002-customer-or-represented-party|customer]] I want **a spoken answer not to bind to a choice I never heard**, so that **the agent doesn't act on an answer to a question nobody played to me**.
 
 Issue: [robotelos#200](https://github.com/robotelos/robotelos/issues/200).
 
@@ -39,7 +39,7 @@ Issue: [robotelos#200](https://github.com/robotelos/robotelos/issues/200).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-002-converse-with-agents-from-any-client]].
 - **Children:** none.
 
 > [!note] Open points

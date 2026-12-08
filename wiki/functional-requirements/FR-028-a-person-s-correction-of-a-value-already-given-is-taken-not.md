@@ -24,17 +24,23 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that a person's correction of a value already given is taken, not dropped**, so that **a person often corrects a value they gave earlier: "at 8 pm", then "no, 9 pm, on Friday"**.
+As a [[STK-002-customer-or-represented-party|customer]] I want **my correction of a value I gave earlier to replace the old value**, so that **the booking uses what I said last, not what I said first**.
 
 Issue: [robotelos#44](https://github.com/robotelos/robotelos/issues/44).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Given "at 8 pm" kept, when "no, 9 pm, on Friday" is answered, then the booking is Friday 21:00 after a confirmation. (red today: 20:00)
+- Given a correction alone, then only the rest is asked.
+- Given an invalid correction, then the old value stays and the person is told the new one was refused and why. (negative)
+- Given a correction redelivered, then it is applied once.
+- Given a stale version, then nothing is changed. (negative)
+- Given a correction while an answer is pending, then it is not applied. (negative)
+- Further criteria: see the issue.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-003-have-goals-pursued-through-planned-tasks]].
 - **Children:** none.
 
 > [!note] Open points

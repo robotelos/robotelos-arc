@@ -24,23 +24,27 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-004-tenant-administrator|tenant administrator]] I want **to publish an immutable release and pin it to new work**, so that **the outcome named in the PRD holds**.
+As a [[STK-004-tenant-administrator|tenant administrator]] I want **to publish an immutable release and pin it to new work**, so that **work already admitted keeps running exactly as it started, and I can always tell which version produced a result**.
 
 **PROBLEM / GOAL**
 
-From the PRD; see the parent epic.
+If a published agent could change in place, a run started under it might behave differently halfway through, and nobody could reproduce what it did.
 
 **Success metric(s).**
 
-- Given a published release, when it is changed, then a new version is created and the published one stays unchanged.
-- Given runs admitted under release 1, when release 2 is promoted, then those runs keep release 1.
+Accepted runs whose release changed after admission: 0.
 
-**Scope.** see the parent epic.
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+
+- **Given** a published release **when** it is changed **then** a new version is created and the published one stays unchanged.
+- **Given** runs admitted under release 1 **when** release 2 is promoted **then** those runs keep release 1.
+
+**Scope.** in: the behaviour above · out: what the parent epic and [[CTX-001-robotelos-platform-scope]] exclude.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** [[FR-001-manage-agents-and-releases-declaratively]].
+- **Children:** none.
 
 > [!note] Open points
 > None.

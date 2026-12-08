@@ -28,18 +28,20 @@ As a [[STK-004-tenant-administrator|tenant administrator]] I want **to be sure n
 
 **PROBLEM / GOAL**
 
-Source: PRD 6; acceptance outcome 2.
+Many tenants share one platform and one database. One missing filter in one query would expose another tenant's conversations, so isolation can't depend on every developer remembering it.
+
+Sources: PRD 6; acceptance outcome 2.
 
 **Success metric(s).**
 
-Not stated in the sources; the stories below carry testable acceptance criteria.
+See [[GOAL-004-tenants-never-see-each-other]]: 0 cross-tenant accesses in the row-security and replay tests, including pooled-connection reuse and background jobs (PRD acceptance outcome 2). The stories below carry the testable acceptance criteria.
 
 **Scope.** in: the features and stories below · out: see [[CTX-001-robotelos-platform-scope]].
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** none (top level).
+- **Children:** [[FR-022-deny-cross-tenant-reads-writes-replay-and-subscriptions]].
 
 > [!note] Open points
 > No success metric in the sources.

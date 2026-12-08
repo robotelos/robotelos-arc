@@ -18,10 +18,12 @@ superseded-by:
 
 > follows [[arc42]] (section 4)
 
+**In short.** Tenants are kept apart on three layers, so one mistake can't leak data: the authenticated request, explicit account checks in queries, and row-level security in the database. Credentials are only ever decrypted inside the engine for one call, and a run gets only the narrow rights it needs.
+
 ## Strategy
 
 - Tenant isolation on three layers: authenticated context, explicit account predicates, forced row-level security with separate database roles ([[DR-025-agent-visibility-addressing-and-tenant-isolation-on-the-data]]).
 - The engine is the only holder of credentials and calls the Control API with a short-lived delegation assertion per attempt ([[DR-031-delegated-identity-for-engine-calls-to-the-control-api-and-c]]).
 - Secrets behind a portable backend (OpenBao proposed, AWS as one deployment option), resolved on every call ([[DR-016-openbao-as-a-portable-secrets-and-key-backend]], [[DR-005-secrets-and-credential-encryption-on-aws]]).
-- Authorization extends the native model with task grants instead of a relationship store; party access through token exchange and audiences ([[DR-039-fine-grained-authorization-extend-the-native-model-no-relati]], [[DR-040-party-access-to-agents]]).
-- Delegated user credentials for MCP servers through a broker is still open ([[DR-027-delegated-credentials-for-mcp-servers-broker]]).
+- Authorization extends the native model with [[DT-027-grant|task grants]] instead of a relationship store; party access through token exchange and audiences ([[DR-039-fine-grained-authorization-extend-the-native-model-no-relati]], [[DR-040-party-access-to-agents]]).
+- Delegated user credentials for MCP servers through a [[DT-029-broker|broker]] is still open ([[DR-027-delegated-credentials-for-mcp-servers-broker]]).

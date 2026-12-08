@@ -25,15 +25,20 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0038](https://github.com/robotelos/robotelos/blob/main/docs/adr/0038-voice-heard-state-and-turn-detection.md), section "Context".
+When a person interrupts the agent on a voice call, the server doesn't know what was heard, so the model still assumes the whole message was said. Turn detection was also open.
+
+Details: [ADR 0038](https://github.com/robotelos/robotelos/blob/main/docs/adr/0038-voice-heard-state-and-turn-detection.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0038](https://github.com/robotelos/robotelos/blob/main/docs/adr/0038-voice-heard-state-and-turn-detection.md).
+- Shorten the committed message
+- A separate event that marks what was heard
+
+The reasons for and against each are in [ADR 0038](https://github.com/robotelos/robotelos/blob/main/docs/adr/0038-voice-heard-state-and-turn-detection.md).
 
 ## Decision Outcome
 
-Voice barge-in: marker of what was heard (V3b: event `robotelos.heard`, command `mark_heard`, bind rule; accepted by the owner 2026-12-06 and 2026-12-07) and turn detection (V3c, Proposed).
+The agent message stays unchanged, and a separate `robotelos.heard` event records what the person actually heard. The model's next turn uses that event. Turn detection is decided in the same record.
 
 - **robotelos status:** V3b Accepted, V3c Proposed
 - **Implemented:** no

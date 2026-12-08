@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-003-agent-builder|agent builder]] I want **that the chat shows that a reply was interrupted**, so that **someone reading a conversation in the terminal chat sees each agent reply in full, even when the person cut it off**.
+As a [[STK-003-agent-builder|agent builder]] I want **the terminal chat to show that a reply was interrupted**, so that **I read the conversation as the person experienced it**.
 
 Issue: [robotelos#203](https://github.com/robotelos/robotelos/issues/203).
 
@@ -36,7 +36,7 @@ Issue: [robotelos#203](https://github.com/robotelos/robotelos/issues/203).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-010-script-the-platform-from-the-cli]].
 - **Children:** none.
 
 > [!note] Open points

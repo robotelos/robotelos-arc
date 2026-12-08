@@ -28,4 +28,4 @@ testable: false
 Origin: robotelos target architecture, section 4.3.
 
 **Applies to.** [[FR-013-roll-out-promote-pause-and-roll-back-a-release-by-cohort]]
-**Tensions.** None captured yet.
+**Tensions.** None known.

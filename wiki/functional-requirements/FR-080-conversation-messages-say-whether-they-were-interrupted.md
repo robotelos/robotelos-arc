@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that conversation messages say whether they were interrupted**, so that **if the MCP server lets an assistant read conversation messages, those messages should say whether a reply was cut off and what was heard**.
+As a [[STK-002-customer-or-represented-party|customer]] I want **conversation messages read through MCP to say whether they were interrupted**, so that **an assistant reading a conversation knows what was really heard**.
 
 Issue: [robotelos#204](https://github.com/robotelos/robotelos/issues/204).
 
@@ -36,7 +36,7 @@ Issue: [robotelos#204](https://github.com/robotelos/robotelos/issues/204).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-002-converse-with-agents-from-any-client]].
 - **Children:** none.
 
 > [!note] Open points

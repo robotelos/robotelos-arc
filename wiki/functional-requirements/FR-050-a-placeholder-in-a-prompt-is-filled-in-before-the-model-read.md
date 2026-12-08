@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that a placeholder in a prompt is filled in before the model reads it**, so that **today a prompt that contains a placeholder such as `((name))` reaches the model as the literal text "((name))"**.
+As a [[STK-003-agent-builder|agent builder]] I want **placeholders in a prompt filled in before the model reads it**, so that **the model sees real values, not template syntax**.
 
 Issue: [robotelos#111](https://github.com/robotelos/robotelos/issues/111).
 
@@ -39,7 +39,7 @@ Issue: [robotelos#111](https://github.com/robotelos/robotelos/issues/111).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-003-have-goals-pursued-through-planned-tasks]].
 - **Children:** none.
 
 > [!note] Open points

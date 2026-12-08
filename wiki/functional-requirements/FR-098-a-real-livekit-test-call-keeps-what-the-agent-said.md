@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that a real LiveKit test call keeps what the agent said**, so that **a voice test that fails today keeps the simulated caller's side of the call, but the real LiveKit person does not keep what the agent said**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **a real LiveKit test call to keep what the agent said**, so that **a failed voice test can be heard from both sides**.
 
 Issue: [robotelos#263](https://github.com/robotelos/robotelos/issues/263).
 
@@ -37,7 +37,7 @@ Issue: [robotelos#263](https://github.com/robotelos/robotelos/issues/263).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-007-talk-to-agents-by-voice]].
 - **Children:** none.
 
 > [!note] Open points

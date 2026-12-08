@@ -28,4 +28,4 @@ testable: true
 Origin: robotelos stress-test-plan.md, load tests table.
 
 **Applies to.** [[FR-001-manage-agents-and-releases-declaratively]]
-**Tensions.** None captured yet.
+**Tensions.** None known.

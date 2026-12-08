@@ -25,15 +25,22 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0018](https://github.com/robotelos/robotelos/blob/main/docs/adr/0018-agent-rollouts-and-promotions-as-desired-state-resources.md), section "Context".
+Users changed what runs through commands (deploy, promote, rollback), each with its own flags. Upcoming needs (canary share, pauses, gates) would each add flags, and nothing was declarative or watchable.
+
+Details: [ADR 0018](https://github.com/robotelos/robotelos/blob/main/docs/adr/0018-agent-rollouts-and-promotions-as-desired-state-resources.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0018](https://github.com/robotelos/robotelos/blob/main/docs/adr/0018-agent-rollouts-and-promotions-as-desired-state-resources.md).
+- Keep commands and add flags
+- A file format for the command arguments
+- Two kinds of resource, AgentRollout and Promotion
+- One desired-state resource applied with `robotelos apply`
+
+The reasons for and against each are in [ADR 0018](https://github.com/robotelos/robotelos/blob/main/docs/adr/0018-agent-rollouts-and-promotions-as-desired-state-resources.md).
 
 ## Decision Outcome
 
-Agent rollouts and promotions as desired-state resources.
+Putting a version into an environment is a resource with a spec (what we want) and a status (what is true), applied with `robotelos apply -f`. The old deploy and promote commands go away once the resources exist.
 
 - **robotelos status:** Accepted
 - **Implemented:** partly

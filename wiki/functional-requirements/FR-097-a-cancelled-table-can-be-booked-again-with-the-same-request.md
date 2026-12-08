@@ -24,17 +24,23 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that a cancelled table can be booked again with the same request**, so that **today a person who books a table, cancels it, and then asks for exactly the same table again is not booked**.
+As a [[STK-002-customer-or-represented-party|customer]] I want **to book a cancelled table again with the same request**, so that **cancelling once doesn't block me from booking later**.
 
 Issue: [robotelos#258](https://github.com/robotelos/robotelos/issues/258).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Given a conversation with a reservation for table X at 19:00 that is confirmed,
+- When the person cancels it and asks for table X at 19:00 again,
+- Then the provider records two reserve effects and one cancel effect, and exactly one booking is active at 19:00.
+- Given a conversation with a reservation for table X at 19:00 that is confirmed,
+- When the same request for table X at 19:00 is made again with no cancel in between,
+- Then the provider records one reserve effect and the second request is answered with the first booking.
+- Further criteria: see the issue.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-003-have-goals-pursued-through-planned-tasks]].
 - **Children:** none.
 
 > [!note] Open points

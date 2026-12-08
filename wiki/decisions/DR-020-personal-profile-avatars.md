@@ -25,15 +25,20 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0019](https://github.com/robotelos/robotelos/blob/main/docs/adr/0019-personal-profile-avatars.md), section "Context".
+The Control API exposes a picture URL on personal accounts, but Robotelos has no object store for uploaded files.
+
+Details: [ADR 0019](https://github.com/robotelos/robotelos/blob/main/docs/adr/0019-personal-profile-avatars.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0019](https://github.com/robotelos/robotelos/blob/main/docs/adr/0019-personal-profile-avatars.md).
+- Add an upload and an object store now
+- Accept external HTTPS URLs only
+
+The reasons for and against each are in [ADR 0019](https://github.com/robotelos/robotelos/blob/main/docs/adr/0019-personal-profile-avatars.md).
 
 ## Decision Outcome
 
-Personal profile avatars.
+Only external HTTPS URLs are accepted for avatars. No upload is built until a storage backend is chosen in a later record.
 
 - **robotelos status:** Accepted
 - **Implemented:** yes

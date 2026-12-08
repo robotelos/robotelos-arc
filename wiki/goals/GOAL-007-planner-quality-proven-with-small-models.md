@@ -15,7 +15,7 @@ parent: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
 metric: "small-model benchmark protocol results"
 baseline: "baseline per ADR 0028"
 target: "no regression on any protected slice"
-horizon: "not stated"
+horizon: "before the goal_task and react strategies are compared"
 ---
 
 # Planner quality proven with small models
@@ -26,12 +26,15 @@ horizon: "not stated"
 - **Advantage.** Agent builders can run good agents on small, cheap models
 - **Metric.** small-model benchmark protocol results (origin: ADR 0028).
 
-**Parent.** see `parent:`.
+**Parent.** [[GOAL-001-durable-recoverable-agents-that-people-talk-to]].
 
 ## Impact
 
-- **Addressed stakeholders:** see `beneficiary:`.
+- **Addressed stakeholders:** [[STK-003-agent-builder]].
 - **Served by:** projected from the FRs that name this goal.
 
 > [!note] Open points
 > No horizon in the sources.
+
+> [!assumption]
+> Horizon "before the goal_task and react strategies are compared" is proposed from [ADR 0037](https://github.com/robotelos/robotelos/blob/main/docs/adr/0037-release-versioning-and-publishing.md) (first release v0.1.0; the voice gateway is not part of it). Not confirmed by the owner.

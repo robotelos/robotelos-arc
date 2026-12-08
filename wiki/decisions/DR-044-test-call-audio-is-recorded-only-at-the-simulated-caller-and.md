@@ -25,15 +25,21 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0040](https://github.com/robotelos/robotelos/blob/main/docs/adr/0040-test-call-audio-recorded-only-at-the-simulated-caller.md), section "Context".
+A failed voice test run leaves a transcript, but nobody can listen to it, and [[DR-004-retention-erasure-and-gdpr]] says the product stores no audio.
+
+Details: [ADR 0040](https://github.com/robotelos/robotelos/blob/main/docs/adr/0040-test-call-audio-recorded-only-at-the-simulated-caller.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0040](https://github.com/robotelos/robotelos/blob/main/docs/adr/0040-test-call-audio-recorded-only-at-the-simulated-caller.md).
+- Record in the gateway
+- Record in the product and store it
+- Record only at the simulated caller
+
+The reasons for and against each are in [ADR 0040](https://github.com/robotelos/robotelos/blob/main/docs/adr/0040-test-call-audio-recorded-only-at-the-simulated-caller.md).
 
 ## Decision Outcome
 
-Test-call audio is recorded only at the simulated caller and never stored in the product (limits, `--environment local` until a DPIA exists).
+Only the simulated caller in the test runner records, because it is the only place with both directions on one clock. Recording needs two switches, an environment variable and a request flag, and the product itself never stores audio.
 
 - **robotelos status:** Accepted
 - **Implemented:** no

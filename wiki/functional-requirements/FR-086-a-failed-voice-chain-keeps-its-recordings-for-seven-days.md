@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-001-core-maintainer|core maintainer]] I want **that a failed voice chain keeps its recordings for seven days**, so that **when the voice chain fails in CI, its audio is gone with the job**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **a failed voice chain in CI to keep its recordings for seven days**, so that **a failure can be heard and diagnosed after the job ends**.
 
 Issue: [robotelos#212](https://github.com/robotelos/robotelos/issues/212).
 
@@ -36,7 +36,7 @@ Issue: [robotelos#212](https://github.com/robotelos/robotelos/issues/212).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-011-keep-the-platform-verifiably-correct]].
 - **Children:** none.
 
 > [!note] Open points

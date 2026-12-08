@@ -24,17 +24,21 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-001-core-maintainer|core maintainer]] I want **that audit PostgreSQL locking, migration coordination and graceful shutdown**, so that **see the issue**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **an audit of PostgreSQL locking, migration coordination and graceful shutdown**, so that **the gaps that can stall or corrupt work are known and ticketed**.
 
 Issue: [robotelos#175](https://github.com/robotelos/robotelos/issues/175).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Document file/line evidence and classify each finding as already correct, actionable bug or deferred risk.
+- Regression tests reproduce any confirmed locking/deadlock/cancellation or shutdown defect using PostgreSQL integration tests where needed.
+- Verify graceful termination respects Kubernetes grace period and leaves no orphaned ownership or goroutines.
+- Do not duplicate realtime work in #151 or CLI release architecture in #139; link follow-up findings.
+- Update architecture/runbook documentation with verified behavior.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-011-keep-the-platform-verifiably-correct]].
 - **Children:** none.
 
 > [!note] Open points

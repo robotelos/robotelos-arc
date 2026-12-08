@@ -24,17 +24,20 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-005-operator|operator]] I want **that the playground offers the agents that have a rollout in the chosen environment**, so that **the playground says only deployed agents are offered**.
+As a [[STK-003-agent-builder|agent builder]] I want **the playground to offer the agents that have a rollout in the chosen environment**, so that **I test exactly what is deployed there**.
 
 Issue: [robotelos#109](https://github.com/robotelos/robotelos/issues/109).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Given an install with no setting and support-triage deployed healthy in dev, when the playground opens for the account, then support-triage is listed with its environment.
+- Given a draft agent with no rollout, when the playground opens, then it is not listed (negative).
+- Given the setting is set, when the playground opens, then the page says the list comes from the setting, and the description does not claim deployed-only (negative control).
+- Given the Control API fails to answer the rollout lookup, when the playground opens, then an error is shown and the setting's agents are not used silently (negative).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-009-work-and-inspect-in-the-web-console]].
 - **Children:** none.
 
 > [!note] Open points

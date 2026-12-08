@@ -28,4 +28,4 @@ testable: true
 Origin: robotelos fault-injection-strategy.md, invariants table.
 
 **Applies to.** [[FR-015-send-idempotent-version-checked-commands-from-several-client]]
-**Tensions.** None captured yet.
+**Tensions.** None known.

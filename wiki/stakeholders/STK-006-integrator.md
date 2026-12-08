@@ -5,7 +5,7 @@ title: Integrator
 status: draft
 created: 2026-12-08
 updated: 2026-12-08
-sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]"]
+sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]", "[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]"]
 related: []
 tags: [stakeholder]
 aliases: []
@@ -27,6 +27,6 @@ context-role:
 - Add a protocol, execution provider, model provider or capability adapter without changing domain semantics.
 
 **Concerns / pains.**
-- Not captured yet; the PRD states outcomes only.
+- Adapters that need changes to domain code; unclear extension points. (derived from the open issues, [[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]].)
 
-**Interactions.** None captured yet.
+**Interactions.** Extends the platform under the rules of [[STK-001-core-maintainer]]; serves [[STK-003-agent-builder]] with new providers and capabilities.

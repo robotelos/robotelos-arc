@@ -25,15 +25,21 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0031](https://github.com/robotelos/robotelos/blob/main/docs/adr/0031-version-retention-and-purge.md), section "Context".
+Every versioned resource kept all its versions forever, and declarative files make the number of versions grow with normal use.
+
+Details: [ADR 0031](https://github.com/robotelos/robotelos/blob/main/docs/adr/0031-version-retention-and-purge.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0031](https://github.com/robotelos/robotelos/blob/main/docs/adr/0031-version-retention-and-purge.md).
+- Keep every version forever
+- Delete by age alone
+- Purge only unused, old versions
+
+The reasons for and against each are in [ADR 0031](https://github.com/robotelos/robotelos/blob/main/docs/adr/0031-version-retention-and-purge.md).
 
 ## Decision Outcome
 
-Version retention: unused old versions are purged by a housekeeping job (one open detail).
+A housekeeping job purges a version only if it is unused and its last use is older than a configurable interval. The current version and the two before it are always kept.
 
 - **robotelos status:** Accepted as direction
 - **Implemented:** no

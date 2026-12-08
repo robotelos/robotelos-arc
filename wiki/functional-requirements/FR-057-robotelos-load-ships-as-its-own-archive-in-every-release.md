@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-003-agent-builder|agent builder]] I want **that robotelos-load ships as its own archive in every release**, so that **the load test is the way to measure the product under load, and today it only exists as source**.
+As a [[STK-003-agent-builder|agent builder]] I want **the load-test tool shipped as its own archive in every release**, so that **I can measure an installation under load without building from source**.
 
 Issue: [robotelos#140](https://github.com/robotelos/robotelos/issues/140).
 
@@ -41,7 +41,7 @@ Issue: [robotelos#140](https://github.com/robotelos/robotelos/issues/140).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-010-script-the-platform-from-the-cli]].
 - **Children:** none.
 
 > [!note] Open points

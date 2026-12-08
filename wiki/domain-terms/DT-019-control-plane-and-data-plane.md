@@ -17,8 +17,8 @@ stereotype:
 
 # Control plane and data plane
 
-**Definition.** Two programs (ADR 0011).
+**Definition.** The two servers of Robotelos: the control plane manages agents, releases and rollouts; the data plane runs agents and serves conversations ([[DR-011-two-servers-the-control-plane-and-the-data-plane]]).
 
 **In context.** The control plane holds definitions, versions, releases and rollouts; the data plane serves conversations and runs agents from compiled releases, with its own database (ADR 0013). As built: `runtime/controlplane/cmd/controlplane`, `runtime/dataplane/cmd/dataplane` (roles `gateway`, `engine`, `dispatch`); migration chains `db/control`, `db/data`, `db/migrations`.
 
-**Distinguish from.** See the robotelos glossary, section 2 (https://github.com/robotelos/robotelos/blob/main/docs/architecture/README.md).
+**Distinguish from.** The control plane is where people define and release agents; the data plane is where customers' conversations happen and agents run. A [[DT-024-fleet-and-fleet-agent]] connects the two.

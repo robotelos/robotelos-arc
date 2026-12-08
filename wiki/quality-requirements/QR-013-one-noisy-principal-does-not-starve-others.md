@@ -27,5 +27,5 @@ testable: true
 
 Origin: robotelos stress-test-plan.md, row B2.
 
-**Applies to.** No FRs linked yet.
-**Tensions.** None captured yet.
+**Applies to.** [[FR-002-converse-with-agents-from-any-client]], [[FR-058-harden-robocop-realtime-delivery-recovery-and-backpressure-c]]
+**Tensions.** None known.

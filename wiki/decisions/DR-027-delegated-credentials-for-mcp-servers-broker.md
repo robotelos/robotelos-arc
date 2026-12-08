@@ -25,15 +25,21 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0025](https://github.com/robotelos/robotelos/blob/main/docs/adr/0025-delegated-credentials-for-mcp-servers.md), section "Context".
+Some MCP servers expect the caller's own token, so their data access is scoped to that person. Work that outlives the request has no valid caller token.
+
+Details: [ADR 0025](https://github.com/robotelos/robotelos/blob/main/docs/adr/0025-delegated-credentials-for-mcp-servers.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0025](https://github.com/robotelos/robotelos/blob/main/docs/adr/0025-delegated-credentials-for-mcp-servers.md).
+- Forward the live caller token
+- Store the user's refresh token
+- Token exchange or a broker
+
+The reasons for and against each are in [ADR 0025](https://github.com/robotelos/robotelos/blob/main/docs/adr/0025-delegated-credentials-for-mcp-servers.md).
 
 ## Decision Outcome
 
-Delegated credentials for MCP servers (broker).
+Robotelos stores no user credential. In the first round, a call to such a server fails closed with the reason `needs_live_session`, and the model continues without it. The source of a delegated credential is decided later.
 
 - **robotelos status:** Proposed
 - **Implemented:** no

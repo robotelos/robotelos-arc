@@ -24,22 +24,26 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-005-operator|operator]] I want **to install on own PostgreSQL, identity provider, secret store and cluster**, so that **the outcome named in the PRD holds**.
+As a [[STK-005-operator|operator]] I want **to install on own PostgreSQL, identity provider, secret store and cluster**, so that **I can run Robotelos where my customers' data is allowed to be, with no vendor service in the path**.
 
 **PROBLEM / GOAL**
 
-From the PRD; see the parent epic.
+Regulated organizations need to install everything on their own infrastructure, from published images and charts, using their own database, identity provider, secret store and cluster.
 
 **Success metric(s).**
 
-- Given an organization's own infrastructure, when Robotelos is installed from the published images and Helm charts, then it runs without a call to a vendor-operated service.
+Calls to vendor-operated services during an on-premises install: 0.
 
-**Scope.** see the parent epic.
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+
+- **Given** an organization's own infrastructure **when** Robotelos is installed from the published images and Helm charts **then** it runs without a call to a vendor-operated service.
+
+**Scope.** in: the behaviour above · out: what the parent epic and [[CTX-001-robotelos-platform-scope]] exclude.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** [[FR-006-run-robotelos-self-hosted]].
+- **Children:** none.
 
 > [!note] Open points
 > None.

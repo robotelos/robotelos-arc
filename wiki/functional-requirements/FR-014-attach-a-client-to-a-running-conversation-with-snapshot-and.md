@@ -24,23 +24,27 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **to attach a client to a running conversation with snapshot and replay**, so that **the outcome named in the PRD holds**.
+As a [[STK-002-customer-or-represented-party|customer]] I want **to attach a client to a running conversation with snapshot and replay**, so that **I can switch devices or reconnect and pick up exactly where I left off**.
 
 **PROBLEM / GOAL**
 
-From the PRD; see the parent epic.
+A client that reconnects or a second device that joins has to see the same conversation state, without asking the person to repeat the last message and without restarting work.
 
 **Success metric(s).**
 
-- Given a running conversation, when a second client attaches, then it receives a snapshot at a committed watermark and the ordered events after its cursor, without resubmitting the last turn.
-- Given a client disconnects, when another attaches, then both observe the same committed messages, progress and pending approval while execution continues once.
+The two-client attach scenario passes on every main run.
 
-**Scope.** see the parent epic.
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+
+- **Given** a running conversation **when** a second client attaches **then** it receives a snapshot at a committed watermark and the ordered events after its cursor, without resubmitting the last turn.
+- **Given** a client disconnects **when** another attaches **then** both observe the same committed messages, progress and pending approval while execution continues once.
+
+**Scope.** in: the behaviour above · out: what the parent epic and [[CTX-001-robotelos-platform-scope]] exclude.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** [[FR-002-converse-with-agents-from-any-client]].
+- **Children:** none.
 
 > [!note] Open points
 > None.

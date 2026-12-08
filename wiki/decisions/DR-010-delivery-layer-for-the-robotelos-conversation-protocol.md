@@ -25,15 +25,21 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0010](https://github.com/robotelos/robotelos/blob/main/docs/adr/0010-delivery-layer-for-the-protocol.md), section "Context".
+The conversation protocol pushes durable facts that must be replayable after a reconnect, and ephemeral frames (typing, token deltas) that are never replayed. The question was whether to keep the in-house delivery layer or adopt a messaging service.
+
+Details: [ADR 0010](https://github.com/robotelos/robotelos/blob/main/docs/adr/0010-delivery-layer-for-the-protocol.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0010](https://github.com/robotelos/robotelos/blob/main/docs/adr/0010-delivery-layer-for-the-protocol.md).
+- A. Keep the in-house delivery layer (WebSocket, SSE, gRPC, a PostgreSQL bus)
+- B. Centrifugo as the connection and fan-out layer under the protocol
+- C. Centrifugo as the protocol itself
+
+The reasons for and against each are in [ADR 0010](https://github.com/robotelos/robotelos/blob/main/docs/adr/0010-delivery-layer-for-the-protocol.md).
 
 ## Decision Outcome
 
-Keep the in-house delivery layer for the conversation protocol.
+Keep the protocol and the PostgreSQL journal, and keep option A for now, because the PostgreSQL bus already covers fan-out across nodes. Centrifugo (option B) is revisited when a measured need appears, such as more connections than one node can serve.
 
 - **robotelos status:** Accepted
 - **Implemented:** yes

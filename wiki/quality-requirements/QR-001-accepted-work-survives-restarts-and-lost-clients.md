@@ -27,5 +27,5 @@ testable: false
 
 > [!note] The measure is a draft, proposed by the agent and kept as such by the core maintainer ([[raw/sources/SRC-001-robotelos-prd-2026-12-02]], closing round Q3); set `testable: true` once a test suite checks it. The PRD states the rule without a threshold.
 
-**Applies to.** No FRs captured yet.
-**Tensions.** None captured yet.
+**Applies to.** [[FR-004-execute-work-durably-with-safe-effects]], [[FR-020-resume-accepted-work-after-a-process-restart]], [[FR-014-attach-a-client-to-a-running-conversation-with-snapshot-and]]
+**Tensions.** [[QR-002-no-duplicated-or-guessed-external-effects]]: resuming work must never repeat an effect, so recovery waits for evidence instead of retrying.

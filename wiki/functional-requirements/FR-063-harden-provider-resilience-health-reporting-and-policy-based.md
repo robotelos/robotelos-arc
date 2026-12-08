@@ -24,17 +24,21 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-005-operator|operator]] I want **that harden provider resilience, health reporting and policy-based fallback**, so that **see the issue**.
+As a [[STK-005-operator|operator]] I want **model provider failures handled with health reporting and policy-based fallback**, so that **agents keep working when one provider is down**.
 
 Issue: [robotelos#169](https://github.com/robotelos/robotelos/issues/169).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Deterministic fake-provider tests cover transient errors, hard credential errors, quota limits, cancellation, half-open recovery and timeout budgets.
+- Tenant or credential failure cannot incorrectly open another tenant's breaker.
+- No transparent restart after committed partial stream output or side effects; policy and tests define safe behavior.
+- Health reporting and diagnostics integrate with model invocation records; no secrets are exposed.
+- ADR/design note explains library decision, state scope and retry ownership; avoid layered retry amplification.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-004-execute-work-durably-with-safe-effects]].
 - **Children:** none.
 
 > [!note] Open points

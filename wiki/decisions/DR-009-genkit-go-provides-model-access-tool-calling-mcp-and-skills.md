@@ -25,15 +25,22 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0009](https://github.com/robotelos/robotelos/blob/main/docs/adr/0009-genkit-for-model-access-tools-and-skills.md), section "Context".
+Robotelos calls models for interpretation, planning and agent steps, and does not want to write provider clients or a tool-calling loop. A framework that owns the agent loop or its own durable sessions would compete with the engine.
+
+Details: [ADR 0009](https://github.com/robotelos/robotelos/blob/main/docs/adr/0009-genkit-for-model-access-tools-and-skills.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0009](https://github.com/robotelos/robotelos/blob/main/docs/adr/0009-genkit-for-model-access-tools-and-skills.md).
+- Write own provider clients
+- Google ADK
+- Other agent frameworks
+- Genkit Go, used for one model step at a time
+
+The reasons for and against each are in [ADR 0009](https://github.com/robotelos/robotelos/blob/main/docs/adr/0009-genkit-for-model-access-tools-and-skills.md).
 
 ## Decision Outcome
 
-Genkit Go for model access; tools, MCP and skills through it are not built (see 0020, 0024).
+Genkit Go provides model access, tool calling, MCP and skills. It is used only for one model step at a time; its flows, agents and sessions are not used. The engine keeps progression, authorization, approvals and the Operation ledger, and tool calls run as engine Operations.
 
 - **robotelos status:** Accepted for model access
 - **Implemented:** partly

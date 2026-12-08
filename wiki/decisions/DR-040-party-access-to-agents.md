@@ -25,15 +25,20 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0036](https://github.com/robotelos/robotelos/blob/main/docs/adr/0036-party-access-to-agents.md), section "Context".
+Tenants deploy agents that people who are not account members use, such as customers on a phone line. Only members could get a conversation token.
+
+Details: [ADR 0036](https://github.com/robotelos/robotelos/blob/main/docs/adr/0036-party-access-to-agents.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0036](https://github.com/robotelos/robotelos/blob/main/docs/adr/0036-party-access-to-agents.md).
+- Make parties account members
+- Parties as their own principals under one tenant
+
+The reasons for and against each are in [ADR 0036](https://github.com/robotelos/robotelos/blob/main/docs/adr/0036-party-access-to-agents.md).
 
 ## Decision Outcome
 
-Party access to agents: token exchange, audiences, tool classes, party connections (amends 0029 for them), limits, erasure.
+A party is a person or organization under exactly one tenant, never automatically a member. Its identity comes from the tenant's system by token exchange, it may invoke an agent through the agent's audience, and it sees only its own conversations. This is accepted as direction; nothing is built.
 
 - **robotelos status:** Accepted as direction
 - **Implemented:** no

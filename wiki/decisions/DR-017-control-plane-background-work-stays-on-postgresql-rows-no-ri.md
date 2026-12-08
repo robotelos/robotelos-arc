@@ -25,15 +25,23 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0017](https://github.com/robotelos/robotelos/blob/main/docs/adr/0017-control-plane-background-work-on-postgres-rows.md), section "Context".
+The PRD left open how the control plane runs background work such as rollouts and promotions. It already had an outbox, level-based reconcilers and locks.
+
+Details: [ADR 0017](https://github.com/robotelos/robotelos/blob/main/docs/adr/0017-control-plane-background-work-on-postgres-rows.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0017](https://github.com/robotelos/robotelos/blob/main/docs/adr/0017-control-plane-background-work-on-postgres-rows.md).
+- River for jobs
+- DBOS for jobs and workflows
+- River plus DBOS
+- A workflow per rollout
+- Rows in the control database advanced by reconcilers
+
+The reasons for and against each are in [ADR 0017](https://github.com/robotelos/robotelos/blob/main/docs/adr/0017-control-plane-background-work-on-postgres-rows.md).
 
 ## Decision Outcome
 
-Control plane background work stays on PostgreSQL rows.
+Background work is rows in the control database, advanced by level-based reconcilers that are safe to repeat and to run in several replicas. Long-lived workflows are explicit state rows. No job framework is added.
 
 - **robotelos status:** Accepted
 - **Implemented:** partly

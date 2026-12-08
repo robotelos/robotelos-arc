@@ -25,15 +25,20 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0014](https://github.com/robotelos/robotelos/blob/main/docs/adr/0014-shared-runtime-pools-no-workload-per-agent.md), section "Context".
+One option was a binary or Kubernetes workload per agent, reconciled like Argo CD applications. Agents delegate to sub-agents, and the harness is a stateless step.
+
+Details: [ADR 0014](https://github.com/robotelos/robotelos/blob/main/docs/adr/0014-shared-runtime-pools-no-workload-per-agent.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0014](https://github.com/robotelos/robotelos/blob/main/docs/adr/0014-shared-runtime-pools-no-workload-per-agent.md).
+- A workload per agent, configured through ConfigMaps
+- Shared runtime pools
+
+The reasons for and against each are in [ADR 0014](https://github.com/robotelos/robotelos/blob/main/docs/adr/0014-shared-runtime-pools-no-workload-per-agent.md).
 
 ## Decision Outcome
 
-Shared runtime pools, no workload per agent.
+Agents run on shared runtime pools, defined by a runtime profile (image, capacity, placement) rather than by agent. Configuration is the compiled release in the data database, so a publish writes no Kubernetes object. Delegation is an engine operation.
 
 - **robotelos status:** Accepted
 - **Implemented:** partly

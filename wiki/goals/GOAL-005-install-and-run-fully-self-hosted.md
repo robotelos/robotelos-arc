@@ -15,7 +15,7 @@ parent: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
 metric: "calls to vendor-operated services during a documented on-premises install"
 baseline: "not verified on a live cluster"
 target: "0"
-horizon: "not stated"
+horizon: "first release v0.1.0"
 ---
 
 # Install and run fully self-hosted
@@ -26,12 +26,15 @@ horizon: "not stated"
 - **Advantage.** Operators keep customer work out of vendor services
 - **Metric.** calls to vendor-operated services during a documented on-premises install (origin: PRD acceptance outcome 8; delivery step 8).
 
-**Parent.** see `parent:`.
+**Parent.** [[GOAL-001-durable-recoverable-agents-that-people-talk-to]].
 
 ## Impact
 
-- **Addressed stakeholders:** see `beneficiary:`.
+- **Addressed stakeholders:** [[STK-005-operator]].
 - **Served by:** projected from the FRs that name this goal.
 
 > [!note] Open points
 > No horizon in the sources.
+
+> [!assumption]
+> Horizon "first release v0.1.0" is proposed from [ADR 0037](https://github.com/robotelos/robotelos/blob/main/docs/adr/0037-release-versioning-and-publishing.md) (first release v0.1.0; the voice gateway is not part of it). Not confirmed by the owner.

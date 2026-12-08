@@ -25,15 +25,22 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0019](https://github.com/robotelos/robotelos/blob/main/docs/adr/0019-capabilities-as-control-plane-resources-and-the-release-capability-list.md), section "Context".
+The capability catalog was Go code, one per engine process, and every account could use every capability. That blocks scoping capabilities per release and customer-published capabilities.
+
+Details: [ADR 0019](https://github.com/robotelos/robotelos/blob/main/docs/adr/0019-capabilities-as-control-plane-resources-and-the-release-capability-list.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0019](https://github.com/robotelos/robotelos/blob/main/docs/adr/0019-capabilities-as-control-plane-resources-and-the-release-capability-list.md).
+- Keep the catalog in code
+- Discover capabilities at run time
+- A capability graph in PostgreSQL
+- Capabilities as control-plane resources, listed in the release
+
+The reasons for and against each are in [ADR 0019](https://github.com/robotelos/robotelos/blob/main/docs/adr/0019-capabilities-as-control-plane-resources-and-the-release-capability-list.md).
 
 ## Decision Outcome
 
-Capabilities as control-plane resources and the release capability list (`goal_task` only).
+Capabilities belong to the `goal_task` strategy only. A release of such an agent lists the capability ids it may use, and the engine checks against that list before planning. In the next stage, capabilities become versioned control-plane resources that customers can publish.
 
 - **robotelos status:** Accepted
 - **Implemented:** no

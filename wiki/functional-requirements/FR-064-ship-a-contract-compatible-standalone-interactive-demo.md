@@ -24,17 +24,21 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-005-operator|operator]] I want **that ship a contract-compatible standalone interactive demo**, so that **see the issue**.
+As a [[STK-005-operator|operator]] I want **a standalone interactive demo that uses the real API contract**, so that **people can try the product without installing it**.
 
 Issue: [robotelos#170](https://github.com/robotelos/robotelos/issues/170).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Demo works without Go backend, database or credentials; no requests to real production endpoints.
+- Contract fixtures validate against existing schemas and exercise success, failure and reconnect.
+- Production build cannot accidentally route to mock services or enable demo auth bypass.
+- CI verifies demo build and Playwright journeys; document local use and public hosting configuration.
+- Voice or multi-device simulation, if included, is clearly identified as simulated.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-009-work-and-inspect-in-the-web-console]].
 - **Children:** none.
 
 > [!note] Open points

@@ -25,15 +25,20 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0033](https://github.com/robotelos/robotelos/blob/main/docs/adr/0033-monorepo-application-boundaries.md), section "Context".
+Entry points were spread across folders, and the internal package boundary didn't separate servers from clients, so applications could import each other.
+
+Details: [ADR 0033](https://github.com/robotelos/robotelos/blob/main/docs/adr/0033-monorepo-application-boundaries.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0033](https://github.com/robotelos/robotelos/blob/main/docs/adr/0033-monorepo-application-boundaries.md).
+- Several Go modules
+- One module with entry points under `cmd/` and checked boundaries
+
+The reasons for and against each are in [ADR 0033](https://github.com/robotelos/robotelos/blob/main/docs/adr/0033-monorepo-application-boundaries.md).
 
 ## Decision Outcome
 
-Monorepo application and module boundaries.
+One Go module, with every product binary under `cmd/`. Control plane, data plane, fleet agent, operator, MCP server and CLI stay independently buildable, and the web UI and site keep their own builds.
 
 - **robotelos status:** Accepted
 - **Implemented:** partly

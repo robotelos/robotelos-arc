@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-005-operator|operator]] I want **that the console and the web UI show an interrupted reply**, so that **a person reading a conversation in the console or the web UI sees a cut-off agent reply as complete**.
+As a [[STK-005-operator|operator]] I want **the console and web UI to show an interrupted reply as interrupted**, so that **I don't mistake a cut-off reply for a complete one**.
 
 Issue: [robotelos#205](https://github.com/robotelos/robotelos/issues/205).
 
@@ -37,7 +37,7 @@ Issue: [robotelos#205](https://github.com/robotelos/robotelos/issues/205).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-009-work-and-inspect-in-the-web-console]].
 - **Children:** none.
 
 > [!note] Open points

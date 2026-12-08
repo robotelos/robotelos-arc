@@ -24,23 +24,27 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **to send idempotent, version-checked commands from several clients**, so that **the outcome named in the PRD holds**.
+As a [[STK-002-customer-or-represented-party|customer]] I want **to send idempotent, version-checked commands from several clients**, so that **a double click, a retry or a second device never triggers the same action twice**.
 
 **PROBLEM / GOAL**
 
-From the PRD; see the parent epic.
+Networks resend, people click twice, and two clients may act on the same question. Without idempotent, version-checked commands, one intent could become two bookings.
 
 **Success metric(s).**
 
-- Given the same command delivered twice, when both arrive, then one receipt is recorded and the effect happens once.
-- Given a stale version on an action, when it is sent, then it is refused.
+Duplicate deliveries that cause a second effect: 0.
 
-**Scope.** see the parent epic.
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+
+- **Given** the same command delivered twice **when** both arrive **then** one receipt is recorded and the effect happens once.
+- **Given** a stale version on an action **when** it is sent **then** it is refused.
+
+**Scope.** in: the behaviour above · out: what the parent epic and [[CTX-001-robotelos-platform-scope]] exclude.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** [[FR-002-converse-with-agents-from-any-client]].
+- **Children:** none.
 
 > [!note] Open points
 > None.

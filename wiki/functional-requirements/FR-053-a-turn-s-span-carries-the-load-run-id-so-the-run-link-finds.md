@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that a turn's span carries the load run id, so the run link finds its store spans**, so that **a turn is the agent's work that a command starts**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **each turn's trace span to carry the load-test run id**, so that **a load-test report links straight to the traces of that run**.
 
 Issue: [robotelos#126](https://github.com/robotelos/robotelos/issues/126).
 
@@ -40,7 +40,7 @@ Issue: [robotelos#126](https://github.com/robotelos/robotelos/issues/126).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-002-converse-with-agents-from-any-client]].
 - **Children:** none.
 
 > [!note] Open points

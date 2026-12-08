@@ -25,15 +25,23 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0029](https://github.com/robotelos/robotelos/blob/main/docs/adr/0029-delegated-identity-for-engine-calls-to-the-control-api.md), section "Context".
+A run outlives the session that started it. Acting with the user's session token would either stop legitimate work or let work continue with authority the person no longer has.
+
+Details: [ADR 0029](https://github.com/robotelos/robotelos/blob/main/docs/adr/0029-delegated-identity-for-engine-calls-to-the-control-api.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0029](https://github.com/robotelos/robotelos/blob/main/docs/adr/0029-delegated-identity-for-engine-calls-to-the-control-api.md).
+- Reuse the reconnecting client's token
+- Store the user's token or refresh token
+- An unbounded execution identity
+- The identity provider's impersonation
+- A delegated identity checked again at use
+
+The reasons for and against each are in [ADR 0029](https://github.com/robotelos/robotelos/blob/main/docs/adr/0029-delegated-identity-for-engine-calls-to-the-control-api.md).
 
 ## Decision Outcome
 
-Delegated identity for engine calls to the Control API; claim-based Control API tokens.
+A durable run never treats an earlier session as a permanent grant. The engine calls the Control API with a delegated identity scoped to the actor, account and grant, which the authorization boundary checks again at each use.
 
 - **robotelos status:** Accepted
 - **Implemented:** partly

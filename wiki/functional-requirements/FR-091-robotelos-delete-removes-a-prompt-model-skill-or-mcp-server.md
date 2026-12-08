@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-003-agent-builder|agent builder]] I want **that robotelos delete removes a prompt, model, skill or MCP server by name**, so that **the declared-resources plan wants one delete command for every kind, as kubectl has**.
+As a [[STK-003-agent-builder|agent builder]] I want **`robotelos delete` to remove a prompt, model, skill or MCP server by name**, so that **I can clean up any resource kind the same way**.
 
 Issue: [robotelos#220](https://github.com/robotelos/robotelos/issues/220).
 
@@ -42,7 +42,7 @@ Issue: [robotelos#220](https://github.com/robotelos/robotelos/issues/220).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-010-script-the-platform-from-the-cli]].
 - **Children:** none.
 
 > [!note] Open points

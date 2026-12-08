@@ -24,17 +24,19 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that the LiveKit tone and captions test runs in CI instead of skipping**, so that **the test that checks the agent's voice reaches the person in a LiveKit room, and that captions of both lines arrive, skips itself in CI**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **the LiveKit voice and captions test to run in CI instead of skipping itself**, so that **a broken voice path fails the build instead of passing silently**.
 
 Issue: [robotelos#77](https://github.com/robotelos/robotelos/issues/77).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Given the CI run on main, When the job that runs `voice/livekit` finishes, Then the log shows `TestTheAgentsAudioAndCaptionsReachThePersonInTheRoom` as PASS, not SKIP, and so do the other two tests in `voice/livekit/e2e_test.go`.
+- Given the LiveKit server is not reachable in that job, When the tests run, Then the job fails (negative): a missing server must not pass as a skip.
+- Given a local run of `voice/scripts/e2e.ps1`, When it runs, Then the same tests still pass (no regression of the local path).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-007-talk-to-agents-by-voice]].
 - **Children:** none.
 
 > [!note] Open points

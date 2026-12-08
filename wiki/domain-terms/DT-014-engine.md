@@ -21,4 +21,4 @@ stereotype:
 
 **In context.** Pictures of the owner drawn before 2026-11-25 call this box "Agent Harness"; that name is retired (ADR 0022). As built: Package `runtime/dataplane/engine`; role `engine` of the data plane program (`runtime/dataplane/roles.go`).
 
-**Distinguish from.** See the robotelos glossary, section 2 (https://github.com/robotelos/robotelos/blob/main/docs/architecture/README.md).
+**Distinguish from.** The [[DT-015-harness]] runs one bounded step and keeps no authoritative state; the engine decides what happens next and records it in the [[DT-021-operation-ledger]].

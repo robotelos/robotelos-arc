@@ -24,17 +24,20 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-005-operator|operator]] I want **that compose a resizable conversation and execution workspace**, so that **see the issue**.
+As a [[STK-005-operator|operator]] I want **a resizable workspace that shows conversation and execution side by side**, so that **I can follow a conversation and its execution together**.
 
 Issue: [robotelos#173](https://github.com/robotelos/robotelos/issues/173).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Users can inspect execution details without leaving the conversation; pending input remains actionable.
+- Panel preferences survive reload without changing authoritative conversation state or affecting another client unexpectedly.
+- Keyboard resizing, focus management and responsive layouts are verified; panels can be collapsed/restored.
+- Existing conversation streaming and reconnect tests pass; no duplicate subscriptions or mutation paths.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-009-work-and-inspect-in-the-web-console]].
 - **Children:** none.
 
 > [!note] Open points

@@ -25,15 +25,20 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-See [ADR 0011](https://github.com/robotelos/robotelos/blob/main/docs/adr/0011-two-servers-control-and-data-plane.md), section "Context".
+Five server-like programs existed, with overlapping roles and unclear deployment units.
+
+Details: [ADR 0011](https://github.com/robotelos/robotelos/blob/main/docs/adr/0011-two-servers-control-and-data-plane.md), section "Context".
 
 ## Considered Options
 
-See [ADR 0011](https://github.com/robotelos/robotelos/blob/main/docs/adr/0011-two-servers-control-and-data-plane.md).
+- Four deployment units from an earlier proposal
+- Two servers: a control plane and a data plane
+
+The reasons for and against each are in [ADR 0011](https://github.com/robotelos/robotelos/blob/main/docs/adr/0011-two-servers-control-and-data-plane.md).
 
 ## Decision Outcome
 
-Two servers: control plane and data plane, each with roles.
+There are two servers. The control plane holds definitions, versions, deployments, policy, admission and identity. The data plane advances work and serves connections, hosting the conversation gateway and the engine. One data plane binary runs several roles.
 
 - **robotelos status:** Accepted
 - **Implemented:** yes

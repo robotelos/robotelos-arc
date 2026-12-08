@@ -5,7 +5,7 @@ title: Customer or represented party
 status: draft
 created: 2026-12-08
 updated: 2026-12-08
-sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]"]
+sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]", "[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]"]
 related: []
 tags: [stakeholder]
 aliases: []
@@ -27,6 +27,6 @@ context-role:
 - Start work in one channel, continue on another device, approve exact effects, cancel a defined scope, and understand unresolved consequences.
 
 **Concerns / pains.**
-- Not captured yet; the PRD states outcomes only.
+- Being asked again for something already said; a booking at a time never named; two bookings for one wish; waiting for a question that never comes; being misheard on a call. (derived from the open issues, [[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]].)
 
-**Interactions.** None captured yet.
+**Interactions.** Talks to agents that [[STK-003-agent-builder]] built and [[STK-004-tenant-administrator]] deployed; approves effects the agent proposes.

@@ -18,6 +18,8 @@ superseded-by:
 
 > follows [[arc42]] (section 4)
 
+**In short.** Growth stays on PostgreSQL instead of adding another database. Data that belongs to one conversation lives together on one shard, so transactions and row-level security keep working at large scale.
+
 ## Strategy
 
 - Grow on PostgreSQL instead of adding a second store: partitioning, read replicas, then Citus with colocation by conversation_id ([[DR-003-scale-out-with-table-partitioning-read-replicas-and-citus]], proposed).

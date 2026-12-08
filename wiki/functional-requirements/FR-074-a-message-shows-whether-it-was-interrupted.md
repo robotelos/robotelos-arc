@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that a message shows whether it was interrupted**, so that **go client code that reads a conversation cannot yet tell whether an agent reply was cut off, or how much of it was heard**.
+As a [[STK-003-agent-builder|agent builder]] I want **protocol client code able to see whether a message was interrupted**, so that **clients can show and use that information**.
 
 Issue: [robotelos#196](https://github.com/robotelos/robotelos/issues/196).
 
@@ -37,7 +37,7 @@ Issue: [robotelos#196](https://github.com/robotelos/robotelos/issues/196).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-002-converse-with-agents-from-any-client]].
 - **Children:** none.
 
 > [!note] Open points

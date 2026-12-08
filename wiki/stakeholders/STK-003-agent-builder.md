@@ -5,7 +5,7 @@ title: Agent builder
 status: draft
 created: 2026-12-08
 updated: 2026-12-08
-sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]"]
+sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]", "[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]"]
 related: []
 tags: [stakeholder]
 aliases: []
@@ -27,6 +27,6 @@ context-role:
 - Discover and use only version-pinned, authorized capabilities; decompose goals into tasks; delegate within an attenuated authority grant.
 
 **Concerns / pains.**
-- Not captured yet; the PRD states outcomes only.
+- Unclear errors on version conflicts; forms that show raw keys; no way to test exactly what is deployed; agent definitions that don't round-trip through files. (derived from the open issues, [[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]].)
 
-**Interactions.** None captured yet.
+**Interactions.** Builds agents for [[STK-002-customer-or-represented-party]]; hands releases to [[STK-004-tenant-administrator]] to roll out.

@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that gate Q6 passes on three consecutive main runs of the voice chain**, so that **barge-in (the person can interrupt the agent) is built but off by default**.
+As a [[STK-002-customer-or-represented-party|customer]] I want **barge-in to pass its quality gate on three consecutive main runs**, so that **interrupting the agent can be turned on by default**.
 
 Issue: [robotelos#213](https://github.com/robotelos/robotelos/issues/213).
 
@@ -36,7 +36,7 @@ Issue: [robotelos#213](https://github.com/robotelos/robotelos/issues/213).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-007-talk-to-agents-by-voice]].
 - **Children:** none.
 
 > [!note] Open points

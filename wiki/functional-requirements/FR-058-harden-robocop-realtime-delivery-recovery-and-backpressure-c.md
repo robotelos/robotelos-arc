@@ -24,23 +24,23 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that harden RoboCoP realtime delivery, recovery and backpressure (Centrifuge-inspired)**, so that **harden Robotelos's realtime delivery implementation to production-grade reliability and resource efficiency, using Centrifuge/Centrifugo as an engineering reference, without replacing the RoboCoP protocol or weakening journal-native guarantees**.
+As a [[STK-002-customer-or-represented-party|customer]] I want **realtime delivery hardened for recovery and backpressure, keeping the protocol and journal**, so that **live conversations stay reliable and efficient under production load**.
 
 Issue: [robotelos#151](https://github.com/robotelos/robotelos/issues/151).
 
 **PROBLEM / GOAL**
 
-Tracking issue with sub-tasks: [robotelos#151](https://github.com/robotelos/robotelos/issues/151).
+Live delivery works, but under production load slow clients, reconnect storms and node restarts can waste memory or lose the live stream. The tracking issue [robotelos#151](https://github.com/robotelos/robotelos/issues/151) hardens recovery and backpressure, using Centrifugo as a reference, without changing the protocol or the journal ([[DR-010-delivery-layer-for-the-robotelos-conversation-protocol]]).
 
 **Success metric(s).**
 
-See the issue.
+The delivery benchmarks don't regress ([[QR-017-delivery-performance-does-not-regress]]), and one slow or noisy client can't starve others ([[QR-013-one-noisy-principal-does-not-starve-others]]).
 
-**Scope.** see the issue.
+**Scope.** in: the sub-tasks of the tracking issue · out: what the parent epic excludes.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-002-converse-with-agents-from-any-client]].
 - **Children:** none.
 
 > [!note] Open points

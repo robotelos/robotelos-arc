@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-001-core-maintainer|core maintainer]] I want **that a voice run keeps its audio with one flag**, so that **to listen to a failed voice run, a tester must today rebuild the call from logs**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **a voice test run to keep its audio with one flag**, so that **I can listen to a failed run instead of rebuilding it from logs**.
 
 Issue: [robotelos#211](https://github.com/robotelos/robotelos/issues/211).
 
@@ -37,7 +37,7 @@ Issue: [robotelos#211](https://github.com/robotelos/robotelos/issues/211).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-011-keep-the-platform-verifiably-correct]].
 - **Children:** none.
 
 > [!note] Open points

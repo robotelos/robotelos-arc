@@ -28,18 +28,20 @@ As a [[STK-004-tenant-administrator|tenant administrator]] I want **to manage ag
 
 **PROBLEM / GOAL**
 
-Source: PRD 5.1; acceptance outcome 3.
+Agents change often, but work that a customer already started must keep running on the version it began with. Without versioned, declarative resources, a change or rollback could alter running work, and nobody could say which version produced a given result.
+
+Sources: PRD 5.1; acceptance outcome 3.
 
 **Success metric(s).**
 
-Not stated in the sources; the stories below carry testable acceptance criteria.
+PRD acceptance outcome 3 is demonstrated: a version is published and pinned, and promotion and rollback change only new work. Measured as the number of accepted runs whose release changed after admission; target 0. The stories below carry the testable acceptance criteria.
 
 **Scope.** in: the features and stories below · out: see [[CTX-001-robotelos-platform-scope]].
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
-- **Children:** see `parent:` backlinks.
+- **Parent:** none (top level).
+- **Children:** [[FR-012-publish-an-immutable-release-and-pin-it-to-new-work]], [[FR-013-roll-out-promote-pause-and-roll-back-a-release-by-cohort]], [[FR-037-a-revoked-rollout-can-be-deleted-with-its-history-so-the-age]], [[FR-094-a-prompt-or-skill-name-identifies-one-resource-in-its-accoun]], [[FR-095-no-named-resource-takes-a-uuid-shaped-name]].
 
 > [!note] Open points
 > No success metric in the sources.

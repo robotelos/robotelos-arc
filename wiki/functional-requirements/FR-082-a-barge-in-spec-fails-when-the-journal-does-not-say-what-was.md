@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that a barge-in spec fails when the journal does not say what was heard**, so that **the barge-in test checks that the agent stopped**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **the barge-in test to fail when the journal doesn't record what was heard**, so that **the heard-state feature can't silently regress**.
 
 Issue: [robotelos#206](https://github.com/robotelos/robotelos/issues/206).
 
@@ -38,7 +38,7 @@ Issue: [robotelos#206](https://github.com/robotelos/robotelos/issues/206).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-007-talk-to-agents-by-voice]].
 - **Children:** none.
 
 > [!note] Open points

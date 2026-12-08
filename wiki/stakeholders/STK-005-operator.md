@@ -5,7 +5,7 @@ title: Operator
 status: draft
 created: 2026-12-08
 updated: 2026-12-08
-sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]"]
+sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]", "[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]"]
 related: []
 tags: [stakeholder]
 aliases: []
@@ -27,6 +27,6 @@ context-role:
 - Inspect leases, workflow progress, effect certainty, retries, costs, placement and audit history; recover without duplicating external effects.
 
 **Concerns / pains.**
-- Not captured yet; the PRD states outcomes only.
+- Diagnosing a run without database access; pods that hang or drop work on shutdown; lock waits with no bound; provider outages. (derived from the open issues, [[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]].)
 
-**Interactions.** None captured yet.
+**Interactions.** Runs the platform for [[STK-004-tenant-administrator]]; escalates defects to [[STK-001-core-maintainer]].

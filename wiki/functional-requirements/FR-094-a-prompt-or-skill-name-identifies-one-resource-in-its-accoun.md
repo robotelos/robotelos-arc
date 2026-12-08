@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-004-tenant-administrator|tenant administrator]] I want **that a prompt or skill name identifies one resource in its account**, so that **a name in a file, in an agent, or in a delete should identify one resource**.
+As a [[STK-004-tenant-administrator|tenant administrator]] I want **a prompt or skill name to identify exactly one resource in my account**, so that **a name in a file or command always means the same thing**.
 
 Issue: [robotelos#227](https://github.com/robotelos/robotelos/issues/227).
 
@@ -42,7 +42,7 @@ Issue: [robotelos#227](https://github.com/robotelos/robotelos/issues/227).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-001-manage-agents-and-releases-declaratively]].
 - **Children:** none.
 
 > [!note] Open points

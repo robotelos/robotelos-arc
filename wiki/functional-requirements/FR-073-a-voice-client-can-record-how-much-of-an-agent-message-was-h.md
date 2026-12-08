@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that a voice client can record how much of an agent message was heard**, so that **today the journal cannot say how much of an agent reply the person heard**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **a voice client able to record how much of an agent message was heard**, so that **the platform knows what the person actually heard**.
 
 Issue: [robotelos#195](https://github.com/robotelos/robotelos/issues/195).
 
@@ -42,7 +42,7 @@ Issue: [robotelos#195](https://github.com/robotelos/robotelos/issues/195).
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-002-converse-with-agents-from-any-client]].
 - **Children:** none.
 
 > [!note] Open points

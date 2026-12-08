@@ -18,9 +18,11 @@ superseded-by:
 
 > follows [[arc42]] (section 4)
 
+**In short.** An agent version is compiled into a frozen release that never changes. Where each release runs is declared as desired state and reconciled, like Kubernetes objects, so rollbacks are a matter of pointing back to an older release. The platform's own binaries are versioned and published the same reproducible way.
+
 ## Strategy
 
-- An agent version compiles to an immutable, content-addressed release; rollouts and promotions are desired-state resources reconciled per fleet ([[DR-018-agent-rollouts-and-promotions-as-desired-state-resources]]).
+- An agent version compiles to an immutable, content-addressed release; rollouts and promotions are [[DT-026-desired-state|desired-state]] resources reconciled per fleet ([[DR-018-agent-rollouts-and-promotions-as-desired-state-resources]]).
 - Connections roll out on the connection, with versioned credentials; unused old versions are purged by housekeeping ([[DR-034-mcp-connection-changes-roll-out-on-the-connection-with-versi]], [[DR-033-version-retention-unused-old-versions-are-purged-by-a-housek]]).
 - The platform itself is versioned from the git tag and published with GoReleaser as signed GHCR images and OCI Helm charts ([[DR-041-release-versioning-and-publishing]]).
 - The web console keeps its Next.js server; a Go-served static build only on stated triggers ([[DR-043-web-console-distribution-next-js-server-static-export-or-go]], proposed).

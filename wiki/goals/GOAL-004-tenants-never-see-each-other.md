@@ -15,7 +15,7 @@ parent: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
 metric: "cross-tenant access in the row-security and replay tests"
 baseline: "0 in existing pgTAP tests"
 target: "0, including pooled-connection reuse and background jobs"
-horizon: "not stated"
+horizon: "first release v0.1.0"
 ---
 
 # Tenants never see each other
@@ -26,12 +26,15 @@ horizon: "not stated"
 - **Advantage.** Tenant administrators can host many customers on one platform
 - **Metric.** cross-tenant access in the row-security and replay tests (origin: PRD acceptance outcome 2).
 
-**Parent.** see `parent:`.
+**Parent.** [[GOAL-001-durable-recoverable-agents-that-people-talk-to]].
 
 ## Impact
 
-- **Addressed stakeholders:** see `beneficiary:`.
+- **Addressed stakeholders:** [[STK-004-tenant-administrator]].
 - **Served by:** projected from the FRs that name this goal.
 
 > [!note] Open points
 > No horizon in the sources.
+
+> [!assumption]
+> Horizon "first release v0.1.0" is proposed from [ADR 0037](https://github.com/robotelos/robotelos/blob/main/docs/adr/0037-release-versioning-and-publishing.md) (first release v0.1.0; the voice gateway is not part of it). Not confirmed by the owner.

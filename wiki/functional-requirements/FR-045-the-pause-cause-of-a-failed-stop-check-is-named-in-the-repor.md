@@ -24,17 +24,18 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party|customer]] I want **that the pause cause of a failed stop check is named in the report**, so that **when the `stop` barge-in check fails, the report only says "the agent paused N ms after the sound", not whether the agent reacted to the person's sound or only to the recognizer's first partial words**.
+As a [[STK-001-core-maintainer|core maintainer]] I want **the report of a failed barge-in stop check to name what made the agent pause**, so that **we can tell whether it reacted to the person's voice or to the speech recognizer**.
 
 Issue: [robotelos#98](https://github.com/robotelos/robotelos/issues/98).
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- See the issue; it states no numbered acceptance criteria.
+- Given a run where `agent_paused_and_resumed` fails, When the report is printed, Then the failure line names the cause and the onset-to-pause time in ms (negative: a run whose cause is not recorded says "cause not recorded"; it does not guess).
+- Given the change, When the full chain runs with `BARGE_IN=on` and `off`, Then every verdict is the same as on main.
 
 ## Hierarchy
 
-- **Parent:** see `parent:`.
+- **Parent:** [[FR-007-talk-to-agents-by-voice]].
 - **Children:** none.
 
 > [!note] Open points
