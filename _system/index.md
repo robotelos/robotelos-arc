@@ -35,6 +35,9 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[DT-028-r-dyn]] R-DYN
 - [[DT-029-broker]] Broker
 - [[DT-030-unknown-outcome]] UNKNOWN outcome
+- [[DT-031-stopped-work]] Stopped work
+- [[DT-032-plan-revision]] Plan revision
+- [[DT-033-concern]] Concern
 
 ## Goals
 
@@ -175,6 +178,14 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[FR-096-the-two-rounds-scenario-tests-pass-in-the-coverage-check-on]] The two Rounds scenario tests pass in the coverage check on every open PR
 - [[FR-097-a-cancelled-table-can-be-booked-again-with-the-same-request]] A cancelled table can be booked again with the same request
 - [[FR-098-a-real-livekit-test-call-keeps-what-the-agent-said]] A real LiveKit test call keeps what the agent said
+- [[FR-099-reliable-goal-outcomes]] Reliable goal outcomes
+- [[FR-100-cancel-work-that-stopped]] Cancel work that stopped
+- [[FR-101-keep-every-promised-outcome-when-a-changed-fact-revises-the]] Keep every promised outcome when a changed fact revises the plan
+- [[FR-102-revise-stopped-work-instead-of-starting-a-second-goal]] Revise stopped work instead of starting a second goal
+- [[FR-103-decide-how-goals-react-to-the-world-without-a-message]] Decide how goals react to the world without a message
+- [[FR-104-rebook-a-confirmed-booking-that-the-provider-cancels]] Rebook a confirmed booking that the provider cancels
+- [[FR-105-offer-a-rebooking-through-a-standing-concern-without-write-a]] Offer a rebooking through a standing concern without write authority
+- [[FR-106-book-on-a-schedule-through-a-standing-concern]] Book on a schedule through a standing concern
 
 ## Quality requirements
 
@@ -197,6 +208,9 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[QR-017-delivery-performance-does-not-regress]] Delivery performance does not regress
 - [[QR-018-clarify-at-most-twice-then-hand-off]] Clarify at most twice, then hand off
 - [[QR-019-a-rollout-needs-no-redeployment]] A rollout needs no redeployment
+- [[QR-020-completion-only-on-evidence-of-the-full-objective]] Completion only on evidence of the full objective
+- [[QR-021-bounded-unattended-work]] Bounded unattended work
+- [[QR-022-no-progress-detection-for-plan-revisions]] No-progress detection for plan revisions
 
 ## Constraints
 
@@ -211,6 +225,13 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Roadmap
 
+- [[RDM-001-abandon-of-paused-goal-work]] Abandon of paused goal work
+- [[RDM-002-outcome-coverage-in-fact-change-revisions]] Outcome coverage in fact-change revisions
+- [[RDM-003-refusal-with-evidence-told-apart-from-other-failures]] Refusal with evidence told apart from other failures
+- [[RDM-004-revision-of-stopped-work-with-the-no-progress-check]] Revision of stopped work with the no-progress check
+- [[RDM-005-token-and-model-call-counting-in-the-ledger]] Token and model call counting in the ledger
+- [[RDM-006-decision-on-reacting-to-external-state-changes]] Decision on reacting to external state changes
+
 ## Solution strategy
 
 - [[SOL-001-durable-engine-with-separate-planes-on-postgresql]] Durable engine with separate planes on PostgreSQL
@@ -224,6 +245,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SOL-009-privacy-by-design]] Privacy by design
 - [[SOL-010-conversations-as-a-durable-journal-with-live-delivery]] Conversations as a durable journal with live delivery
 - [[SOL-011-architecture-rules-enforced-by-tests-and-gates]] Architecture rules enforced by tests and gates
+- [[SOL-012-the-goal-manager-reconciles-supervises-and-verifies-goals-in]] The Goal Manager reconciles, supervises and verifies goals in code
 
 ## Building blocks
 
@@ -256,6 +278,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[RS-002-carry-out-a-goal-task-turn]] Carry out a goal_task turn
 - [[RS-003-recover-an-operation-after-a-crash]] Recover an Operation after a crash
 - [[RS-004-attach-a-second-client-to-a-running-conversation]] Attach a second client to a running conversation
+- [[RS-005-keep-the-taxi-when-the-restaurant-cancels-the-table]] Keep the taxi when the restaurant cancels the table
+- [[RS-006-revise-the-same-goal-after-a-refusal]] Revise the same goal after a refusal
 
 ## Deployment nodes
 
@@ -340,3 +364,5 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-005-robotelos-target-architecture-deployment-charts-and-binaries]] Robotelos target architecture, deployment charts and binaries (2026-12-08)
 - [[SRC-006-robotelos-quality-documents-2026-12-08]] Robotelos quality documents (2026-12-08)
 - [[SRC-007-robotelos-external-integrations-2026-12-08]] Robotelos external integrations (2026-12-08)
+- [[SRC-008-robotelos-goal-reliability-review-issues-291-to-295]] Robotelos goal reliability review (issues 291 to 295)
+
