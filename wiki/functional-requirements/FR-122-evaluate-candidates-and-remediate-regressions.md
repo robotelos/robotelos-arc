@@ -34,7 +34,8 @@ Mandatory evidence/approval enforcement and safe manual remediation are the base
 - **Given** a configured canary compares goal completion, tool errors, safety, latency or cost, **when** sufficient matching evidence meets its thresholds, **then** the rollout may advance under its authorization policy.
 - **Given** too few samples, a missing metric provider, inconclusive or stale evidence, or missing required approval, **when** a gate is evaluated, **then** neither a manual nor an automatic transition can pass that gate; the status explains the reason and supports pause or bounded retry.
 - **Given** a confirmed regression and a usable previous revision, **when** configured remediation executes, **then** the rollout aborts or restores stable admission. If no safe target exists, it pauses or blocks affected admission and alerts the operator.
-- **Given** a candidate is replaced or a policy changes, **when** older evidence arrives, **then** it cannot authorize the new candidate or changed policy.
+- **Given** a candidate, policy, control epoch or required fleet set changes, **when** older evidence arrives, **then** it cannot authorize progression in the changed rollout scope.
+- **Given** a candidate has a confirmed regression and matching progression evidence is lost, **when** an authorized operator aborts, **then** the platform can still withdraw candidate admissions and reports which fleets have applied the withdrawal.
 
 ## Hierarchy
 

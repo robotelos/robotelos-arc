@@ -28,6 +28,8 @@ testable: true
 - **Measure (acceptance targets).**
   - 0 manual or automatic transitions across a gate with missing, stale, insufficient, inconclusive or failing required evidence.
   - 0 admissions to a canary without its required authorization or readiness; 0 final promotions when required environment approval is absent.
+  - 0 readiness or progression gates passed on observations from a superseded control epoch or fleet registration.
+  - 0 new runs on a withdrawn candidate after local application, including from idle conversations pinned to that candidate.
   - 0 rollback admissions to unavailable, revoked or otherwise inadmissible targets in the deterministic fault tests.
 
 **Applies to.** [[FR-120-roll-out-effective-agent-revisions]], [[FR-121-check-dependency-readiness-in-target-fleets]], [[FR-122-evaluate-candidates-and-remediate-regressions]], [[FR-125-inspect-and-control-dependency-updates]].

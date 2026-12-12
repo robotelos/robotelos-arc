@@ -30,6 +30,8 @@ testable: true
   - 0 successful unauthorized cross-tenant dependency graph, impact or revision reads or writes.
   - 0 candidate revisions containing secret values or hashes derived directly from those values; 0 secret-bearing URL components or authentication headers copied into metadata.
 
+In the first MCP binding slice, endpoint configuration accepts an address without userinfo, query or fragment. A later extension needs an explicit contract for any allowed non-secret URL parameters. Test both rejected input and redaction of accepted transport addresses in diagnostics.
+
 **Applies to.** [[FR-117-version-and-lock-agent-dependencies]], [[FR-118-identify-agents-affected-by-dependency-changes]], [[FR-123-revoke-credentials-without-a-rollout]], [[FR-125-inspect-and-control-dependency-updates]].
 **Related quality scenarios.** [[QR-003-tenant-isolation]], [[QR-014-no-secrets-or-payloads-in-telemetry]], [[QR-038-dependency-provenance-is-auditable-without-secret-values]].
 **Tensions.** Audit detail and diagnosability must respect least privilege, redaction and retention.

@@ -33,6 +33,7 @@ Mandatory deletion guards protect the rollout promise. Automated housekeeping an
 - **Given** credential v2 is needed by a stable or candidate revision, an authorized rollback target or an eligible active execution, **when** normal deletion is requested, **then** deletion is blocked and the administrator can see the references that prevent it.
 - **Given** a version is no longer needed and retention policy permits removal, **when** ordinary retirement completes, **then** it becomes unavailable to future revision preparation and the existing housekeeping policy may purge it.
 - **Given** deletion and a new admission or rollback occur concurrently, **when** the operations complete, **then** either the dependency is retained for the authorized reference or the operation using it is refused; no accepted work receives an already-deleted version.
+- **Given** an applicable fleet is offline or was restored and its reference state is unverified, **when** ordinary purge is requested, **then** the platform keeps the version and reports the missing closure acknowledgment. Revocation and mandatory erasure use their authorized emergency paths.
 - **Given** mandatory erasure, emergency revocation or external invalidation, **when** the dependency is no longer authorized or usable, **then** safety takes precedence over normal retention and affected configurations are marked unavailable; no unsafe rollback is offered.
 
 ## Hierarchy
