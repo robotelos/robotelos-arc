@@ -48,6 +48,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[GOAL-005-install-and-run-fully-self-hosted]] Install and run fully self-hosted
 - [[GOAL-006-voice-conversations-as-reliable-as-text]] Voice conversations as reliable as text
 - [[GOAL-007-planner-quality-proven-with-small-models]] Planner quality proven with small models
+- [[GOAL-008-safe-and-reproducible-agent-changes]] Safe and reproducible agent changes
 
 ## Stakeholders
 
@@ -186,6 +187,15 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[FR-104-rebook-a-confirmed-booking-that-the-provider-cancels]] Rebook a confirmed booking that the provider cancels
 - [[FR-105-offer-a-rebooking-through-a-standing-concern-without-write-a]] Offer a rebooking through a standing concern without write authority
 - [[FR-106-book-on-a-schedule-through-a-standing-concern]] Book on a schedule through a standing concern
+- [[FR-107-version-and-lock-agent-dependencies]] Version and lock agent dependencies
+- [[FR-108-identify-agents-affected-by-dependency-changes]] Identify agents affected by dependency changes
+- [[FR-109-generate-candidates-after-dependency-changes]] Generate candidates after dependency changes
+- [[FR-110-roll-out-effective-agent-revisions]] Roll out effective agent revisions
+- [[FR-111-check-dependency-readiness-in-target-fleets]] Check dependency readiness in target fleets
+- [[FR-112-evaluate-candidates-and-remediate-regressions]] Evaluate candidates and remediate regressions
+- [[FR-113-revoke-credentials-without-a-rollout]] Revoke credentials without a rollout
+- [[FR-114-retire-dependencies-with-reference-awareness]] Retire dependencies with reference awareness
+- [[FR-115-inspect-and-control-dependency-updates]] Inspect and control dependency updates
 
 ## Quality requirements
 
@@ -211,6 +221,12 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[QR-020-completion-only-on-evidence-of-the-full-objective]] Completion only on evidence of the full objective
 - [[QR-021-bounded-unattended-work]] Bounded unattended work
 - [[QR-022-no-progress-detection-for-plan-revisions]] No-progress detection for plan revisions
+- [[QR-023-effective-revision-reproducibility]] Effective revision reproducibility
+- [[QR-024-dependency-reconciliation-converges-after-faults]] Dependency reconciliation converges after faults
+- [[QR-025-credential-revocation-overrides-pinned-revisions]] Credential revocation overrides pinned revisions
+- [[QR-026-rollout-evidence-is-current-and-sufficient]] Rollout evidence is current and sufficient
+- [[QR-027-dependency-updates-do-not-slow-execution-admission]] Dependency updates do not slow execution admission
+- [[QR-028-dependency-provenance-is-auditable-without-secret-values]] Dependency provenance is auditable without secret values
 
 ## Constraints
 
@@ -220,6 +236,9 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[CON-004-projections-never-become-command-authority]] Projections never become command authority
 - [[CON-005-adapters-never-redefine-domain-state]] Adapters never redefine domain state
 - [[CON-006-go-control-plane-and-data-plane-on-postgresql]] Go control plane and data plane with separate PostgreSQL databases
+- [[CON-007-one-logical-agent-rollout-mechanism]] One logical agent rollout mechanism
+- [[CON-008-logical-agent-delivery-is-kubernetes-independent]] Logical agent delivery is Kubernetes independent
+- [[CON-009-credential-values-stay-in-the-fleet-trust-zone]] Credential values stay in the fleet trust zone
 
 ## Resources
 
@@ -246,6 +265,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SOL-010-conversations-as-a-durable-journal-with-live-delivery]] Conversations as a durable journal with live delivery
 - [[SOL-011-architecture-rules-enforced-by-tests-and-gates]] Architecture rules enforced by tests and gates
 - [[SOL-012-the-goal-manager-reconciles-supervises-and-verifies-goals-in]] The Goal Manager reconciles, supervises and verifies goals in code
+- [[SOL-013-dependency-aware-agent-progressive-delivery]] Dependency-aware agent progressive delivery
 
 ## Building blocks
 
@@ -354,6 +374,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[DR-044-test-call-audio-is-recorded-only-at-the-simulated-caller-and]] Test-call audio is recorded only at the simulated caller and never stored in the product
 
 ## Issues
+- [[ISS-001-align-agent-delivery-adrs-with-owner-direction]] Align agent delivery ADRs with owner direction
+- [[ISS-002-confirm-effective-revision-and-quality-targets]] Confirm effective revision and quality targets
 
 ## Sources
 
@@ -365,4 +387,4 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-006-robotelos-quality-documents-2026-12-08]] Robotelos quality documents (2026-12-08)
 - [[SRC-007-robotelos-external-integrations-2026-12-08]] Robotelos external integrations (2026-12-08)
 - [[SRC-008-robotelos-goal-reliability-review-issues-291-to-295]] Robotelos goal reliability review (issues 291 to 295)
-
+- [[SRC-009-dependency-aware-agent-delivery]] Dependency-aware agent delivery (owner direction and issue 450)

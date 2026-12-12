@@ -1,0 +1,20 @@
+---
+id: CON-009
+type: constraint
+title: "Credential values stay in the fleet trust zone"
+status: draft
+created: 2026-12-12
+updated: 2026-12-12
+sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
+related: []
+tags: [constraint]
+category: technical
+---
+
+# Credential values stay in the fleet trust zone
+
+**Constraint.** Tenant secret values remain fleet-local and engine-trust-zone only. Control plane, fleet synchronization, candidate locks and logs carry references, version IDs and status, never values.
+
+**Rationale / origin.** Preserve the accepted fleet-local trust boundary and revocation path described in [[raw/sources/SRC-009-dependency-aware-agent-delivery]].
+
+**Impact.** [[FR-107-version-and-lock-agent-dependencies]], [[FR-111-check-dependency-readiness-in-target-fleets]], [[FR-113-revoke-credentials-without-a-rollout]], [[QR-028-dependency-provenance-is-auditable-without-secret-values]].

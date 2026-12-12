@@ -1,0 +1,29 @@
+---
+id: ISS-002
+type: issue
+title: "Confirm effective revision and quality targets"
+status: open
+created: 2026-12-12
+updated: 2026-12-12
+sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
+related: []
+tags: [issue]
+severity: major
+kind: question
+category: architecture
+raised-by:
+owner:
+resolved: null
+---
+
+# Confirm effective revision and quality targets
+
+**What's unresolved.** Exact persistence/API terminology, automatic-update defaults, target budgets, retention limits, treatment of externally invalidated dependencies and destination-specific evaluation evidence need validation.
+
+**Affects.** [[GOAL-008-safe-and-reproducible-agent-changes]], [[SOL-013-dependency-aware-agent-progressive-delivery]], [[FR-107-version-and-lock-agent-dependencies]], [[FR-108-identify-agents-affected-by-dependency-changes]], [[FR-109-generate-candidates-after-dependency-changes]], [[FR-110-roll-out-effective-agent-revisions]], [[FR-111-check-dependency-readiness-in-target-fleets]], [[FR-112-evaluate-candidates-and-remediate-regressions]], [[FR-113-revoke-credentials-without-a-rollout]], [[FR-114-retire-dependencies-with-reference-awareness]], [[FR-115-inspect-and-control-dependency-updates]], [[QR-027-dependency-updates-do-not-slow-execution-admission]].
+
+**Context / evidence.** [[raw/sources/SRC-009-dependency-aware-agent-delivery]]; [implementation issue 450](https://github.com/robotelos/robotelos/issues/450). Existing binding pins are per rollout generation and slot. The prior retention rule may conflict with durable run pins.
+
+**Options.** Reuse existing release/rollout entities if they can represent immutable effective snapshots independently of progression; otherwise introduce a dedicated effective revision entity. Recommend automatic candidate creation, no ungated production activation; retain admissible versions while required, with revocation/erasure overriding. Benchmark fan-out and local admission before setting thresholds. Require destination-specific readiness and evidence.
+
+**Resolution.** Open, to be reviewed during implementation design. Proposed quality measures are not observed performance or approved SLOs.
