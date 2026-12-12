@@ -6,7 +6,7 @@ status: draft
 created: 2026-12-12
 updated: 2026-12-12
 sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
-related: ["[[QR-005-executions-are-pinned-to-an-immutable-release]]","[[QR-016-fleet-sync-survives-network-and-pod-faults]]"]
+related: []
 tags: [quality-requirement]
 dimensions: [secure, safe, reliable]
 priority: must
@@ -21,7 +21,8 @@ testable: true
 
 **Scenario (Q42 quality scenario).** > follows [[Q42]]
 
-- **Source / stimulus.** An authorized administrator revokes credential v3, which is pinned by several stable and candidate agent revisions and an ongoing execution.
+- **Source.** Authorized tenant administrator.
+- **Stimulus.** An authorized administrator revokes credential v3, which is pinned by several stable and candidate agent revisions and an ongoing execution.
 - **Environment.** Connected and disconnected fleets, including cached credential material and a rollback target that references v3.
 - **Response.** Once local revocation is durably applied, the engine denies subsequent resolutions and invalidates affected caches. A rollback to a revoked version is refused. The operator sees which revisions are blocked. Disconnected fleets enforce a bounded offline authorization policy and fail closed when it expires.
 - **Measure (acceptance targets).**
@@ -30,6 +31,7 @@ testable: true
   - Measure connected-fleet propagation delay and maximum offline authorization lifetime separately; their numerical bounds must be agreed before production use.
 
 **Applies to.** [[FR-110-roll-out-effective-agent-revisions]], [[FR-113-revoke-credentials-without-a-rollout]].
+**Related quality scenarios.** [[QR-005-executions-are-pinned-to-an-immutable-release]], [[QR-016-fleet-sync-survives-network-and-pod-faults]].
 **Tensions.** Execution continuity and offline availability may be reduced to prevent use of a compromised identity.
 
 > [!note] Revocation is independent of rollout. This does not claim that a request already sent to an external provider can be recalled, or that a disconnected fleet learns of revocation instantly. Provider-side revocation is needed where applicable. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.

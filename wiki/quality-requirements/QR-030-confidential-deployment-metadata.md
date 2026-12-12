@@ -6,7 +6,7 @@ status: draft
 created: 2026-12-12
 updated: 2026-12-12
 sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
-related: ["[[QR-003-tenant-isolation]]","[[QR-014-no-secrets-or-payloads-in-telemetry]]","[[QR-028-dependency-provenance-is-auditable-without-secret-values]]"]
+related: []
 tags: [quality-requirement]
 dimensions: [secure, safe]
 priority: must
@@ -21,7 +21,8 @@ testable: true
 
 **Scenario (Q42 quality scenario).** > follows [[Q42]]
 
-- **Source / stimulus.** An authorized administrator inspects a credential update; an unauthorized tenant requests the same revision, binding or impact history; a failure emits logs and telemetry containing planted test credentials.
+- **Source.** Authorized administrator, unauthorized tenant caller and telemetry emitter.
+- **Stimulus.** An authorized administrator inspects a credential update; an unauthorized tenant requests the same revision, binding or impact history; a failure emits logs and telemetry containing planted test credentials.
 - **Environment.** Multi-tenant control API, CLI, UI, MCP, control database, fleet snapshots, candidate locks, audit records and error paths.
 - **Response.** Only authorized non-secret metadata and version references are returned. Secret values remain within the authorized fleet engine trust zone. Tenant and environment authorization is enforced, and diagnostics redact secrets.
 - **Measure (acceptance targets).**
@@ -30,6 +31,7 @@ testable: true
   - 0 candidate revisions containing secret values or hashes derived directly from those values.
 
 **Applies to.** [[FR-107-version-and-lock-agent-dependencies]], [[FR-108-identify-agents-affected-by-dependency-changes]], [[FR-113-revoke-credentials-without-a-rollout]], [[FR-115-inspect-and-control-dependency-updates]].
+**Related quality scenarios.** [[QR-003-tenant-isolation]], [[QR-014-no-secrets-or-payloads-in-telemetry]], [[QR-028-dependency-provenance-is-auditable-without-secret-values]].
 **Tensions.** Audit detail and diagnosability must respect least privilege, redaction and retention.
 
 > [!note] Specializes existing tenant isolation and telemetry constraints to deployment metadata and dependency discovery; does not replace those broader requirements. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.

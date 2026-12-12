@@ -6,7 +6,7 @@ status: draft
 created: 2026-12-12
 updated: 2026-12-12
 sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
-related: ["[[QR-025-credential-revocation-overrides-pinned-revisions]]","[[QR-005-executions-are-pinned-to-an-immutable-release]]"]
+related: []
 tags: [quality-requirement]
 dimensions: [safe, reliable, operable]
 priority: must
@@ -21,7 +21,8 @@ testable: true
 
 **Scenario (Q42 quality scenario).** > follows [[Q42]]
 
-- **Source / stimulus.** A candidate with a new binding receives 5% of eligible executions. Its goal completion rate or tool reliability drops, or the observation window ends with too few executions or a stale result.
+- **Source.** Rollout controller and evaluation provider.
+- **Stimulus.** A candidate with a new binding receives 5% of eligible executions. Its goal completion rate or tool reliability drops, or the observation window ends with too few executions or a stale result.
 - **Environment.** A gated canary, with candidate-specific evaluation policy, minimum samples or required synthetic evidence, and a previous stable revision that may itself be unhealthy.
 - **Response.** The rollout advances only when required readiness, evaluation and approval evidence matches the exact candidate and policy. Missing, stale, insufficient or inconclusive evidence blocks automatic advancement. A verified regression triggers configured abort or rollback only to an admissible target; otherwise the rollout pauses or escalates. The administrator sees the reason.
 - **Measure (acceptance targets).**
@@ -30,6 +31,7 @@ testable: true
   - 0 automatic rollback admissions to unavailable, revoked or otherwise inadmissible targets in the deterministic fault tests.
 
 **Applies to.** [[FR-110-roll-out-effective-agent-revisions]], [[FR-111-check-dependency-readiness-in-target-fleets]], [[FR-112-evaluate-candidates-and-remediate-regressions]], [[FR-115-inspect-and-control-dependency-updates]].
+**Related quality scenarios.** [[QR-025-credential-revocation-overrides-pinned-revisions]], [[QR-005-executions-are-pinned-to-an-immutable-release]].
 **Tensions.** Faster deployments trade off against time needed to obtain relevant evidence. Security revocation must not wait for analysis.
 
 > [!note] Sample counts, soak times, agent quality, safety, latency and cost thresholds are policy-specific and still need validation. Zero traffic alone cannot prove success; approved synthetic verification can satisfy a policy only when that policy explicitly permits it. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.

@@ -6,7 +6,7 @@ status: draft
 created: 2026-12-12
 updated: 2026-12-12
 sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
-related: ["[[QR-006-control-api-stays-responsive-under-load]]","[[QR-010-voice-turns-answer-quickly]]","[[QR-016-fleet-sync-survives-network-and-pod-faults]]","[[QR-019-a-rollout-needs-no-redeployment]]"]
+related: []
 tags: [quality-requirement]
 dimensions: [efficient, reliable]
 priority: should
@@ -21,7 +21,8 @@ testable: false
 
 **Scenario (Q42 quality scenario).** > follows [[Q42]]
 
-- **Source / stimulus.** A shared provider change causes candidate compilation and rollout work while existing text and voice workloads continue, and new work is admitted.
+- **Source.** Tenant administrator and customers using the agent.
+- **Stimulus.** A shared provider change causes candidate compilation and rollout work while existing text and voice workloads continue, and new work is admitted.
 - **Environment.** Representative shared runtime pools with separate control and data planes. Compare otherwise identical workloads with and without a 1,000 agent/environment candidate fan-out. Include a control-plane outage and recovery within the configured security and staleness policy.
 - **Response.** Existing eligible work continues without infrastructure restarts or dependency changes. New work uses locally available authorized configuration, without a synchronous control-plane call. Deployment management does not materially degrade interaction latency or availability.
 - **Measure (acceptance targets).**
@@ -30,6 +31,7 @@ testable: false
   - Proposed comparison: p95 execution-admission and first-audio latency with and without fan-out; an illustrative ceiling is <5% additional latency for each, pending baseline, workload definition and owner confirmation.
 
 **Applies to.** [[FR-109-generate-candidates-after-dependency-changes]], [[FR-110-roll-out-effective-agent-revisions]].
+**Related quality scenarios.** [[QR-006-control-api-stays-responsive-under-load]], [[QR-010-voice-turns-answer-quickly]], [[QR-016-fleet-sync-survives-network-and-pod-faults]], [[QR-019-a-rollout-needs-no-redeployment]].
 **Tensions.** Resource limits and bounded reconciliation may slow background candidate generation; offline security expiry can intentionally stop further use.
 
 > [!note] This requirement protects serving performance and continuity; time needed to generate candidates is measured separately in [[QR-029-scalable-dependency-updates]]. Absolute voice gates in [[QR-010-voice-turns-answer-quickly]] still apply. The 1,000 pairs and 5% are proposed benchmark inputs, not verified or approved SLOs. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.

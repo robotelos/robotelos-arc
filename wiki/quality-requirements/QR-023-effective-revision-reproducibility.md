@@ -6,7 +6,7 @@ status: draft
 created: 2026-12-12
 updated: 2026-12-12
 sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
-related: ["[[QR-005-executions-are-pinned-to-an-immutable-release]]"]
+related: []
 tags: [quality-requirement]
 dimensions: [reliable, operable]
 priority: must
@@ -21,7 +21,8 @@ testable: true
 
 **Scenario (Q42 quality scenario).** > follows [[Q42]]
 
-- **Source / stimulus.** An administrator changes an MCP endpoint and credential, tests the candidate and then promotes or rolls it back.
+- **Source.** Tenant administrator / agent builder.
+- **Stimulus.** An administrator changes an MCP endpoint and credential, tests the candidate and then promotes or rolls it back.
 - **Environment.** Production and staging fleets; stable and candidate share the same compiled agent artifact. A conversation has work in progress.
 - **Response.** Each accepted execution uses one identifiable, immutable effective configuration. The tested candidate is the one promoted. Existing work keeps its original configuration across restart and resume. Rollback restores the exact previous configuration for new work if its dependencies remain available and authorized.
 - **Measure (acceptance targets).**
@@ -30,6 +31,7 @@ testable: true
   - Repeated compilation of identical canonical dependency locks produces the same effective digest in every test. The candidate tested and promoted has the same effective identity.
 
 **Applies to.** [[FR-107-version-and-lock-agent-dependencies]], [[FR-110-roll-out-effective-agent-revisions]].
+**Related quality scenarios.** [[QR-005-executions-are-pinned-to-an-immutable-release]].
 **Tensions.** No direct conflict. Retaining old configurations consumes storage and does not override revocation.
 
 > [!note] Configuration reproducibility does not mean identical model answers or identical behavior of an external service. Security revocation can block use of a pinned dependency, see [[QR-025-credential-revocation-overrides-pinned-revisions]]. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.
