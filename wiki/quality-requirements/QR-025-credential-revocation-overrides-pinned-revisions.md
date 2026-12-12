@@ -1,31 +1,35 @@
 ---
 id: QR-025
 type: quality-requirement
-title: "Credential revocation overrides pinned revisions"
+title: "Compromised credentials cannot remain in use"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
 sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
-related: []
+related: ["[[QR-005-executions-are-pinned-to-an-immutable-release]]","[[QR-016-fleet-sync-survives-network-and-pod-faults]]"]
 tags: [quality-requirement]
 dimensions: [secure, safe, reliable]
 priority: must
 testable: true
 ---
 
-# Credential revocation overrides pinned revisions
+# Compromised credentials cannot remain in use
 
-**Q42 dimensions.** secure, safe, reliable.
+**Quality goal / stakeholder benefit.** A tenant administrator must be able to stop use of a compromised key without waiting for agents to finish their canary rollouts or long-running tasks.
+
+**Q42 dimensions.** Secure, Safe, Reliable.
 
 **Scenario (Q42 quality scenario).** > follows [[Q42]]
 
-- **Source.** Authorized administrator.
-- **Stimulus.** Revoke a version during rollout or a durable run.
-- **Environment.** Connected fleet or disconnected fleet within its configured expiry.
-- **Response.** Deny future resolves once applied, invalidate caches and reject unsafe rollback; offline policy fails closed at expiry.
-- **Measure.** 0 successful new resolutions after local revocation commit; 0 revoked targets admitted by rollback; measure propagation and expiry separately.
+- **Source / stimulus.** An authorized administrator revokes credential v3, which is pinned by several stable and candidate agent revisions and an ongoing execution.
+- **Environment.** Connected and disconnected fleets, including cached credential material and a rollback target that references v3.
+- **Response.** Once local revocation is durably applied, the engine denies subsequent resolutions and invalidates affected caches. A rollback to a revoked version is refused. The operator sees which revisions are blocked. Disconnected fleets enforce a bounded offline authorization policy and fail closed when it expires.
+- **Measure (acceptance targets).**
+  - 0 successful new resolutions of v3 after the local revocation commit, including cache-hit paths.
+  - 0 newly admitted rollback targets requiring a revoked or unavailable credential.
+  - Measure connected-fleet propagation delay and maximum offline authorization lifetime separately; their numerical bounds must be agreed before production use.
 
 **Applies to.** [[FR-110-roll-out-effective-agent-revisions]], [[FR-113-revoke-credentials-without-a-rollout]].
-**Tensions.** [[QR-014-no-secrets-or-payloads-in-telemetry]]
+**Tensions.** Execution continuity and offline availability may be reduced to prevent use of a compromised identity.
 
-> [!note] Target acceptance measures, not measured results. [[ISS-002-confirm-effective-revision-and-quality-targets]] records outstanding thresholds.
+> [!note] Revocation is independent of rollout. This does not claim that a request already sent to an external provider can be recalled, or that a disconnected fleet learns of revocation instantly. Provider-side revocation is needed where applicable. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.

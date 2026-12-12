@@ -221,12 +221,14 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[QR-020-completion-only-on-evidence-of-the-full-objective]] Completion only on evidence of the full objective
 - [[QR-021-bounded-unattended-work]] Bounded unattended work
 - [[QR-022-no-progress-detection-for-plan-revisions]] No-progress detection for plan revisions
-- [[QR-023-effective-revision-reproducibility]] Effective revision reproducibility
-- [[QR-024-dependency-reconciliation-converges-after-faults]] Dependency reconciliation converges after faults
-- [[QR-025-credential-revocation-overrides-pinned-revisions]] Credential revocation overrides pinned revisions
-- [[QR-026-rollout-evidence-is-current-and-sufficient]] Rollout evidence is current and sufficient
-- [[QR-027-dependency-updates-do-not-slow-execution-admission]] Dependency updates do not slow execution admission
-- [[QR-028-dependency-provenance-is-auditable-without-secret-values]] Dependency provenance is auditable without secret values
+- [[QR-023-effective-revision-reproducibility]] Reproducible agent configurations
+- [[QR-024-dependency-reconciliation-converges-after-faults]] Reliable propagation of dependency changes
+- [[QR-025-credential-revocation-overrides-pinned-revisions]] Compromised credentials cannot remain in use
+- [[QR-026-rollout-evidence-is-current-and-sufficient]] Safe promotion based on trustworthy evidence
+- [[QR-027-dependency-updates-do-not-slow-execution-admission]] Uninterrupted agent operation during deployments
+- [[QR-028-dependency-provenance-is-auditable-without-secret-values]] Transparent deployment decisions and history
+- [[QR-029-scalable-dependency-updates]] Scalable dependency updates
+- [[QR-030-confidential-deployment-metadata]] Confidential deployment metadata
 
 ## Constraints
 

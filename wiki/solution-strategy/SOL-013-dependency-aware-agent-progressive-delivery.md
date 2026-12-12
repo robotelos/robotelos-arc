@@ -8,7 +8,7 @@ updated: 2026-12-12
 sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
 related: []
 tags: [solution-strategy]
-drivers: ["[[GOAL-008-safe-and-reproducible-agent-changes]]","[[QR-023-effective-revision-reproducibility]]","[[QR-024-dependency-reconciliation-converges-after-faults]]","[[QR-025-credential-revocation-overrides-pinned-revisions]]","[[QR-026-rollout-evidence-is-current-and-sufficient]]","[[QR-027-dependency-updates-do-not-slow-execution-admission]]","[[QR-028-dependency-provenance-is-auditable-without-secret-values]]","[[CON-007-one-logical-agent-rollout-mechanism]]","[[CON-008-logical-agent-delivery-is-kubernetes-independent]]","[[CON-009-credential-values-stay-in-the-fleet-trust-zone]]"]
+drivers: ["[[GOAL-008-safe-and-reproducible-agent-changes]]","[[QR-023-effective-revision-reproducibility]]","[[QR-024-dependency-reconciliation-converges-after-faults]]","[[QR-025-credential-revocation-overrides-pinned-revisions]]","[[QR-026-rollout-evidence-is-current-and-sufficient]]","[[QR-027-dependency-updates-do-not-slow-execution-admission]]","[[QR-028-dependency-provenance-is-auditable-without-secret-values]]","[[CON-007-one-logical-agent-rollout-mechanism]]","[[CON-008-logical-agent-delivery-is-kubernetes-independent]]","[[CON-009-credential-values-stay-in-the-fleet-trust-zone]]","[[QR-029-scalable-dependency-updates]]","[[QR-030-confidential-deployment-metadata]]"]
 decisions: ["[[DR-013-separate-control-plane-and-data-plane-databases-with-a-compi]]","[[DR-014-shared-runtime-pools-no-workload-per-agent]]","[[DR-018-agent-rollouts-and-promotions-as-desired-state-resources]]","[[DR-015-fleet-sync-by-watch-manifest-and-observation-and-a-synced-or]]"]
 state: target
 superseded-by:
@@ -17,6 +17,21 @@ superseded-by:
 # Dependency-aware agent progressive delivery
 
 > follows [[arc42]] (section 4). Proposed target; source authority remains the robotelos ADRs pending [[ISS-001-align-agent-delivery-adrs-with-owner-direction]].
+
+## Quality goals and design trade-offs
+
+The must-priority Q42 scenarios are the primary quality goals for logical agent delivery. The goal names state stakeholder outcomes; the linked scenarios define the acceptance measures.
+
+| Quality goal | Architectural response |
+|---|---|
+| [[QR-023-effective-revision-reproducibility]]: reproducible configurations | Immutable effective lock and local execution pin; preserve artifact promotion |
+| [[QR-024-dependency-reconciliation-converges-after-faults]]: reliable propagation | Durable, idempotent dependency reconciliation and exact impact detection |
+| [[QR-025-credential-revocation-overrides-pinned-revisions]]: safe credential revocation | Independent revocation, cache invalidation and bounded offline authorization |
+| [[QR-026-rollout-evidence-is-current-and-sufficient]]: safe promotion | Evidence tied to the exact candidate, environment-owned approval and safe remediation |
+| [[QR-028-dependency-provenance-is-auditable-without-secret-values]]: transparent decisions | Causal metadata, revision diffs, reasoned status and consistent operator interfaces |
+| [[QR-030-confidential-deployment-metadata]]: confidential metadata | Authorized references only, fleet-local secret values and tenant-scoped discovery |
+
+Supporting quality requirements: [[QR-027-dependency-updates-do-not-slow-execution-admission]] protects live service; [[QR-029-scalable-dependency-updates]] measures background update throughput. They have separate benchmark budgets. Existing [[QR-016-fleet-sync-survives-network-and-pod-faults]] and [[QR-019-a-rollout-needs-no-redeployment]] already cover fleet recovery and restart-free logical rollout; [[QR-003-tenant-isolation]] and [[QR-014-no-secrets-or-payloads-in-telemetry]] govern tenant isolation and telemetry. Portability and maintainability are enforced by [[CON-007-one-logical-agent-rollout-mechanism]] and [[CON-008-logical-agent-delivery-is-kubernetes-independent]], not duplicated as separate quality scenarios. Offline availability yields to bounded revocation policy; promotion speed yields to adequate evidence; audit detail yields to confidentiality.
 
 ## Strategy
 

@@ -1,31 +1,36 @@
 ---
 id: QR-024
 type: quality-requirement
-title: "Dependency reconciliation converges after faults"
+title: "Reliable propagation of dependency changes"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
 sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
-related: []
+related: ["[[QR-016-fleet-sync-survives-network-and-pod-faults]]","[[QR-003-tenant-isolation]]"]
 tags: [quality-requirement]
-dimensions: [reliable, efficient, operable]
+dimensions: [reliable, operable]
 priority: must
 testable: true
 ---
 
-# Dependency reconciliation converges after faults
+# Reliable propagation of dependency changes
 
-**Q42 dimensions.** reliable, efficient, operable.
+**Quality goal / stakeholder benefit.** An administrator can update a shared resource once and trust that every affected agent is identified and receives the intended update proposal or candidate, even if the control plane fails halfway through.
+
+**Q42 dimensions.** Reliable, Operable.
 
 **Scenario (Q42 quality scenario).** > follows [[Q42]]
 
-- **Source.** Dependency worker and administrator.
-- **Stimulus.** Duplicate, reordered or lost hints, crash after commit, concurrent edit.
-- **Environment.** Shared dependencies and multiple environments/accounts.
-- **Response.** Reconcile authoritative state, fence stale work and recover durable candidates.
-- **Measure.** 0 missing affected pairs, 0 unrelated pairs and 0 duplicate effective candidates in fault and fan-out tests.
+- **Source / stimulus.** An administrator changes a connection used by 50 agents. The worker commits candidates for 23 agents and crashes. Duplicate or reordered notifications arrive after restart.
+- **Environment.** Several control-plane replicas, multiple tenants and environments, with some dependencies pinned or shadowed by environment-specific bindings. The database and worker eventually recover.
+- **Response.** Without manual repair, Robotelos continues processing the remaining eligible agents, reconciles the latest authorized desired state and does not create duplicates for agents already processed. Explicitly pinned consumers receive an available-update indication rather than an unauthorized pin change. Unrelated or shadowed configurations remain unchanged. No serving revision changes just because a candidate is created.
+- **Measure (acceptance targets).**
+  - 0 affected agent/environment pairs permanently missed after recovery and quiescence.
+  - 0 unrelated agent/environment pairs incorrectly updated; 0 unauthorized changes to fixed dependency pins.
+  - 0 duplicate effective revisions for identical canonical configurations, even if processing is retried.
+  - The fault test completes without manual intervention after transient faults are removed. A time budget for large changes is a separate proposed requirement, [[QR-029-scalable-dependency-updates]].
 
 **Applies to.** [[FR-108-identify-agents-affected-by-dependency-changes]], [[FR-109-generate-candidates-after-dependency-changes]].
 **Tensions.** None identified.
 
-> [!note] Target acceptance measures, not measured results. [[ISS-002-confirm-effective-revision-and-quality-targets]] records outstanding thresholds.
+> [!note] The 50/23 example is an illustrative test fixture. Delivery may be asynchronous; duplicate processing attempts are acceptable, duplicate logical revisions are not. This requirement concerns control-plane impact and candidate creation, not fleet delivery or automatic production activation. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.

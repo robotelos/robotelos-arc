@@ -1,31 +1,35 @@
 ---
 id: QR-023
 type: quality-requirement
-title: "Effective revision reproducibility"
+title: "Reproducible agent configurations"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
 sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
-related: []
+related: ["[[QR-005-executions-are-pinned-to-an-immutable-release]]"]
 tags: [quality-requirement]
 dimensions: [reliable, operable]
 priority: must
 testable: true
 ---
 
-# Effective revision reproducibility
+# Reproducible agent configurations
 
-**Q42 dimensions.** reliable, operable.
+**Quality goal / stakeholder benefit.** An agent builder or tenant administrator wants to know that the configuration tested is the configuration served, and that rollback restores the previous usable configuration.
+
+**Q42 dimensions.** Reliable, Operable.
 
 **Scenario (Q42 quality scenario).** > follows [[Q42]]
 
-- **Source.** Tenant administrator.
-- **Stimulus.** Compile, canary, resume and roll back a dependency-only revision.
-- **Environment.** Multiple fleets, stable and candidate share one artifact.
-- **Response.** Every admission selects exactly one lock; existing execution pins stay unchanged; rollback restores exact available dependencies.
-- **Measure.** 0 mixed configurations, 0 altered in-flight pins, 0 different digests for identical canonical locks in deterministic tests.
+- **Source / stimulus.** An administrator changes an MCP endpoint and credential, tests the candidate and then promotes or rolls it back.
+- **Environment.** Production and staging fleets; stable and candidate share the same compiled agent artifact. A conversation has work in progress.
+- **Response.** Each accepted execution uses one identifiable, immutable effective configuration. The tested candidate is the one promoted. Existing work keeps its original configuration across restart and resume. Rollback restores the exact previous configuration for new work if its dependencies remain available and authorized.
+- **Measure (acceptance targets).**
+  - 0 admissions with a mixture of stable and candidate dependency versions.
+  - 0 unintended changes to in-flight execution pins across rollout, restart and rollback.
+  - Repeated compilation of identical canonical dependency locks produces the same effective digest in every test. The candidate tested and promoted has the same effective identity.
 
 **Applies to.** [[FR-107-version-and-lock-agent-dependencies]], [[FR-110-roll-out-effective-agent-revisions]].
-**Tensions.** [[QR-005-executions-are-pinned-to-an-immutable-release]]
+**Tensions.** No direct conflict. Retaining old configurations consumes storage and does not override revocation.
 
-> [!note] Target acceptance measures, not measured results. [[ISS-002-confirm-effective-revision-and-quality-targets]] records outstanding thresholds.
+> [!note] Configuration reproducibility does not mean identical model answers or identical behavior of an external service. Security revocation can block use of a pinned dependency, see [[QR-025-credential-revocation-overrides-pinned-revisions]]. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.
