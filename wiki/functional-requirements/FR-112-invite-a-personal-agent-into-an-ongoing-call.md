@@ -24,7 +24,7 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party]] I want to bring my personal assistant into an existing telephone conversation and dismiss it when I no longer need it, so that both people can continue talking without switching apps or starting a separate call.
+As a [[STK-002-customer-or-represented-party]] I want to bring my personal assistant into an existing telephone conversation and dismiss it when I no longer need it, so that both people can keep talking on the same telephone call.
 
 **PROBLEM / GOAL**
 

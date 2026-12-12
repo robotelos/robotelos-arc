@@ -38,7 +38,7 @@ All cross-channel continuation scenarios preserve authorized goal/effect identit
 
 - Given a goal accepted during a call with authority to continue afterward, when the call ends or the assistant is dismissed, then end its audio/participation while preserving the same durable work and operation identities.
 - Given an authenticated permitted client reconnects after the call, when it opens the authorized conversation, then committed progress and pending approvals/results are available without repeating completed effects.
-- Given the outstanding action has only call-scoped authority, expired consent or needs additional approval, when it is about to execute after the call, then the existing engine blocks it until valid authority is supplied.
+- Given the outstanding action has only call-scoped authority, expired consent or needs additional approval, when a new effect is authorized or dispatched, including a retry after the call, then the engine checks the authority for that operation. An already dispatched effect keeps its operation identity and is reconciled if its outcome is uncertain.
 - Given the other caller has no permission to the subscriber's personal conversation, when they attempt to resume it in another channel, then access is refused.
 
 **Scope.** Durable work and authorized conversation continuity; does not require restoring live SIP/media sessions after hang-up or retaining call recordings.
@@ -49,7 +49,7 @@ All cross-channel continuation scenarios preserve authorized goal/effect identit
 - **Children:** none.
 
 > [!note] Open points
-> Which grants remain valid after participation ends is defined by the applicable capability and consent policy; no automatic extension of authority.
+> The first lab exercises one authenticated action eligible to continue after the call and one denied solely because its authority ended with participation.
 
 ## History
 

@@ -33,7 +33,7 @@ testable: true
 - **Stimulus.** Submit an explicit mid-call activation with all necessary permissions already granted.
 - **Environment.** Established two-party call; reachable external conference/media provider and provisioned voice capacity.
 - **Response.** Establish the agent media leg and confirm usable bidirectional audio without restarting the call.
-- **Measure.** From AS receipt of the valid request to verified inbound and outbound media readiness (not merely SIP 200 OK): proposed p95 <= 1 s. Human consent waiting and cold model warmup are excluded from this network/media budget but timed and reported separately. Also report total click-to-ready and click-to-first-audible-agent-response.
+- **Measure.** Measure from AS receipt of the activation in a preauthorized warm run to the later of two synthetic media markers decoded at their intended receivers, one in each direction. Proposed p95 <= 1 s. Run cold starts and interactive consent separately and report wall-clock click-to-ready and click-to-first-audible-agent-response for those profiles. A runtime readiness signal is a separate observation.
 
 ## Scenario C — conversation and media quality
 

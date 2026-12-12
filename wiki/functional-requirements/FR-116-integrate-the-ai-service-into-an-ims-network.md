@@ -40,7 +40,8 @@ Mandatory originating and terminating service-invocation, service-chain return a
 - Given an ineligible subscriber, disabled AI service or emergency/bypass profile, when a call is established, then the normal telephone service remains available and no AI media or execution is initiated.
 - Given an eligible established call with the necessary network service-control context, when an authorized mid-call activation is received, then resolve the correct live call and initiate the participation workflow of [[FR-112-invite-a-personal-agent-into-an-ongoing-call]].
 - Given the call cannot be controlled on the configured profile, when activation is requested, then refuse it explicitly without attempting an uncontrolled topology change.
-- Given operator rollback or disablement, when new calls arrive, then new AI admission follows the configured bypass policy; existing human calls are not intentionally disconnected.
+- Given the optional AS is unavailable at initial invocation, when the S-CSCF applies the configured continuation policy, then the ordinary call completes through the expected service chain within the declared timeout. Verify this separately for each direction.
+- Given operator rollback or disablement, when new calls arrive, then apply the configured bypass policy. Route established dialogs to their existing signaling owner until they end or a tested handover completes.
 
 **Scope.** Additional IMS service and configuration, not a full MMTel TAS; network-specific emergency, supplementary service and failover validation remain prerequisites for production.
 
@@ -50,7 +51,7 @@ Mandatory originating and terminating service-invocation, service-chain return a
 - **Children:** none.
 
 > [!note] Open points
-> Service-chain placement, iFC and SIP B2BUA versus external focus control are profile/ADR decisions; the supported operator configuration must be documented.
+> The profile must name the build, iFC trigger and order, default handling and timeout, supported dialog authority, and routing during disablement. Test originating and terminating cases independently.
 
 ## History
 

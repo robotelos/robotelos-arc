@@ -22,7 +22,7 @@ testable: true
 ## Scenario A — activation and identity
 
 - **Source.** Untrusted SIP peer, unrelated subscriber or replaying client.
-- **Stimulus.** Spoof caller ID, reuse a valid activation for a different call, request another account's agent, replay a consumed grant or send concurrent duplicate activations.
+- **Stimulus.** Spoof caller ID, reuse a valid activation for a different call, request another account's agent, replay a consumed grant for a new participation, change the payload for an existing activation ID or send concurrent duplicate activations.
 - **Environment.** At least two tenants and two concurrent calls; known synthetic identities and grants.
 - **Response.** Resolve trusted network identity and authenticated activation to the correct principal, call and selected agent. Reject unauthorized requests and deduplicate authorized requests.
 - **Measure.** Zero unauthorized joins or cross-account effects; at most one AI leg per logical activation; zero audio delivered to AI processing before authorization. Verify negative cases at the media boundary, not just API response status.
@@ -31,14 +31,14 @@ testable: true
 
 - **Source.** Participating human or authorized policy service.
 - **Stimulus.** Consent missing, declined or revoked; assistant dismissed; call ends.
-- **Response.** Keep AI ingestion and playback gated until the policy allows participation. At the authoritative revocation/termination event stop admitting new media for this agent; drop pending audio, close affected streams, and prevent stale owners from reopening them.
-- **Measure.** Zero new audio frames accepted for processing or generated output handed to the network after the local media gate acknowledges revocation. Measure event-to-gate closure (proposed p95 <= 100 ms in the local healthy control path) and separately record residual already-transmitted audio/remote buffering. Do not claim to recall packets that have left the system. Record failure and uncertainty when control is unreachable.
+- **Response.** Keep AI ingestion and playback gated until the policy allows participation. Close the local media gate, drop pending PCM and playout, stop accepting late transcripts from the revoked participation, and prevent stale owners from renewing or reopening it. Exercise expiry when the authorization/control link is lost.
+- **Measure.** Zero new audio frames accepted for processing or generated output handed to the network after the local media gate acknowledges revocation. Measure event-to-gate closure (proposed p95 <= 100 ms in the local healthy control path) and separately record residual already-transmitted audio/remote buffering. Do not claim to recall packets that have left the system. Report the configured authorization lease bound for control loss and distinguish authorization expiry from provider cleanup.
 
 ## Scenario C — private data and shared speech
 
 - **Source.** Another participant or untrusted spoken instructions.
 - **Stimulus.** Request private calendar/email/credentials, attempt privileged actions or ask the assistant to repeat private results in the conference.
-- **Response.** Enforce the initiating principal's delegated authority and explicit audience policy at trusted boundaries; route private results only to authorized channels. Treat mixed/unattributed speech as untrusted for privileged commands; an explicit owner confirmation may arrive on a separate authenticated channel.
+- **Response.** Keep mixed speech outside the privileged owner-command path. Use a scoped shared-speech session and enforce audience authorization before TTS/captions. Keep private owner-context output on the authenticated channel. Test synthetic private fixtures returned by the same agent and late events after dismissal.
 - **Measure.** Zero secret/private fixtures in unauthorized audio, captions, UI, logs or traces; zero privileged actions without the required grant/approval across deterministic adversarial scenarios. Default product telemetry retains no raw audio or sensitive transcript payloads. Audio participation consent is distinct from recording/retention consent.
 
 **Applies to.** [[FR-113-authorize-and-bind-a-personal-agent]], [[FR-115-continue-authorized-work-after-the-call]], [[QR-003-tenant-isolation]], [[QR-004-the-model-cannot-grant-authority]], [[QR-014-no-secrets-or-payloads-in-telemetry]].

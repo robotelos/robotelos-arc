@@ -38,9 +38,9 @@ Zero unauthorized activations or disclosures in the defined negative cases; at m
 
 - Given an authenticated eligible subscriber, a known call membership and an authorized personal agent binding, when participation permissions are satisfied, then resolve the correct account, agent and call and admit the assistant.
 - Given unknown or spoofed identity, wrong tenant, unentitled caller, missing consent or a stale activation grant, when activation is attempted, then reject it before audio reaches AI processing.
-- Given a valid activation is retried or duplicated concurrently, when requests are reconciled, then return the same logical participation rather than creating duplicate agent legs.
+- Given a valid activation is retried or duplicated concurrently, when requests are reconciled, then return the same logical participation for the same authenticated request. Reject reuse with different request data and keep at most one assistant participation per call. A new invite after dismissal uses a new activation ID.
 - Given participation is revoked during an active call, when the service receives the authoritative revocation, then stop admission of new audio, stop assistant output and detach the assistant.
-- Given mixed or unattributed speech asks for a privileged action or private result, when authority or audience cannot be established, then require a trusted confirmation or withhold the action/output; the model cannot grant access.
+- Given mixed or unattributed speech, when it reaches the voice session, then the service preserves its untrusted origin. Only explicitly allowed shared-speech operations are available on that path. An owner action requires separate authenticated authorization that identifies the intended action. Shared output requires a separate audience decision.
 
 **Scope.** Subscriber-to-principal binding and permission enforcement; no implicit grant from call membership, caller ID, speech attribution or consent to participate. Retention/recording permission is separate.
 
@@ -50,7 +50,7 @@ Zero unauthorized activations or disclosures in the defined negative cases; at m
 - **Children:** none.
 
 > [!note] Open points
-> Exact subscriber identity source, entitlement and participant-consent policy are operator/profile decisions. Existing authorization and approval rules remain authoritative.
+> Use synthetic identities and explicit permissions from both test participants in the first lab. The deployment profile must define the trusted network identity, call correlation, entitlement and observable consent/revocation inputs.
 
 ## History
 

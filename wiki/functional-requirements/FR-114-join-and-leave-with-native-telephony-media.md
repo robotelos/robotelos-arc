@@ -36,9 +36,9 @@ The native test demonstrates two-way human/assistant audio, assistant removal, c
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- Given an authorized activation on a supported topology, when the service adds the agent, then a negotiated bidirectional media leg is established using the external conference/media provider and native RTP or SRTP; verified audio in both directions is required before reporting media ready.
+- Given an authorized activation on a supported topology, when the service adds the agent, then a negotiated bidirectional media leg is established using the external conference/media provider and native RTP or SRTP. The service reports media ready after both directions are enabled for the authorized leg under the declared profile. Lab acceptance verifies decoded audio independently at both ends.
 - Given both humans are speaking in turn, when the assistant is active, then it receives permitted human audio and its own output is not fed back into recognition; mixed input is explicitly unattributed unless a verified source identity is available.
-- Given the agent speaks or a person interrupts it, when the voice session handles the event, then existing turn, interruption and heard-state behaviour is preserved within the native transport's measured playout limitations.
+- Given the agent speaks or a person interrupts it, when the voice session handles the event, then the assistant stops queued playout and the native profile reports the available playout evidence. Heard-state reporting must reflect what the transport can verify.
 - Given removal, failure of only the AI leg, or a partial join, when cleanup or compensation completes, then the human call is retained on the supported topology and the AI resources are removed or reconciled.
 - Given the native profile is started without a LiveKit server or WebRTC connectivity, when the complete join/speech/leave scenario runs, then it succeeds while existing WebRTC channels remain unchanged.
 
@@ -50,7 +50,7 @@ The native test demonstrates two-way human/assistant audio, assistant removal, c
 - **Children:** none.
 
 > [!note] Open points
-> Exact external conference/control profile and supported topology require an interoperability spike; Asterisk-only success is not IMS conformance.
+> The first lab uses Asterisk ARI with fixed G.711 parameters for its External Media leg. The IMS profile defines separate SDP negotiation and media security requirements where applicable.
 
 ## History
 
