@@ -24,8 +24,8 @@ testable: true
 - **Source.** Multiple subscribers and a slow or unavailable AI provider.
 - **Stimulus.** Reach the configured concurrent assistant/media limit and continue sending activation requests while ordinary calls and existing AI sessions are active.
 - **Environment.** A declared, reproducible supported lab topology with separate signaling and media/resource limits, hardware and offered load recorded.
-- **Response.** Bound admission, queues and timeouts; reject or defer new AI joins with an explicit reason, preserve ordinary call routing, and isolate tenants and active calls.
-- **Measure.** At the configured limit and above it, zero unintended human call releases attributable to AI saturation; active AI resource count never exceeds the configured admission limit; queues do not exceed configured bounds; refusals terminate within the configured timeout; ordinary call setup is checked against [[QR-031-ims-integration-adds-bounded-latency]] under matched load. Report achieved concurrency, p95/p99, errors, resource use and recovery; no universal calls-per-second target is assumed.
+- **Response.** Bound admission, queues and timeouts; reject or defer new AI joins with an explicit reason, preserve ordinary call routing, and isolate tenants and active calls. Protect the capacity needed for existing SIP dialog messages, session refreshes, transaction responses and teardown independently from new assistant admission.
+- **Measure.** At the configured limit and above it, zero unintended human call releases attributable to AI saturation; active AI resource count never exceeds the configured admission limit; queues do not exceed configured bounds; refusals terminate within the configured timeout; in-dialog refresh, termination and cleanup complete within the declared protocol/profile deadlines while AI admission is saturated; ordinary call setup is checked against [[QR-031-ims-integration-adds-bounded-latency]] under matched load. Report achieved concurrency, p95/p99, errors, resource use and recovery; no universal calls-per-second target is assumed.
 
 ## Scenario B — planned maintenance
 

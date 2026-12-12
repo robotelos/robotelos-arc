@@ -43,6 +43,8 @@ Mandatory originating and terminating service-invocation, service-chain return a
 - Given the optional AS is unavailable at initial invocation, when the S-CSCF applies the configured continuation policy, then the ordinary call completes through the expected service chain within the declared timeout. Verify this separately for each direction.
 - Given operator rollback or disablement, when new calls arrive, then apply the configured bypass policy. Route established dialogs to their existing signaling owner until they end or a tested handover completes.
 
+- Given a supported hold, resume, transfer or participant change, when the operator delivers the corresponding signaling event, then preserve the existing telephone service and re-evaluate the assistant's participation permissions before further AI media; unsupported interactions follow the declared profile and do not silently grant access.
+
 **Scope.** Additional IMS service and configuration, not a full MMTel TAS; network-specific emergency, supplementary service and failover validation remain prerequisites for production.
 
 ## Hierarchy
@@ -51,7 +53,7 @@ Mandatory originating and terminating service-invocation, service-chain return a
 - **Children:** none.
 
 > [!note] Open points
-> The profile must name the build, iFC trigger and order, default handling and timeout, supported dialog authority, and routing during disablement. Test originating and terminating cases independently.
+> The profile must name the build, iFC trigger and order, default handling and timeout, supported dialog authority, media-control/codec capabilities, subscriber identity source, supported supplementary-service interactions and routing during disablement. Preserve any required charging correlation without taking over carrier charging. Test originating and terminating cases independently.
 
 ## History
 
