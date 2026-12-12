@@ -28,7 +28,7 @@ testable: true
 - **Measure (acceptance targets).**
   - 0 admissions with a mixture of stable and candidate dependency versions.
   - 0 unintended changes to in-flight execution pins across rollout, restart and rollback.
-  - Repeated compilation of identical canonical dependency locks produces the same effective digest in every test. The candidate tested and promoted has the same effective identity.
+  - Repeated compilation of identical canonical dependency locks and artifact for the same agent/environment produces the same effective digest in every test. The candidate tested and promoted has the same effective identity.
 
 **Applies to.** [[FR-107-version-and-lock-agent-dependencies]], [[FR-110-roll-out-effective-agent-revisions]].
 **Related quality scenarios.** [[QR-005-executions-are-pinned-to-an-immutable-release]].

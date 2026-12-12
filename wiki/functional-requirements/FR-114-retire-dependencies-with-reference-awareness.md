@@ -1,7 +1,7 @@
 ---
 id: FR-114
 type: functional-requirement
-title: "Retire dependencies with reference awareness"
+title: "Prevent deletion of dependency versions still needed by agents"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
@@ -12,7 +12,7 @@ stereotype: agile
 level: story
 parent: ["[[FR-001-manage-agents-and-releases-declaratively]]"]
 building-blocks: ["[[BB-010-resource-management]]","[[BB-011-release-compiler]]","[[BB-012-rollouts-and-environments]]","[[BB-016-engine-role]]"]
-priority: Should
+priority: Must
 lane: platform
 order:
 goal: ["[[GOAL-008-safe-and-reproducible-agent-changes]]"]
@@ -20,16 +20,20 @@ delivery:
 delivery-checked:
 ---
 
-# Retire dependencies with reference awareness
+# Prevent deletion of dependency versions still needed by agents
 
 ## Story
 
-As a [[STK-004-tenant-administrator]] I want **to know which revisions and active executions still need an old dependency**, so that **I can retire unused versions without breaking safe rollback or durable work**.
+As a [[STK-004-tenant-administrator|tenant administrator]] I want **to know whether a dependency version can be safely retired or removed**, so that **I do not accidentally break a serving agent, a valid rollback or an ongoing execution**.
+
+Mandatory deletion guards protect the rollout promise. Automated housekeeping and rich retirement UI are follow-ups. See [[DR-033-version-retention-unused-old-versions-are-purged-by-a-housek]] and [[ISS-002-confirm-effective-revision-and-quality-targets]] for existing retention rules and unresolved limits.
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- Given a version is still required by stable/candidate, retained rollback or an eligible in-flight run, when ordinary retirement is requested, then the platform reports references and blocks unsafe deletion.
-- Given mandatory erasure or emergency revocation, when applied, then security policy takes precedence over ordinary retention and affected revisions are marked unusable.
+- **Given** credential v2 is needed by a stable or candidate revision, an authorized rollback target or an eligible active execution, **when** normal deletion is requested, **then** deletion is blocked and the administrator can see the references that prevent it.
+- **Given** a version is no longer needed and retention policy permits removal, **when** ordinary retirement completes, **then** it becomes unavailable to future revision preparation and the existing housekeeping policy may purge it.
+- **Given** deletion and a new admission or rollback occur concurrently, **when** the operations complete, **then** either the dependency is retained for the authorized reference or the operation using it is refused; no accepted work receives an already-deleted version.
+- **Given** mandatory erasure, emergency revocation or external invalidation, **when** the dependency is no longer authorized or usable, **then** safety takes precedence over normal retention and affected configurations are marked unavailable; no unsafe rollback is offered.
 
 ## Hierarchy
 

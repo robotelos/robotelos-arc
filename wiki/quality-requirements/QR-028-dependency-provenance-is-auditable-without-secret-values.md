@@ -28,7 +28,7 @@ testable: true
 - **Measure (acceptance targets).**
   - Every candidate in the acceptance scenarios has an identifiable causal change and prior/new configuration diff.
   - Every tested blocked, paused, promoted or rolled-back transition exposes its recorded reason and relevant evidence or the explicit absence of required evidence.
-  - For an authorized caller, API, CLI, UI and MCP expose consistent revision IDs and decision reasons for the same rollout.
+  - For an authorized caller, the Control API exposes these records, and supported CLI, UI and MCP operations expose consistent revision IDs and decision reasons for the same rollout. Full adapter coverage remains a staged delivery item.
 
 **Applies to.** [[FR-107-version-and-lock-agent-dependencies]], [[FR-108-identify-agents-affected-by-dependency-changes]], [[FR-112-evaluate-candidates-and-remediate-regressions]], [[FR-115-inspect-and-control-dependency-updates]].
 **Related quality scenarios.** [[QR-003-tenant-isolation]], [[QR-014-no-secrets-or-payloads-in-telemetry]].

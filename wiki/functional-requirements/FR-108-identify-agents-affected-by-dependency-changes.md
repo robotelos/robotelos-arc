@@ -1,7 +1,7 @@
 ---
 id: FR-108
 type: functional-requirement
-title: "Identify agents affected by dependency changes"
+title: "Automatically identify affected agents and environments"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
@@ -20,17 +20,20 @@ delivery:
 delivery-checked:
 ---
 
-# Identify agents affected by dependency changes
+# Automatically identify affected agents and environments
 
 ## Story
 
-As a [[STK-004-tenant-administrator]] I want **to see which agents and environments a dependency edit affects**, so that **I do not overlook indirect consumers or change unrelated deployments**.
+As a [[STK-004-tenant-administrator|tenant administrator]] I want **to see which agents and environments will be affected by a dependency update**, so that **I can change a shared dependency once without overlooking consumers or accidentally updating unrelated agents**.
+
+Impact discovery is automatic even when the update policy requires manual approval. It is not publication or production rollout. A dependency may be direct or reached through a capability, model or MCP server.
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- Given two agents share a dependency transitively and a third is unrelated, when its version changes, then only affected agent/environment pairs are returned.
-- Given an explicit environment binding shadows an all-environment binding, when the latter changes, then only environments with changed effective resolution are affected.
-- Given pinned and follow-update selectors, when a new version appears, then pinned consumers are reported without silently replacing their pins.
+- **Given** Concierge and Travel use the same restaurant MCP server indirectly through a capability, while Billing does not, **when** the restaurant connection version changes, **then** the platform identifies Concierge and Travel in every affected environment and not Billing.
+- **Given** a production-specific binding overrides a binding for all environments, **when** the shared binding changes, **then** production is excluded if its effective configuration is unchanged.
+- **Given** one agent follows eligible dependency updates and another is explicitly fixed to an older version, **when** a newer version is available, **then** both relevant consumers are discoverable, but their results distinguish an eligible configuration change from an available update requiring a pin change. Neither fixed pins nor unrelated configurations are changed.
+- **Given** an authorized administrator requests impact, **when** the results are returned, **then** they include the affected agent, environment, dependency path, old/new versions and why it is eligible, fixed or blocked; inaccessible tenants and resources are not disclosed.
 
 ## Hierarchy
 

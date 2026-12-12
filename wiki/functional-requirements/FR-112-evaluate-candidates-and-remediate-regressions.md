@@ -1,7 +1,7 @@
 ---
 id: FR-112
 type: functional-requirement
-title: "Evaluate candidates and remediate regressions"
+title: "Evaluate agent candidates and stop unsafe rollouts"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
@@ -12,7 +12,7 @@ stereotype: agile
 level: story
 parent: ["[[FR-013-roll-out-promote-pause-and-roll-back-a-release-by-cohort]]"]
 building-blocks: ["[[BB-012-rollouts-and-environments]]","[[BB-016-engine-role]]"]
-priority: Should
+priority: Must
 lane: platform
 order:
 goal: ["[[GOAL-008-safe-and-reproducible-agent-changes]]"]
@@ -20,17 +20,21 @@ delivery:
 delivery-checked:
 ---
 
-# Evaluate candidates and remediate regressions
+# Evaluate agent candidates and stop unsafe rollouts
 
 ## Story
 
-As a [[STK-004-tenant-administrator]] I want **to evaluate candidates against durable evidence during rollout**, so that **I can detect poor agent outcomes even when workers are healthy**.
+As a [[STK-004-tenant-administrator|tenant administrator]] I want **to define and apply evidence gates to agent rollouts and see the resulting decisions**, so that **I can detect a regression even when runtime infrastructure is healthy**.
+
+Mandatory evidence/approval enforcement and safe manual remediation are the baseline. Configurable continuous metric providers and automated rollback are the proposed follow-up; they must never weaken the baseline. Exact policy metrics and thresholds remain open.
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- Given a policy and a candidate, when analysis runs, then it records technical health, agent quality, safety, latency and cost measures scoped to the exact candidate, generation, cohort and window.
-- Given insufficient samples, inconclusive data or an unavailable provider, when a gate is evaluated, then it pauses or retries rather than passing.
-- Given a confirmed regression, when remediation runs, then it aborts or rolls back only to an admissible stable revision; if none exists it pauses and escalates. Superseded evidence cannot advance a newer rollout.
+- **Given** a candidate and an environment's evaluation policy, **when** required checks run, **then** the platform records the exact revision, policy version, observation window and outcome and makes them available to the rollout decision.
+- **Given** a configured canary compares goal completion, tool errors, safety, latency or cost, **when** sufficient matching evidence meets its thresholds, **then** the rollout may advance under its authorization policy.
+- **Given** too few samples, a missing metric provider, inconclusive or stale evidence, or missing required approval, **when** a gate is evaluated, **then** it cannot automatically pass; the status explains the reason and supports pause or bounded retry.
+- **Given** a confirmed regression and a usable previous revision, **when** configured remediation executes, **then** the rollout aborts or restores stable admission. If no safe target exists, it pauses or blocks affected admission and alerts the operator.
+- **Given** a candidate is replaced or a policy changes, **when** older evidence arrives, **then** it cannot authorize the new candidate or changed policy.
 
 ## Hierarchy
 

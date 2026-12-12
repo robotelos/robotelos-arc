@@ -1,7 +1,7 @@
 ---
 id: FR-113
 type: functional-requirement
-title: "Revoke credentials without a rollout"
+title: "Stop use of a compromised credential immediately where revocation is applied"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
@@ -20,17 +20,21 @@ delivery:
 delivery-checked:
 ---
 
-# Revoke credentials without a rollout
+# Stop use of a compromised credential immediately where revocation is applied
 
 ## Story
 
-As a [[STK-004-tenant-administrator]] I want **to revoke a compromised credential independently of agent rollout**, so that **I can stop unsafe use without waiting for candidate delivery**.
+As a [[STK-004-tenant-administrator|tenant administrator]] I want **to revoke one credential version without waiting for any agent rollout**, so that **I can stop unsafe use of the compromised credential even if several agents or executions still reference it**.
+
+Extends [[FR-072-a-revoked-fleet-secret-version-stops-resolving-and-its-state]] to the agent lifecycle. Generic secret lookup may have current-version semantics, but an execution with an exact version pin must not use that fallback. Already-sent external requests cannot be recalled by local revocation.
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- Given a revoked credential version, when a fleet receives and applies revocation, then subsequent resolutions fail closed even for pinned runs and caches invalidate.
-- Given a revoked version is pinned by a rollback target, when rollback is requested, then it is refused and affected revisions are reported.
-- Given ordinary OAuth, STS or certificate renewal or KEK rewrap without a logical credential change, when renewal occurs, then no new agent revision is required.
+- **Given** credential v3 is pinned by stable, candidate and running revisions, **when** an authorized administrator revokes v3 and a fleet durably applies that revocation, **then** subsequent use/resolution of v3 is denied, including cached paths, and no other version is silently substituted.
+- **Given** a disconnected fleet, **when** its bounded offline authorization expires before revocation can be received, **then** it fails closed according to policy and the administrator can see that revocation has not yet been applied there.
+- **Given** an administrator inspects affected revisions, **when** revocation is recorded, **then** the platform reports blocked revisions and per-fleet revocation state; if an eligible replacement exists, it can prepare a new agent candidate through the ordinary update workflow.
+- **Given** a rollback target requires v3, **when** rollback is requested, **then** it is rejected even if the historical configuration is retained.
+- **Given** an unauthorized principal attempts revocation, **when** the request is made, **then** it is denied and neither credential nor rollout state changes.
 
 ## Hierarchy
 

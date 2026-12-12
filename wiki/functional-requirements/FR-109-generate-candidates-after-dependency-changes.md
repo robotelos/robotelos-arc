@@ -1,7 +1,7 @@
 ---
 id: FR-109
 type: functional-requirement
-title: "Generate candidates after dependency changes"
+title: "Automatically prepare agent candidates when dependencies change"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
@@ -20,17 +20,21 @@ delivery:
 delivery-checked:
 ---
 
-# Generate candidates after dependency changes
+# Automatically prepare agent candidates when dependencies change
 
 ## Story
 
-As a [[STK-003-agent-builder]] I want **to have dependency changes produce candidate agent revisions**, so that **I can test the complete configuration without manually editing every agent**.
+As a [[STK-003-agent-builder|agent builder]] I want **to have eligible dependency changes produce a new agent candidate or update proposal**, so that **I can evaluate the change without manually editing every affected agent**.
+
+A candidate is an immutable configuration available for testing, not necessarily an active canary. Initial recommended policy is automatic preparation for eligible updates with existing explicit rollout controls; exact policy defaults remain open in [[ISS-002-confirm-effective-revision-and-quality-targets]].
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- Given a committed URL or credential version change, when the dependency worker reconciles, then it creates or proposes one candidate per affected agent/environment according to policy, with causal provenance and a dependency diff.
-- Given duplicate or reordered events or a worker restart, when reconciliation repeats, then candidates converge on the intended snapshot without changing the serving revision.
-- Given an existing candidate or concurrent draft edit, when a newer dependency is observed, then the system fences or supersedes stale work and records the outcome rather than replacing an approved candidate silently.
+- **Given** a new connection binding or customer-supplied credential version has been committed and made eligible for updates, **when** automatic processing completes, **then** each affected agent/environment has a candidate or proposal according to its update policy, with its initiating change and previous/new configuration diff. The serving configuration is unchanged.
+- **Given** the same change is processed twice or a worker stops after creating some candidates, **when** processing resumes, **then** the remaining work completes without manual repair or duplicate effective revisions.
+- **Given** a second dependency change or concurrent draft edit arrives while a candidate is being tested or approved, **when** the system prepares an update, **then** it preserves that candidate and records a separate proposal or an explicitly authorized supersession; approvals do not transfer to a different configuration.
+- **Given** a dependency is missing, incompatible or has not arrived in a required fleet, **when** a candidate is prepared, **then** the administrator sees the blocking reason; no incomplete candidate is activated.
+- **Given** the same dependency configuration is already published, **when** a duplicate or no-op update arrives, **then** it does not create another candidate or start another rollout.
 
 ## Hierarchy
 

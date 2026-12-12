@@ -30,3 +30,7 @@ Owner direction of 2026-12-12, captured in [robotelos issue 450](https://github.
 ## Quality scenario refinement
 
 The owner requested clearer quality goals. The six draft scenarios were reworded in stakeholder language, with explicit examples and acceptance measures. Candidate generation throughput and deployment metadata confidentiality are separate scenarios. The numerical performance, revocation and evaluation policy budgets remain proposals, not owner-approved SLOs. Existing source authority is unchanged.
+
+## Requirements and solution strategy review
+
+The owner requested another clarity and realization review. The functional stories now give examples and observable outcomes; the strategy distinguishes authored, compiled and effective versions, candidate preparation from activation, and canary authorization from promotion. Core evidence enforcement and deletion safety are proposed Must-priority requirements; richer automation, housekeeping and complete adapter UX can follow. No new SLO or unresolved policy is treated as approved. See [[ISS-002-confirm-effective-revision-and-quality-targets]].

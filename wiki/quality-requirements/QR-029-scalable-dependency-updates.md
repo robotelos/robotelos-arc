@@ -24,9 +24,9 @@ testable: false
 - **Source.** Tenant administrator and control-plane worker.
 - **Stimulus.** A tenant administrator updates a widely shared model or MCP binding and requests impact analysis and candidate generation.
 - **Environment.** Representative PostgreSQL control plane with concurrent API requests, multiple tenants and 1,000 affected agent/environment pairs as a proposed initial load fixture.
-- **Response.** Robotelos completes the eligible update work using bounded resources, reports progress and avoids starvation of unrelated operations. It does not confuse candidate creation time with rollout soak, evaluation or approval time.
+- **Response.** Robotelos completes the eligible update work using bounded resources, reports progress and avoids starvation of unrelated operations and does not enqueue repeated work for an unchanged configuration. It does not confuse candidate creation time with rollout soak, evaluation or approval time.
 - **Measure (acceptance targets).**
-  - Measure time from committed eligible update to complete affected-pair discovery and durable candidate/proposal creation, plus peak worker concurrency, database load and queue depth.
+  - Measure time from committed eligible update to complete impact discovery and a durable preparation outcome for every affected pair (candidate, proposal, pinned or blocked), plus peak worker concurrency, database load and queue depth. Exclude time waiting on human action or external credential readiness; report that waiting separately.
   - Record p95 Control API latency against [[QR-006-control-api-stays-responsive-under-load]] and serving impact against [[QR-027-dependency-updates-do-not-slow-execution-admission]].
   - Propose and confirm a completion-time/resource budget after establishing the baseline; no numeric convergence SLO is asserted.
 

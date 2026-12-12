@@ -187,15 +187,15 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[FR-104-rebook-a-confirmed-booking-that-the-provider-cancels]] Rebook a confirmed booking that the provider cancels
 - [[FR-105-offer-a-rebooking-through-a-standing-concern-without-write-a]] Offer a rebooking through a standing concern without write authority
 - [[FR-106-book-on-a-schedule-through-a-standing-concern]] Book on a schedule through a standing concern
-- [[FR-107-version-and-lock-agent-dependencies]] Version and lock agent dependencies
-- [[FR-108-identify-agents-affected-by-dependency-changes]] Identify agents affected by dependency changes
-- [[FR-109-generate-candidates-after-dependency-changes]] Generate candidates after dependency changes
-- [[FR-110-roll-out-effective-agent-revisions]] Roll out effective agent revisions
-- [[FR-111-check-dependency-readiness-in-target-fleets]] Check dependency readiness in target fleets
-- [[FR-112-evaluate-candidates-and-remediate-regressions]] Evaluate candidates and remediate regressions
-- [[FR-113-revoke-credentials-without-a-rollout]] Revoke credentials without a rollout
-- [[FR-114-retire-dependencies-with-reference-awareness]] Retire dependencies with reference awareness
-- [[FR-115-inspect-and-control-dependency-updates]] Inspect and control dependency updates
+- [[FR-107-version-and-lock-agent-dependencies]] Publish a fixed agent configuration with exact dependency versions
+- [[FR-108-identify-agents-affected-by-dependency-changes]] Automatically identify affected agents and environments
+- [[FR-109-generate-candidates-after-dependency-changes]] Automatically prepare agent candidates when dependencies change
+- [[FR-110-roll-out-effective-agent-revisions]] Test, deploy and roll back complete agent configurations
+- [[FR-111-check-dependency-readiness-in-target-fleets]] Verify a candidate can operate in its target fleets
+- [[FR-112-evaluate-candidates-and-remediate-regressions]] Evaluate agent candidates and stop unsafe rollouts
+- [[FR-113-revoke-credentials-without-a-rollout]] Stop use of a compromised credential immediately where revocation is applied
+- [[FR-114-retire-dependencies-with-reference-awareness]] Prevent deletion of dependency versions still needed by agents
+- [[FR-115-inspect-and-control-dependency-updates]] Understand dependency updates and control how they are released
 
 ## Quality requirements
 

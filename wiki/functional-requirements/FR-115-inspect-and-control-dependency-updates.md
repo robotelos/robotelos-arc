@@ -1,7 +1,7 @@
 ---
 id: FR-115
 type: functional-requirement
-title: "Inspect and control dependency updates"
+title: "Understand dependency updates and control how they are released"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
@@ -20,16 +20,21 @@ delivery:
 delivery-checked:
 ---
 
-# Inspect and control dependency updates
+# Understand dependency updates and control how they are released
 
 ## Story
 
-As a [[STK-004-tenant-administrator]] I want **to inspect dependency diffs and select candidate update policies**, so that **I can use the same release workflow in automation and the console**.
+As a [[STK-004-tenant-administrator|tenant administrator]] I want **to inspect what changed and choose how eligible dependency updates are prepared and released**, so that **I can manage automated updates with the same permissions, visibility and production controls as manual releases**.
+
+Core impact, status and decision reasons are required by the Must-priority stories and quality goals. Expanded policy modes and complete adapter UX are Should-priority increments; no parallel rollout workflow is required.
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- Given a dependency edit, when an authorized person inspects impact, then API, CLI, UI and MCP expose consistent affected revisions, version IDs, diffs and readiness reasons without secret values.
-- Given automation is enabled, when a candidate is created or evaluated, then the environment-owned promotion policy still controls production admission.
+- **Given** a shared dependency edit, **when** an authorized administrator views impact or candidate details, **then** the affected agents/environments, version diff, initiating actor or automation, readiness, rollout state and rollback availability are visible without secret values.
+- **Given** a rollout is blocked, paused, promoted or rolled back, **when** its status is inspected, **then** the recorded reason, matching evaluation and approval evidence or the missing prerequisite are visible.
+- **Given** a dependency is explicitly pinned or follows eligible updates, **when** an administrator chooses an authorized update policy, **then** the platform distinguishes notifications, proposals and automatic candidate preparation; changing the policy does not itself change a serving revision.
+- **Given** automatic preparation or evaluation is enabled, **when** production activation or promotion is requested, **then** the existing environment's authorization and evidence gates still apply.
+- **Given** authorized callers inspect or operate on the same revision through the API, CLI, web UI or MCP, **when** the same operation is supported, **then** they see consistent identifiers, reasons and generation checks; unauthorized callers cannot bypass restrictions through another adapter.
 
 ## Hierarchy
 

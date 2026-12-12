@@ -1,7 +1,7 @@
 ---
 id: FR-110
 type: functional-requirement
-title: "Roll out effective agent revisions"
+title: "Test, deploy and roll back complete agent configurations"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
@@ -20,17 +20,22 @@ delivery:
 delivery-checked:
 ---
 
-# Roll out effective agent revisions
+# Test, deploy and roll back complete agent configurations
 
 ## Story
 
-As a [[STK-004-tenant-administrator]] I want **to roll out and roll back the exact effective agent revision**, so that **I can reverse a dependency-only regression through the same agent rollout**.
+As a [[STK-004-tenant-administrator|tenant administrator]] I want **to use the existing AgentRollout for a new agent configuration even when only a dependency changed**, so that **I can introduce a change gradually and restore the previous usable configuration**.
+
+Preserve existing immediate, canary, blue/green, pause and rollback operations. A rollout is delivery intent; its generation increases even when it points back to an older configuration. An execution pin is not permission to use a revoked dependency.
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- Given stable and candidate share an artifact but have different dependency locks, when canary admission occurs, then each new execution pins exactly one complete revision; an existing run retains its lock on resume.
-- Given a rollback to an admissible prior revision, when it takes effect, then new admissions use the old endpoint and credential version without Kubernetes redeployment.
-- Given a missing or revoked dependency or unmet destination promotion policy, when a candidate is selected, then activation is blocked; existing gates cannot be bypassed.
+- **Given** a stable revision with URL v4/key v2 and a candidate with URL v5/key v3, **when** an authorized canary begins, **then** the selected share of eligible new work receives the complete candidate and the rest receives stable. No execution receives a mixture of the two configurations.
+- **Given** an execution has been accepted on stable, **when** the candidate weight changes, the user switches client, the worker restarts or the execution resumes after a pending approval, **then** that execution still uses its recorded configuration. Newly admitted work follows the current rollout policy.
+- **Given** the candidate passes the required gates, **when** the administrator promotes it, **then** it becomes stable using the same tested effective revision; a pause or weight change does not create another configuration version.
+- **Given** a prior revision remains authorized, compatible and available, **when** rollback is requested, **then** a newer rollout generation selects that exact previous configuration for future admissions without restarting Kubernetes workloads or changing existing execution pins.
+- **Given** a candidate lacks a mandatory readiness or authorization gate, **when** admission is requested, **then** it is blocked. Final production promotion requires its own applicable evidence and approvals; a policy-authorized canary can collect evidence before that final gate.
+- **Given** a previous endpoint or credential is unavailable or revoked, **when** rollback is requested, **then** the platform rejects that target and shows the reason rather than substituting another dependency.
 
 ## Hierarchy
 

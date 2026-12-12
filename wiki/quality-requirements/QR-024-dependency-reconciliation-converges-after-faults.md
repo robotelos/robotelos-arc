@@ -26,10 +26,10 @@ testable: true
 - **Environment.** Several control-plane replicas, multiple tenants and environments, with some dependencies pinned or shadowed by environment-specific bindings. The database and worker eventually recover.
 - **Response.** Without manual repair, Robotelos continues processing the remaining eligible agents, reconciles the latest authorized desired state and does not create duplicates for agents already processed. Explicitly pinned consumers receive an available-update indication rather than an unauthorized pin change. Unrelated or shadowed configurations remain unchanged. No serving revision changes just because a candidate is created.
 - **Measure (acceptance targets).**
-  - 0 affected agent/environment pairs permanently missed after recovery and quiescence.
+  - All expected affected agent/environment pairs in the fault-test fixture reach their correct terminal preparation outcome (candidate, proposal, fixed pin or explicitly blocked) within the configured test timeout after faults are removed and inputs stop changing. Zero missing pairs.
   - 0 unrelated agent/environment pairs incorrectly updated; 0 unauthorized changes to fixed dependency pins.
-  - 0 duplicate effective revisions for identical canonical configurations, even if processing is retried.
-  - The fault test completes without manual intervention after transient faults are removed. A time budget for large changes is a separate proposed requirement, [[QR-029-scalable-dependency-updates]].
+  - 0 duplicate effective revisions for identical canonical configurations within the same agent/environment, even if processing is retried.
+  - The fault test completes without manual intervention after transient faults are removed. A test timeout is not a production convergence SLO. A time budget for large changes is a separate proposed requirement, [[QR-029-scalable-dependency-updates]].
 
 **Applies to.** [[FR-108-identify-agents-affected-by-dependency-changes]], [[FR-109-generate-candidates-after-dependency-changes]].
 **Related quality scenarios.** [[QR-016-fleet-sync-survives-network-and-pod-faults]], [[QR-003-tenant-isolation]].

@@ -23,11 +23,11 @@ testable: false
 
 - **Source.** Tenant administrator and customers using the agent.
 - **Stimulus.** A shared provider change causes candidate compilation and rollout work while existing text and voice workloads continue, and new work is admitted.
-- **Environment.** Representative shared runtime pools with separate control and data planes. Compare otherwise identical workloads with and without a 1,000 agent/environment candidate fan-out. Include a control-plane outage and recovery within the configured security and staleness policy.
+- **Environment.** Representative shared runtime pools with separate control and data planes. Compare otherwise identical workloads with and without a proposed 1,000 agent/environment candidate fan-out, using the same stable revision, cohort, external-provider conditions and comparable warm-up. Include a control-plane outage and recovery within the configured security and staleness policy.
 - **Response.** Existing eligible work continues without infrastructure restarts or dependency changes. New work uses locally available authorized configuration, without a synchronous control-plane call. Deployment management does not materially degrade interaction latency or availability.
 - **Measure (acceptance targets).**
-  - 0 existing executions interrupted solely by candidate compilation or configuration-only rollout.
-  - 0 synchronous control-plane requests required for admission of eligible already-distributed revisions. Existing fleet staleness and revocation policy still applies.
+  - 0 eligible existing executions interrupted solely by candidate compilation or configuration-only rollout; 0 serving process restarts required for that change.
+  - 0 synchronous control-plane requests required for admission of eligible already-distributed revisions. Existing fleet staleness and revocation policy still applies. Measure normal operation and the disconnected period separately.
   - Proposed comparison: p95 execution-admission and first-audio latency with and without fan-out; an illustrative ceiling is <5% additional latency for each, pending baseline, workload definition and owner confirmation.
 
 **Applies to.** [[FR-109-generate-candidates-after-dependency-changes]], [[FR-110-roll-out-effective-agent-revisions]].

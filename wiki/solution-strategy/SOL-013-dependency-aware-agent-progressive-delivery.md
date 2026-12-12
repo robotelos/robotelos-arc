@@ -18,27 +18,66 @@ superseded-by:
 
 > follows [[arc42]] (section 4). Proposed target; source authority remains the robotelos ADRs pending [[ISS-001-align-agent-delivery-adrs-with-owner-direction]].
 
-## Quality goals and design trade-offs
+## Design in one example
 
-The must-priority Q42 scenarios are the primary quality goals for logical agent delivery. The goal names state stakeholder outcomes; the linked scenarios define the acceptance measures.
+Concierge and Travel share an MCP server; Billing does not. An administrator changes the production URL from binding v4 to v5 and later supplies credential v3 instead of v2. Each eligible consumer gets a candidate for its own environment, without editing its authored agent definition. Stable stays unchanged. After verification and an authorized canary, the administrator promotes the exact tested configuration or restores the previous usable one. Already accepted work keeps its original configuration.
 
-| Quality goal | Architectural response |
+Three identities must remain distinct:
+
+| Identity | Meaning | Example |
+|---|---|---|
+| Agent definition version | Authored instructions, strategy and dependency selectors | Concierge v7 |
+| Compiled [[DT-012-release]] | Environment-independent immutable artifact | Release 12, same digest in staging and production |
+| Effective agent revision (proposed term) | Artifact plus exact resolved dependency versions for one environment | prod r22 = release 12 + binding v4 + credential v2; prod r23 = same release + binding v5 + credential v3 |
+
+An effective revision is immutable; its dependency lock records exact non-secret version IDs. The [[DT-013-rollout]] generation is mutable delivery intent, not configuration identity. Raising canary weight changes delivery intent, not the identity of r23. Rolling back points a new generation at r22. Actual persistence/API names remain open.
+
+## Strategy: from change to serving agent
+
+| Step and owner | Mechanism and reason | Requirements realized |
+|---|---|---|
+| 1. Resource management ([[BB-010-resource-management]]) | Commit a new dependency version and durable change notification in one PostgreSQL transaction; distinguish logical credential updates from routine token renewal or key rewrap. Secret intake remains fleet-local. | [[FR-107-version-and-lock-agent-dependencies]], [[FR-109-generate-candidates-after-dependency-changes]], [[QR-024-dependency-reconciliation-converges-after-faults]], [[QR-030-confidential-deployment-metadata]] |
+| 2. Dependency Manager (within resource management and release compiler) | Index declared resource selectors and reverse version edges, traverse direct/transitive consumers and resolve environment overrides. Compare actual effective configurations; report fixed pins separately. Reconcile authoritative state, not event ordering. Recover missed notifications and resume bounded idempotent jobs. | [[FR-108-identify-agents-affected-by-dependency-changes]], [[FR-109-generate-candidates-after-dependency-changes]], [[QR-024-dependency-reconciliation-converges-after-faults]], [[QR-029-scalable-dependency-updates]] |
+| 3. Release compiler ([[BB-011-release-compiler]]) | Resolve a consistent dependency snapshot; validate references and compatibility; canonicalize the artifact ID and non-secret lock for a content identity. Persist immutable versions, dependency diff and cause; equal locks within agent/environment deduplicate. Preserve the existing candidate under test; authorize any supersession. | [[FR-107-version-and-lock-agent-dependencies]], [[FR-109-generate-candidates-after-dependency-changes]], [[QR-023-effective-revision-reproducibility]], [[QR-028-dependency-provenance-is-auditable-without-secret-values]], [[QR-030-confidential-deployment-metadata]] |
+| 4. Rollout preparation ([[BB-012-rollouts-and-environments]]) | Prepare the effective revision independently of activation. Apply environment-owned authorization for canary admission and promotion. Pull metadata and configuration using [[BB-013-fleet-sync]]; require exact revision/generation observations and dependency readiness from required fleets. A received artifact is not necessarily ready. | [[FR-110-roll-out-effective-agent-revisions]], [[FR-111-check-dependency-readiness-in-target-fleets]], [[QR-026-rollout-evidence-is-current-and-sufficient]] |
+| 5. Fleet-local admission ([[BB-014-release-store]], [[BB-015-gateway-role]], [[BB-016-engine-role]]) | Extend the existing local admission/pinning path to select one complete stable or candidate revision for eligible new executions. Persist its identity before effects. Resume from that pin and resolve exact dependency versions locally; no synchronous control-plane call. | [[FR-110-roll-out-effective-agent-revisions]], [[QR-023-effective-revision-reproducibility]], [[QR-027-dependency-updates-do-not-slow-execution-admission]] |
+| 6. Analysis and progression ([[BB-012-rollouts-and-environments]]) | Extend existing Dispatch/Settle/Progress and Evaluation/promotion evidence. Policy identifies required checks and observation window; results bind to candidate, generation, environment, cohort and policy version. Gate canary and final promotion separately; pause on missing/insufficient evidence, discard superseded evidence, abort or roll back only to a usable authorized target. | [[FR-111-check-dependency-readiness-in-target-fleets]], [[FR-112-evaluate-candidates-and-remediate-regressions]], [[QR-026-rollout-evidence-is-current-and-sufficient]] |
+| 7. Revocation and retention (resource management, fleet sync, engine) | Preserve signed intake, encrypted values and exact version resolution in the fleet trust zone. Apply monotonic revocation independently, deny new resolves and invalidate caches. Inventory dependencies held by active/candidate, retained rollback and eligible runs; guard deletion against concurrent references and never override revocation or erasure. | [[FR-113-revoke-credentials-without-a-rollout]], [[FR-114-retire-dependencies-with-reference-awareness]], [[QR-025-credential-revocation-overrides-pinned-revisions]], [[QR-030-confidential-deployment-metadata]] |
+| 8. Operator interfaces ([[BB-006-web-ui]], [[BB-007-cli]], [[BB-008-mcp-server]]) | Expose authorized impact, revision diff, actor/cause, fleet conditions, evidence, approval and decision history from the same Control API operations. Support update policies without bypassing environment gates. | [[FR-115-inspect-and-control-dependency-updates]], [[QR-028-dependency-provenance-is-auditable-without-secret-values]], [[QR-030-confidential-deployment-metadata]] |
+
+The Dependency Manager and Release Manager are logical responsibilities inside the existing Go Control Plane, not new services or a graph database. Do not query across control/data databases; distribute immutable snapshots through the existing pull protocol. Physical runtime pool reconciliation remains separate, per [[CON-008-logical-agent-delivery-is-kubernetes-independent]].
+
+## Quality goals and trade-offs
+
+| Quality goal | Architectural tactic and verification |
 |---|---|
-| [[QR-023-effective-revision-reproducibility]]: reproducible configurations | Immutable effective lock and local execution pin; preserve artifact promotion |
-| [[QR-024-dependency-reconciliation-converges-after-faults]]: reliable propagation | Durable, idempotent dependency reconciliation and exact impact detection |
-| [[QR-025-credential-revocation-overrides-pinned-revisions]]: safe credential revocation | Independent revocation, cache invalidation and bounded offline authorization |
-| [[QR-026-rollout-evidence-is-current-and-sufficient]]: safe promotion | Evidence tied to the exact candidate, environment-owned approval and safe remediation |
-| [[QR-028-dependency-provenance-is-auditable-without-secret-values]]: transparent decisions | Causal metadata, revision diffs, reasoned status and consistent operator interfaces |
-| [[QR-030-confidential-deployment-metadata]]: confidential metadata | Authorized references only, fleet-local secret values and tenant-scoped discovery |
+| [[QR-023-effective-revision-reproducibility]] | Immutable effective lock and local pins; test exact identity on publish, canary, recovery and rollback. |
+| [[QR-024-dependency-reconciliation-converges-after-faults]] | Indexed reverse dependency traversal plus durable level-based work, transactionally committed change hints and idempotent candidates; test crash/restart, missing/duplicate events and overrides. |
+| [[QR-025-credential-revocation-overrides-pinned-revisions]] | Fleet-local exact-version resolution, cache invalidation and bounded offline authorization; test revocation on cached and disconnected paths. |
+| [[QR-026-rollout-evidence-is-current-and-sufficient]] | Candidate-specific readiness/evaluation, authorization gates and admissibility checks; exercise missing data, outdated results and unhealthy fallback targets. |
+| [[QR-027-dependency-updates-do-not-slow-execution-admission]] | Isolate control/data work and use local admission; measure admission and voice latency during fan-out and outage. |
+| [[QR-028-dependency-provenance-is-auditable-without-secret-values]] | Persist causal history and reasoned decisions, expose through authorized adapters; verify every tested transition is explainable. |
+| [[QR-029-scalable-dependency-updates]] | Indexed traversal, bounded work batches, backpressure and fair processing; measure candidate-generation throughput separately from serving latency and canary duration. |
+| [[QR-030-confidential-deployment-metadata]] | Tenant/environment authorization, metadata-only snapshots and redaction; test planted credentials and forbidden graph access. |
 
-Supporting quality requirements: [[QR-027-dependency-updates-do-not-slow-execution-admission]] protects live service; [[QR-029-scalable-dependency-updates]] measures background update throughput. They have separate benchmark budgets. Existing [[QR-016-fleet-sync-survives-network-and-pod-faults]] and [[QR-019-a-rollout-needs-no-redeployment]] already cover fleet recovery and restart-free logical rollout; [[QR-003-tenant-isolation]] and [[QR-014-no-secrets-or-payloads-in-telemetry]] govern tenant isolation and telemetry. Portability and maintainability are enforced by [[CON-007-one-logical-agent-rollout-mechanism]] and [[CON-008-logical-agent-delivery-is-kubernetes-independent]], not duplicated as separate quality scenarios. Offline availability yields to bounded revocation policy; promotion speed yields to adequate evidence; audit detail yields to confidentiality.
+Reuse existing [[QR-016-fleet-sync-survives-network-and-pod-faults]], [[QR-019-a-rollout-needs-no-redeployment]], [[QR-003-tenant-isolation]] and [[QR-014-no-secrets-or-payloads-in-telemetry]]. Faster promotion yields to sufficient evidence, background throughput yields to serving latency, offline availability yields to bounded revocation, and audit detail yields to confidentiality. No numerical SLO is asserted here.
 
-## Strategy
+## Reuse boundary
 
-- **One deployable unit.** Extend the compiled environment-independent artifact with an immutable effective dependency lock per environment. Preserve artifact promotion and exact candidate/stable identity; rollout generations track delivery progress, not content identity. [[FR-107-version-and-lock-agent-dependencies]], [[FR-110-roll-out-effective-agent-revisions]].
-- **Dependency reconciliation.** Add a dependency manager responsibility within [[BB-010-resource-management]] and [[BB-011-release-compiler]]. Index declared selectors and resolved edges in PostgreSQL, traverse reverse dependencies, process transactional outbox hints and reconcile current state. No graph DB or new service. Generate candidates with provenance and configurable update policies. [[FR-108-identify-agents-affected-by-dependency-changes]], [[FR-109-generate-candidates-after-dependency-changes]].
-- **One progression path.** Extend [[BB-012-rollouts-and-environments]] Dispatch/Settle/Progress with exact candidate pins, dependency readiness, durable analysis and safe remediation. Keep environment-owned approvals. The fleet agent distributes metadata and immutable configuration; [[BB-016-engine-role]] admits and resumes using local pins. [[FR-111-check-dependency-readiness-in-target-fleets]], [[FR-112-evaluate-candidates-and-remediate-regressions]].
-- **Credential security.** Preserve fleet-local intake and encryption, independent emergency revocation, expiry and reference-aware retention. No independent credential selection or fallback per call. [[FR-113-revoke-credentials-without-a-rollout]], [[FR-114-retire-dependencies-with-reference-awareness]].
-- **Reuse boundary.** Adapt Flagger change detection, continuous analysis and safe rollback; Flux dependency reconciliation, artifact identity and automation; Argo Rollouts analysis template/run separation. Use existing GitOps controllers only optionally for physical runtime pools or external artifact acquisition. Review focused Flux Go libraries for licensing/dependencies separately.
+| Learn from | Native adaptation | Optional integration (not required for this feature) |
+|---|---|---|
+| [Flux Source Controller](https://github.com/fluxcd/source-controller) and [Image Automation](https://github.com/fluxcd/image-automation-controller) | Immutable source revision/provenance and dependency-update automation; a source change prepares a candidate rather than activating production | Git/OCI import adapter |
+| [Flux Kustomize Controller](https://github.com/fluxcd/kustomize-controller) | Dependency readiness, observed state, inventory and idempotent reconciliation | Kubernetes infrastructure management |
+| [Flagger](https://github.com/fluxcd/flagger/blob/main/pkg/controller/scheduler.go) | Detect dependency changes, continuous analysis, failure handling and safe rollback (check previous target) | Physical workload canaries |
+| [Argo Rollouts](https://github.com/argoproj/argo-rollouts) | Separate analysis policy from result, explicit steps and pause/abort/progression | Physical runtime pool rollout or external analysis provider |
+| [Flux Go libraries](https://github.com/fluxcd/pkg) | Evaluate auth, cache, conditions and SSA individually for suitable boundaries | Infrastructure/federation adapters, subject to security/license/dependency review |
 
-Implementation sequence: URL-change E2E, credential-change E2E, continuous analysis, update policy and retention/UX. See [implementation issue 450](https://github.com/robotelos/robotelos/issues/450). The existing [[SOL-007-immutable-releases-delivered-as-desired-state]] records prior architecture, not this new target.
+Neither connections nor credentials get their own rollout controllers. The operator does not create Kubernetes resources per logical agent. SOPS and external secret operators may manage platform bootstrap secrets; tenant credential values stay within the fleet trust boundary.
+
+## Delivery sequence
+
+1. Confirm terminology and schema/API shape; amend authoritative ADRs and preserve existing behavior. First E2E: shared URL change, impacted vs unrelated agents, same artifact with new candidate lock, canary and rollback.
+2. Second E2E: fleet-local credential update, required-fleet readiness, exact version resolution, rollback and revocation. Include mandatory authorization and deletion guards in these slices; do not defer safety to a later UI phase.
+3. Add richer continuous analysis/automatic remediation and update policies; then retention housekeeping, operator UX, fault/load suites and metrics. Keep basic evidence enforcement and visibility available before promotion.
+
+The detailed source references, dependency graph examples, security cases and test matrix are in [implementation issue 450](https://github.com/robotelos/robotelos/issues/450). [[SOL-007-immutable-releases-delivered-as-desired-state]] records prior architecture. [[ISS-001-align-agent-delivery-adrs-with-owner-direction]] and [[ISS-002-confirm-effective-revision-and-quality-targets]] track outstanding authority and design choices. This strategy is target, not a delivery claim.

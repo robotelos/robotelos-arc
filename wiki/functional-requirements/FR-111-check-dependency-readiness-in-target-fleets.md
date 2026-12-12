@@ -1,7 +1,7 @@
 ---
 id: FR-111
 type: functional-requirement
-title: "Check dependency readiness in target fleets"
+title: "Verify a candidate can operate in its target fleets"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
@@ -20,17 +20,21 @@ delivery:
 delivery-checked:
 ---
 
-# Check dependency readiness in target fleets
+# Verify a candidate can operate in its target fleets
 
 ## Story
 
-As a [[STK-005-operator]] I want **to see readiness of the exact candidate dependencies in each required fleet**, so that **I can prevent unusable agent revisions from receiving traffic**.
+As a [[STK-005-operator|operator]] I want **to know whether each required fleet can actually run the candidate configuration**, so that **I do not send customer work to a revision with missing or unusable dependencies**.
+
+Checks can include endpoint reachability, authentication, required permissions, MCP contracts, model availability and engine compatibility. Readiness is necessary but does not itself prove agent quality.
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- Given a candidate references a credential version absent in a required fleet, when readiness is assessed, then that fleet is unresolved and progression is blocked under the target policy.
-- Given available endpoints and credentials, when a safe validation runs, then auth, required permissions, tool contracts and runtime compatibility are checked or explicitly reported as unverified.
-- Given a stale observation, when it is received, then it cannot establish readiness for a newer generation.
+- **Given** a production candidate is assigned to fleets A and B but B does not have the exact credential version, **when** readiness is reported, **then** A and B have separate status; B is blocked and overall progression follows the environment's required-fleet policy.
+- **Given** a candidate has a valid endpoint and a key that authenticates but lacks a required permission, **when** safe validation runs, **then** the missing permission is reported as a failure or unverified rather than success. Required unverified checks block the relevant gate.
+- **Given** a fleet receives a release, **when** the operator inspects it, **then** delivery, application of the desired generation, dependency readiness and evaluation results can be distinguished.
+- **Given** a readiness observation for an older revision or generation arrives after a newer candidate was prepared, **when** it is processed, **then** it cannot mark the new candidate ready.
+- **Given** validation requires a real external write, **when** a safe probe is unavailable, **then** no uncontrolled side effect is performed; the required evidence remains unverified or must be supplied through an authorized evaluation.
 
 ## Hierarchy
 

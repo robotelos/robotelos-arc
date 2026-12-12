@@ -27,8 +27,8 @@ testable: true
 - **Response.** Once local revocation is durably applied, the engine denies subsequent resolutions and invalidates affected caches. A rollback to a revoked version is refused. The operator sees which revisions are blocked. Disconnected fleets enforce a bounded offline authorization policy and fail closed when it expires.
 - **Measure (acceptance targets).**
   - 0 successful new resolutions of v3 after the local revocation commit, including cache-hit paths.
-  - 0 newly admitted rollback targets requiring a revoked or unavailable credential.
-  - Measure connected-fleet propagation delay and maximum offline authorization lifetime separately; their numerical bounds must be agreed before production use.
+  - 0 new admissions to rollback targets known to require a revoked or unavailable credential.
+  - Measure control-plane revocation commit to local deny enforcement for connected fleets. Separately test that an offline fleet denies use after its configured authorization expiry, including a warm cache. Numerical propagation and expiry bounds must be agreed before production use.
 
 **Applies to.** [[FR-110-roll-out-effective-agent-revisions]], [[FR-113-revoke-credentials-without-a-rollout]].
 **Related quality scenarios.** [[QR-005-executions-are-pinned-to-an-immutable-release]], [[QR-016-fleet-sync-survives-network-and-pod-faults]].
