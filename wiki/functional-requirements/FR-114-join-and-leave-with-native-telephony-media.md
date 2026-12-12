@@ -24,25 +24,25 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-006-integrator]] I want the agent to join an established IMS call using an external conference/media function and native audio, so that existing network media infrastructure can be reused.
+As a [[STK-006-integrator]] I want to connect the assistant to the existing telephone media path and remove it independently, so that I can reuse the network's conferencing and media resources without operating a mandatory WebRTC service.
 
 **PROBLEM / GOAL**
 
-An ordinary call must not require a separate WebRTC room or a new personal agent identity.
+The operator may already provide an MRF or conference focus. Robotelos needs an agent media endpoint, not another full conference mixer. A control-plane success response is not proof that audio works.
 
 **Success metric(s).**
 
-- Given an established call on a supported IMS profile, when activation is accepted, then negotiate a separate bidirectional agent media leg and prove audio in both directions without a LiveKit server or WebRTC.
-- Given a valid removal or failed AI media connection, when cleanup completes, then the human call remains connected where the negotiated topology permits and orphan resources are released.
-- Given a second supported IMS implementation, when the same AS is configured for it, then the same scenario runs without a vendor-specific core implementation.
+The native test demonstrates two-way human/assistant audio, assistant removal, continued human audio and resource cleanup without a LiveKit server. See [[QR-030-ai-failure-does-not-end-the-human-call]] and [[QR-033-the-same-ai-as-interoperates-with-two-ims-cores]].
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- Given an established call on a supported IMS profile, when activation is accepted, then negotiate a separate bidirectional agent media leg and prove audio in both directions without a LiveKit server or WebRTC.
-- Given a valid removal or failed AI media connection, when cleanup completes, then the human call remains connected where the negotiated topology permits and orphan resources are released.
-- Given a second supported IMS implementation, when the same AS is configured for it, then the same scenario runs without a vendor-specific core implementation.
+- Given an authorized activation on a supported topology, when the service adds the agent, then a negotiated bidirectional media leg is established using the external conference/media provider and native RTP or SRTP; verified audio in both directions is required before reporting media ready.
+- Given both humans are speaking in turn, when the assistant is active, then it receives permitted human audio and its own output is not fed back into recognition; mixed input is explicitly unattributed unless a verified source identity is available.
+- Given the agent speaks or a person interrupts it, when the voice session handles the event, then existing turn, interruption and heard-state behaviour is preserved within the native transport's measured playout limitations.
+- Given removal, failure of only the AI leg, or a partial join, when cleanup or compensation completes, then the human call is retained on the supported topology and the AI resources are removed or reconciled.
+- Given the native profile is started without a LiveKit server or WebRTC connectivity, when the complete join/speech/leave scenario runs, then it succeeds while existing WebRTC channels remain unchanged.
 
-**Scope.** In: the behaviour above; out: replacing the operator's MMTel TAS or IMS core, and universal interception of arbitrary calls.
+**Scope.** Native agent media leg, conference control, negotiated media and transport capability reporting. Excludes an in-house carrier MRF, universal codec support or handset certification.
 
 ## Hierarchy
 
@@ -50,7 +50,7 @@ An ordinary call must not require a separate WebRTC room or a new personal agent
 - **Children:** none.
 
 > [!note] Open points
-> IMS/ISC and media interface support must be demonstrated; Asterisk-only success is not IMS conformance.
+> Exact external conference/control profile and supported topology require an interoperability spike; Asterisk-only success is not IMS conformance.
 
 ## History
 

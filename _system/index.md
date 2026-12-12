@@ -195,6 +195,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[FR-113-authorize-and-bind-a-personal-agent]] Authorize and bind a personal agent
 - [[FR-114-join-and-leave-with-native-telephony-media]] Join and leave with native telephony media
 - [[FR-115-continue-authorized-work-after-the-call]] Continue authorized work after the call
+- [[FR-116-integrate-the-ai-service-into-an-ims-network]] Integrate the AI service into an IMS network
 
 ## Quality requirements
 
@@ -229,6 +230,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[QR-031-ims-integration-adds-bounded-latency]] IMS integration adds bounded latency
 - [[QR-032-call-audio-and-private-agent-data-remain-authorized]] Call audio and private agent data remain authorized
 - [[QR-033-the-same-ai-as-interoperates-with-two-ims-cores]] The same AI AS interoperates with two IMS cores
+- [[QR-034-telephony-remains-available-under-ai-overload-and-drain]] Telephony remains available under AI overload and drain
 
 ## Constraints
 

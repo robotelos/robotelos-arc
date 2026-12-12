@@ -11,7 +11,7 @@ tags: [functional-requirement]
 stereotype: agile
 level: story
 parent: ["[[FR-112-invite-a-personal-agent-into-an-ongoing-call]]"]
-building-blocks: ["[[BB-009-voice-gateway]]"]
+building-blocks: ["[[BB-009-voice-gateway]]", "[[BB-002-data-plane]]"]
 priority: Should
 lane: backbone
 order:
@@ -24,25 +24,24 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party]] I want the agent to continue authorized tasks after I hang up, so that I can see the outcome in another channel.
+As a [[STK-002-customer-or-represented-party]] I want work I authorized during a call to continue when I hang up or dismiss the assistant, so that I can receive the result in another authenticated channel without starting over.
 
 **PROBLEM / GOAL**
 
-An ordinary call must not require a separate WebRTC room or a new personal agent identity.
+Call participation is short-lived; an accepted goal or operation may take longer. Ending audio must not implicitly cancel all durable work, repeat an external action or extend a permission that was valid only during the call.
 
 **Success metric(s).**
 
-- Given a durable authorized goal created during a call, when that call ends, then terminate audio and participation but preserve the eligible goal and its effect identity.
-- Given an authenticated client in another channel, when it resumes the authorized conversation, then it sees the committed progress through the conversation protocol without repeating external effects.
-- Given an action requires approval or has no authority after hang-up, when execution resumes, then the existing engine enforces the policy.
+All cross-channel continuation scenarios preserve authorized goal/effect identities and produce zero duplicated effects under disconnect/reconnect; see [[QR-001-accepted-work-survives-restarts-and-lost-clients]] and [[QR-002-no-duplicated-or-guessed-external-effects]].
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- Given a durable authorized goal created during a call, when that call ends, then terminate audio and participation but preserve the eligible goal and its effect identity.
-- Given an authenticated client in another channel, when it resumes the authorized conversation, then it sees the committed progress through the conversation protocol without repeating external effects.
-- Given an action requires approval or has no authority after hang-up, when execution resumes, then the existing engine enforces the policy.
+- Given a goal accepted during a call with authority to continue afterward, when the call ends or the assistant is dismissed, then end its audio/participation while preserving the same durable work and operation identities.
+- Given an authenticated permitted client reconnects after the call, when it opens the authorized conversation, then committed progress and pending approvals/results are available without repeating completed effects.
+- Given the outstanding action has only call-scoped authority, expired consent or needs additional approval, when it is about to execute after the call, then the existing engine blocks it until valid authority is supplied.
+- Given the other caller has no permission to the subscriber's personal conversation, when they attempt to resume it in another channel, then access is refused.
 
-**Scope.** In: the behaviour above; out: replacing the operator's MMTel TAS or IMS core, and universal interception of arbitrary calls.
+**Scope.** Durable work and authorized conversation continuity; does not require restoring live SIP/media sessions after hang-up or retaining call recordings.
 
 ## Hierarchy
 
@@ -50,7 +49,7 @@ An ordinary call must not require a separate WebRTC room or a new personal agent
 - **Children:** none.
 
 > [!note] Open points
-> None.
+> Which grants remain valid after participation ends is defined by the applicable capability and consent policy; no automatic extension of authority.
 
 ## History
 

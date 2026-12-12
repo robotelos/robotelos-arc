@@ -10,7 +10,7 @@ source-type: ticket
 origin: https://github.com/robotelos/robotelos/issues/449
 captured: 2026-12-12
 sha256: n/a
-ingested-pages: ["[[FR-112-invite-a-personal-agent-into-an-ongoing-call]]","[[FR-113-authorize-and-bind-a-personal-agent]]","[[FR-114-join-and-leave-with-native-telephony-media]]","[[FR-115-continue-authorized-work-after-the-call]]","[[QR-030-ai-failure-does-not-end-the-human-call]]","[[QR-031-ims-integration-adds-bounded-latency]]","[[QR-032-call-audio-and-private-agent-data-remain-authorized]]","[[QR-033-the-same-ai-as-interoperates-with-two-ims-cores]]","[[CON-007-native-ims-does-not-require-a-vendor-ai-platform]]","[[CON-008-native-telephony-does-not-require-webrtc]]","[[SOL-014-standards-based-ims-assistant-with-external-media]]","[[FR-007-talk-to-agents-by-voice]]","[[CTX-001-robotelos-platform-scope]]"]
+ingested-pages: ["[[FR-112-invite-a-personal-agent-into-an-ongoing-call]]","[[FR-113-authorize-and-bind-a-personal-agent]]","[[FR-114-join-and-leave-with-native-telephony-media]]","[[FR-115-continue-authorized-work-after-the-call]]","[[QR-030-ai-failure-does-not-end-the-human-call]]","[[QR-031-ims-integration-adds-bounded-latency]]","[[QR-032-call-audio-and-private-agent-data-remain-authorized]]","[[QR-033-the-same-ai-as-interoperates-with-two-ims-cores]]","[[CON-007-native-ims-does-not-require-a-vendor-ai-platform]]","[[CON-008-native-telephony-does-not-require-webrtc]]","[[SOL-014-standards-based-ims-assistant-with-external-media]]","[[FR-007-talk-to-agents-by-voice]]","[[CTX-001-robotelos-platform-scope]]","[[FR-116-integrate-the-ai-service-into-an-ims-network]]","[[QR-034-telephony-remains-available-under-ai-overload-and-drain]]"]
 ---
 
 # Vendor-neutral IMS assistant (issue 449)
@@ -23,3 +23,5 @@ ingested-pages: ["[[FR-112-invite-a-personal-agent-into-an-ongoing-call]]","[[FR
 
 ## Closing round
 Review in this PR: the owner requested clearer quality goals. Separate AI-only failures from infrastructure faults, ordinary call setup from assistant join and speech latency, activation authorization from media revocation and shared-audience disclosure, and IMS portability from MRF and mobile-network conformance. Proposed numerical thresholds, sample counts and supported topology still need confirmation; no new accepted ADR or implementation claim. The source is an external GitHub issue, not a local captured file; no local-file hash.
+
+Review refinement: distinguish user-visible join/dismiss, authorization, media, durable continuation and operator service integration. Added a proposed overload/drain quality scenario; the exact capacity and production limits remain operator decisions. Strategy now maps the requirements to concrete components and proof stages. No owner approval of new numerical limits or architecture alternatives is implied.

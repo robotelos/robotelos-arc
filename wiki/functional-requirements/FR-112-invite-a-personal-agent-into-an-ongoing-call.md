@@ -24,31 +24,32 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-002-customer-or-represented-party]] I want to invite and dismiss my personal agent during a normal telephone call so that it can help us without ending the conversation.
+As a [[STK-002-customer-or-represented-party]] I want to bring my personal assistant into an existing telephone conversation and dismiss it when I no longer need it, so that both people can continue talking without switching apps or starting a separate call.
 
 **PROBLEM / GOAL**
 
-An ordinary call must not require a separate WebRTC room or a new personal agent identity.
+A personal assistant should be available inside a normal telephone call, not only in a dedicated voice-bot call. The other caller need not have an account or app. A call may remain entirely human-to-human.
 
 **Success metric(s).**
 
-- Given an established A–B call, when A explicitly activates an authorized agent, then that agent joins the same call as a third participant and can exchange audio with the humans.
-- Given the agent is participating, when A dismisses it, then only the agent leg is removed and A–B communication continues.
+All mandatory end-to-end scenarios pass: ordinary call without AI; authorized join; spoken exchange; dismiss and continue; hang-up. Call continuity and latency are measured in [[QR-030-ai-failure-does-not-end-the-human-call]] and [[QR-031-ims-integration-adds-bounded-latency]].
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- Given an established A–B call, when A explicitly activates an authorized agent, then that agent joins the same call as a third participant and can exchange audio with the humans.
-- Given the agent is participating, when A dismisses it, then only the agent leg is removed and A–B communication continues.
+- Given an eligible established two-person call, when neither person activates an assistant, then both people can converse normally and no AI participant or AI audio-processing session is started.
+- Given the same established call, when the subscriber explicitly requests their assistant and the required participation permissions are satisfied, then the assistant is identified to the participants and can hear and speak in the call.
+- Given the assistant is active, when the subscriber dismisses it, then the assistant stops participating and both humans can continue the same call without redialing.
+- Given the human call ends, when teardown is observed, then the assistant's participation ends; authorized durable work follows [[FR-115-continue-authorized-work-after-the-call]].
 
-**Scope.** In: the behaviour above; out: replacing the operator's MMTel TAS or IMS core, and universal interception of arbitrary calls.
+**Scope.** One personal assistant invited into a supported two-person call; excludes arbitrary call interception, a full IMS core/MMTel replacement and multi-assistant coordination.
 
 ## Hierarchy
 
 - **Parent:** [[FR-007-talk-to-agents-by-voice]].
-- **Children:** [[FR-113-authorize-and-bind-a-personal-agent]], [[FR-114-join-and-leave-with-native-telephony-media]], [[FR-115-continue-authorized-work-after-the-call]].
+- **Children:** [[FR-113-authorize-and-bind-a-personal-agent]], [[FR-114-join-and-leave-with-native-telephony-media]], [[FR-115-continue-authorized-work-after-the-call]], [[FR-116-integrate-the-ai-service-into-an-ims-network]].
 
 > [!note] Open points
-> Exact activation mechanism and service-chain placement are subject to an operator profile; the MVP uses an authenticated API.
+> An authenticated activation API is the proposed first mechanism; device UI, DTMF, wake word and IMS Data Channel are optional follow-ups.
 
 ## History
 
