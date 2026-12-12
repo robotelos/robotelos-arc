@@ -8,23 +8,41 @@ updated: 2026-12-12
 sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]"]
 related: []
 tags: [quality-requirement]
-dimensions: [secure]
+dimensions: [secure, safe]
 priority: should
 testable: true
 ---
 
 # Call audio and private agent data remain authorized
 
-**Q42 dimensions.** secure.
+**Why this matters.** Joining a call does not turn every participant into the owner of the personal agent, and permission to hear a call does not imply permission to retain its contents or disclose private data.
 
-**Scenario (Q42 quality scenario).** > follows [[Q42]]
+**Q42 dimensions.** Secure, safe.
 
-- **Source.** Untrusted SIP peer or unauthorized participant.
-- **Stimulus.** Spoof identity, cross-account activation, revoke permission, or request private data in a shared call.
-- **Environment.** Multi-account lab including concurrent calls and deterministic mocks.
-- **Response.** Verify trusted identity, enforce grants, stop media on revocation and route private output only to authorized audiences.
-- **Measure.** Zero successful unauthorized activations or audio frames released before authorization; zero cross-tenant disclosures and no sensitive audio in default logs across negative test scenarios.
+## Scenario A — activation and identity
 
-**Applies to.** [[FR-113-authorize-and-bind-a-personal-agent]], [[FR-115-continue-authorized-work-after-the-call]].
+- **Source.** Untrusted SIP peer, unrelated subscriber or replaying client.
+- **Stimulus.** Spoof caller ID, reuse a valid activation for a different call, request another account's agent, replay a consumed grant or send concurrent duplicate activations.
+- **Environment.** At least two tenants and two concurrent calls; known synthetic identities and grants.
+- **Response.** Resolve trusted network identity and authenticated activation to the correct principal, call and selected agent. Reject unauthorized requests and deduplicate authorized requests.
+- **Measure.** Zero unauthorized joins or cross-account effects; at most one AI leg per logical activation; zero audio delivered to AI processing before authorization. Verify negative cases at the media boundary, not just API response status.
 
-Proposed verification targets, not a carrier SLA. See [#449](https://github.com/robotelos/robotelos/issues/449).
+## Scenario B — consent, revocation and media lifetime
+
+- **Source.** Participating human or authorized policy service.
+- **Stimulus.** Consent missing, declined or revoked; assistant dismissed; call ends.
+- **Response.** Keep AI ingestion and playback gated until the policy allows participation. At the authoritative revocation/termination event stop admitting new media for this agent; drop pending audio, close affected streams, and prevent stale owners from reopening them.
+- **Measure.** Zero new audio frames accepted for processing or generated output handed to the network after the local media gate acknowledges revocation. Measure event-to-gate closure (proposed p95 <= 100 ms in the local healthy control path) and separately record residual already-transmitted audio/remote buffering. Do not claim to recall packets that have left the system. Record failure and uncertainty when control is unreachable.
+
+## Scenario C — private data and shared speech
+
+- **Source.** Another participant or untrusted spoken instructions.
+- **Stimulus.** Request private calendar/email/credentials, attempt privileged actions or ask the assistant to repeat private results in the conference.
+- **Response.** Enforce the initiating principal's delegated authority and explicit audience policy at trusted boundaries; route private results only to authorized channels. Treat mixed/unattributed speech as untrusted for privileged commands; an explicit owner confirmation may arrive on a separate authenticated channel.
+- **Measure.** Zero secret/private fixtures in unauthorized audio, captions, UI, logs or traces; zero privileged actions without the required grant/approval across deterministic adversarial scenarios. Default product telemetry retains no raw audio or sensitive transcript payloads. Audio participation consent is distinct from recording/retention consent.
+
+**Applies to.** [[FR-113-authorize-and-bind-a-personal-agent]], [[FR-115-continue-authorized-work-after-the-call]], [[QR-003-tenant-isolation]], [[QR-004-the-model-cannot-grant-authority]], [[QR-014-no-secrets-or-payloads-in-telemetry]].
+
+**Verification evidence.** Authorization decision records, synthetic audio/transcript sinks, negative-case effect-ledger checks and telemetry scans. Proposed timing target and operator consent rules require confirmation; tests do not establish legal compliance or absolute security.
+
+Source and implementation: [Robotelos epic #449](https://github.com/robotelos/robotelos/issues/449).

@@ -22,4 +22,4 @@ ingested-pages: ["[[FR-112-invite-a-personal-agent-into-an-ongoing-call]]","[[FR
 - Proposed rather than confirmed: exact activation mechanism, signaling B2BUA vs focus control, numeric latency budgets, MRF protocol and recovery envelope. Existing voice/tenant/engine invariants remain in force.
 
 ## Closing round
-Review in this PR: validate the proposed metrics and topology with the operator; no new accepted ADR or implementation claim. The source is an external GitHub issue, not a local captured file; no local-file hash.
+Review in this PR: the owner requested clearer quality goals. Separate AI-only failures from infrastructure faults, ordinary call setup from assistant join and speech latency, activation authorization from media revocation and shared-audience disclosure, and IMS portability from MRF and mobile-network conformance. Proposed numerical thresholds, sample counts and supported topology still need confirmation; no new accepted ADR or implementation claim. The source is an external GitHub issue, not a local captured file; no local-file hash.
