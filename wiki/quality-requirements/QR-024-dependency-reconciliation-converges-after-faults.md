@@ -5,7 +5,7 @@ title: "Reliable propagation of dependency changes"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
-sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
+sources: ["[[raw/sources/SRC-011-dependency-aware-agent-delivery]]"]
 related: []
 tags: [quality-requirement]
 dimensions: [reliable, operable]
@@ -29,9 +29,9 @@ testable: true
   - All expected affected agent/environment pairs in the fault-test fixture reach their correct terminal preparation outcome (candidate, proposal, fixed pin or explicitly blocked) within the configured test timeout after faults are removed and inputs stop changing. Zero missing pairs.
   - 0 unrelated agent/environment pairs incorrectly updated; 0 unauthorized changes to fixed dependency pins.
   - 0 duplicate effective revisions for identical canonical configurations within the same agent/environment, even if processing is retried.
-  - The fault test completes without manual intervention after transient faults are removed. A test timeout is not a production convergence SLO. A time budget for large changes is a separate proposed requirement, [[QR-029-scalable-dependency-updates]].
+  - The fault test completes without manual intervention after transient faults are removed. A test timeout is not a production convergence SLO. A time budget for large changes is a separate proposed requirement, [[QR-039-scalable-dependency-updates]].
 
-**Applies to.** [[FR-108-identify-agents-affected-by-dependency-changes]], [[FR-109-generate-candidates-after-dependency-changes]].
+**Applies to.** [[FR-118-identify-agents-affected-by-dependency-changes]], [[FR-119-generate-candidates-after-dependency-changes]].
 **Related quality scenarios.** [[QR-016-fleet-sync-survives-network-and-pod-faults]], [[QR-003-tenant-isolation]].
 **Tensions.** None identified.
 

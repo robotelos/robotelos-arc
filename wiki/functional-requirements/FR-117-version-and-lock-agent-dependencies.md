@@ -1,11 +1,11 @@
 ---
-id: FR-107
+id: FR-117
 type: functional-requirement
 title: "Publish a fixed agent configuration with exact dependency versions"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
-sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
+sources: ["[[raw/sources/SRC-011-dependency-aware-agent-delivery]]"]
 related: []
 tags: [functional-requirement]
 stereotype: agile
@@ -26,7 +26,7 @@ delivery-checked:
 
 As a [[STK-003-agent-builder|agent builder]] I want **to publish an agent configuration that records exactly which versions of its dependencies it uses**, so that **I can test, deploy and restore the same configuration without a dependency changing underneath it**.
 
-An effective agent revision means the compiled release together with the exact dependency versions for one environment. It is not the rollout generation or a new authored definition. See [[SOL-013-dependency-aware-agent-progressive-delivery]].
+An effective agent revision means the compiled release together with the exact dependency versions for one environment. It is not the rollout generation or a new authored definition. See [[SOL-015-dependency-aware-agent-progressive-delivery]].
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 

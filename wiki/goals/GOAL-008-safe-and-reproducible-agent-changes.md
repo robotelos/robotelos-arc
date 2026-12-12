@@ -5,7 +5,7 @@ title: "Safe and reproducible agent changes"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
-sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
+sources: ["[[raw/sources/SRC-011-dependency-aware-agent-delivery]]"]
 related: []
 tags: [goal]
 stereotype: objective

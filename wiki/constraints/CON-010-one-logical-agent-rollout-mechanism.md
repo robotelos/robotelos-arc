@@ -1,11 +1,11 @@
 ---
-id: CON-007
+id: CON-010
 type: constraint
 title: "One logical agent rollout mechanism"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
-sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
+sources: ["[[raw/sources/SRC-011-dependency-aware-agent-delivery]]"]
 related: []
 tags: [constraint]
 category: technical
@@ -15,6 +15,6 @@ category: technical
 
 **Constraint.** AgentRollout is the sole progressive delivery resource for logical agent workloads. Connection and credential versions are dependencies, not separate rollout resources. Physical runtime pool rollouts are outside this rule.
 
-**Rationale / origin.** Owner direction in [[raw/sources/SRC-009-dependency-aware-agent-delivery]]. A single candidate lock avoids independently changing dependency combinations.
+**Rationale / origin.** Owner direction in [[raw/sources/SRC-011-dependency-aware-agent-delivery]]. A single candidate lock avoids independently changing dependency combinations.
 
-**Impact.** [[FR-107-version-and-lock-agent-dependencies]], [[FR-110-roll-out-effective-agent-revisions]], [[FR-113-revoke-credentials-without-a-rollout]].
+**Impact.** [[FR-117-version-and-lock-agent-dependencies]], [[FR-120-roll-out-effective-agent-revisions]], [[FR-123-revoke-credentials-without-a-rollout]].

@@ -1,11 +1,11 @@
 ---
-id: QR-026
+id: QR-036
 type: quality-requirement
 title: "Safe promotion based on trustworthy evidence"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
-sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
+sources: ["[[raw/sources/SRC-011-dependency-aware-agent-delivery]]"]
 related: []
 tags: [quality-requirement]
 dimensions: [safe, reliable, operable]
@@ -30,8 +30,8 @@ testable: true
   - 0 admissions to a canary without its required authorization or readiness; 0 final promotions when required environment approval is absent.
   - 0 rollback admissions to unavailable, revoked or otherwise inadmissible targets in the deterministic fault tests.
 
-**Applies to.** [[FR-110-roll-out-effective-agent-revisions]], [[FR-111-check-dependency-readiness-in-target-fleets]], [[FR-112-evaluate-candidates-and-remediate-regressions]], [[FR-115-inspect-and-control-dependency-updates]].
-**Related quality scenarios.** [[QR-025-credential-revocation-overrides-pinned-revisions]], [[QR-005-executions-are-pinned-to-an-immutable-release]].
+**Applies to.** [[FR-120-roll-out-effective-agent-revisions]], [[FR-121-check-dependency-readiness-in-target-fleets]], [[FR-122-evaluate-candidates-and-remediate-regressions]], [[FR-125-inspect-and-control-dependency-updates]].
+**Related quality scenarios.** [[QR-035-credential-revocation-overrides-pinned-revisions]], [[QR-005-executions-are-pinned-to-an-immutable-release]].
 **Tensions.** Faster deployments trade off against time needed to obtain relevant evidence. Security revocation must not wait for analysis.
 
 > [!note] Sample counts, soak times, agent quality, safety, latency and cost thresholds are policy-specific and still need validation. Zero traffic alone cannot prove success; approved synthetic verification can satisfy a policy only when that policy explicitly permits it. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.

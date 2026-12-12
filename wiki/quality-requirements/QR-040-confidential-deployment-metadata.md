@@ -1,11 +1,11 @@
 ---
-id: QR-030
+id: QR-040
 type: quality-requirement
 title: "Confidential deployment metadata"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
-sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
+sources: ["[[raw/sources/SRC-011-dependency-aware-agent-delivery]]"]
 related: []
 tags: [quality-requirement]
 dimensions: [secure, safe]
@@ -30,8 +30,8 @@ testable: true
   - 0 successful unauthorized cross-tenant dependency graph, impact or revision reads or writes.
   - 0 candidate revisions containing secret values or hashes derived directly from those values; 0 secret-bearing URL components or authentication headers copied into metadata.
 
-**Applies to.** [[FR-107-version-and-lock-agent-dependencies]], [[FR-108-identify-agents-affected-by-dependency-changes]], [[FR-113-revoke-credentials-without-a-rollout]], [[FR-115-inspect-and-control-dependency-updates]].
-**Related quality scenarios.** [[QR-003-tenant-isolation]], [[QR-014-no-secrets-or-payloads-in-telemetry]], [[QR-028-dependency-provenance-is-auditable-without-secret-values]].
+**Applies to.** [[FR-117-version-and-lock-agent-dependencies]], [[FR-118-identify-agents-affected-by-dependency-changes]], [[FR-123-revoke-credentials-without-a-rollout]], [[FR-125-inspect-and-control-dependency-updates]].
+**Related quality scenarios.** [[QR-003-tenant-isolation]], [[QR-014-no-secrets-or-payloads-in-telemetry]], [[QR-038-dependency-provenance-is-auditable-without-secret-values]].
 **Tensions.** Audit detail and diagnosability must respect least privilege, redaction and retention.
 
 > [!note] Specializes existing tenant isolation and telemetry constraints to deployment metadata and dependency discovery; does not replace those broader requirements. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.

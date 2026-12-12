@@ -1,11 +1,11 @@
 ---
-id: QR-025
+id: QR-035
 type: quality-requirement
 title: "Compromised credentials cannot remain in use"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
-sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
+sources: ["[[raw/sources/SRC-011-dependency-aware-agent-delivery]]"]
 related: []
 tags: [quality-requirement]
 dimensions: [secure, safe, reliable]
@@ -30,7 +30,7 @@ testable: true
   - 0 new admissions to rollback targets known to require a revoked or unavailable credential.
   - Measure control-plane revocation commit to local deny enforcement for connected fleets. Separately test that an offline fleet denies use after its configured authorization expiry, including a warm cache and fleet restart. Numerical propagation and expiry bounds must be agreed before using this path for credential-backed production traffic.
 
-**Applies to.** [[FR-110-roll-out-effective-agent-revisions]], [[FR-113-revoke-credentials-without-a-rollout]].
+**Applies to.** [[FR-120-roll-out-effective-agent-revisions]], [[FR-123-revoke-credentials-without-a-rollout]].
 **Related quality scenarios.** [[QR-005-executions-are-pinned-to-an-immutable-release]], [[QR-016-fleet-sync-survives-network-and-pod-faults]].
 **Tensions.** Execution continuity and offline availability may be reduced to prevent use of a compromised identity.
 

@@ -1,11 +1,11 @@
 ---
-id: FR-110
+id: FR-120
 type: functional-requirement
 title: "Test, deploy and roll back complete agent configurations"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
-sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
+sources: ["[[raw/sources/SRC-011-dependency-aware-agent-delivery]]"]
 related: []
 tags: [functional-requirement]
 stereotype: agile

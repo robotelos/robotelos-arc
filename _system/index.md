@@ -187,15 +187,20 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[FR-104-rebook-a-confirmed-booking-that-the-provider-cancels]] Rebook a confirmed booking that the provider cancels
 - [[FR-105-offer-a-rebooking-through-a-standing-concern-without-write-a]] Offer a rebooking through a standing concern without write authority
 - [[FR-106-book-on-a-schedule-through-a-standing-concern]] Book on a schedule through a standing concern
-- [[FR-107-version-and-lock-agent-dependencies]] Publish a fixed agent configuration with exact dependency versions
-- [[FR-108-identify-agents-affected-by-dependency-changes]] Automatically identify affected agents and environments
-- [[FR-109-generate-candidates-after-dependency-changes]] Automatically prepare agent candidates when dependencies change
-- [[FR-110-roll-out-effective-agent-revisions]] Test, deploy and roll back complete agent configurations
-- [[FR-111-check-dependency-readiness-in-target-fleets]] Verify a candidate can operate in its target fleets
-- [[FR-112-evaluate-candidates-and-remediate-regressions]] Evaluate agent candidates and stop unsafe rollouts
-- [[FR-113-revoke-credentials-without-a-rollout]] Stop use of a compromised credential immediately where revocation is applied
-- [[FR-114-retire-dependencies-with-reference-awareness]] Prevent deletion of dependency versions still needed by agents
-- [[FR-115-inspect-and-control-dependency-updates]] Understand dependency updates and control how they are released
+- [[FR-107-run-trusted-agent-work-in-shared-pools-without-per-user-workloads]] Run trusted agent work in shared pools without per-user workloads
+- [[FR-108-execute-untrusted-code-in-an-on-demand-isolated-environment]] Execute untrusted code in an on-demand isolated environment
+- [[FR-109-authorize-privileged-actions-at-the-trusted-dispatch-boundary]] Authorize privileged actions at the trusted dispatch boundary
+- [[FR-110-use-third-party-credentials-only-through-trusted-call-adapters]] Use third-party credentials only through trusted call adapters
+- [[FR-111-enforce-disclosure-rules-on-data-from-untrusted-sources]] Enforce disclosure rules on data from untrusted sources
+- [[FR-117-version-and-lock-agent-dependencies]] Publish a fixed agent configuration with exact dependency versions
+- [[FR-118-identify-agents-affected-by-dependency-changes]] Automatically identify affected agents and environments
+- [[FR-119-generate-candidates-after-dependency-changes]] Automatically prepare agent candidates when dependencies change
+- [[FR-120-roll-out-effective-agent-revisions]] Test, deploy and roll back complete agent configurations
+- [[FR-121-check-dependency-readiness-in-target-fleets]] Verify a candidate can operate in its target fleets
+- [[FR-122-evaluate-candidates-and-remediate-regressions]] Evaluate agent candidates and stop unsafe rollouts
+- [[FR-123-revoke-credentials-without-a-rollout]] Stop use of a compromised credential immediately where revocation is applied
+- [[FR-124-retire-dependencies-with-reference-awareness]] Prevent deletion of dependency versions still needed by agents
+- [[FR-125-inspect-and-control-dependency-updates]] Understand dependency updates and control how they are released
 
 ## Quality requirements
 
@@ -223,12 +228,17 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[QR-022-no-progress-detection-for-plan-revisions]] No-progress detection for plan revisions
 - [[QR-023-effective-revision-reproducibility]] Reproducible agent configurations
 - [[QR-024-dependency-reconciliation-converges-after-faults]] Reliable propagation of dependency changes
-- [[QR-025-credential-revocation-overrides-pinned-revisions]] Compromised credentials cannot remain in use
-- [[QR-026-rollout-evidence-is-current-and-sufficient]] Safe promotion based on trustworthy evidence
-- [[QR-027-dependency-updates-do-not-slow-execution-admission]] Uninterrupted agent operation during deployments
-- [[QR-028-dependency-provenance-is-auditable-without-secret-values]] Transparent deployment decisions and history
-- [[QR-029-scalable-dependency-updates]] Scalable dependency updates
-- [[QR-030-confidential-deployment-metadata]] Confidential deployment metadata
+- [[QR-025-hostile-workloads-cannot-cross-isolation-boundaries]] Hostile workloads cannot cross isolation boundaries
+- [[QR-026-idle-logical-agents-consume-no-dedicated-execution-compute]] Idle logical agents consume no dedicated execution compute
+- [[QR-027-revoked-or-stale-authority-cannot-authorize-new-effects]] Revoked or stale authority cannot authorize new effects
+- [[QR-028-security-enforcement-preserves-native-interaction-latency]] Security enforcement preserves native interaction latency
+- [[QR-029-restored-environments-cannot-resurrect-expired-authority-or-duplicate-effects]] Restored environments cannot resurrect expired authority or duplicate effects
+- [[QR-035-credential-revocation-overrides-pinned-revisions]] Compromised credentials cannot remain in use
+- [[QR-036-rollout-evidence-is-current-and-sufficient]] Safe promotion based on trustworthy evidence
+- [[QR-037-dependency-updates-do-not-slow-execution-admission]] Uninterrupted agent operation during deployments
+- [[QR-038-dependency-provenance-is-auditable-without-secret-values]] Transparent deployment decisions and history
+- [[QR-039-scalable-dependency-updates]] Scalable dependency updates
+- [[QR-040-confidential-deployment-metadata]] Confidential deployment metadata
 
 ## Constraints
 
@@ -238,9 +248,9 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[CON-004-projections-never-become-command-authority]] Projections never become command authority
 - [[CON-005-adapters-never-redefine-domain-state]] Adapters never redefine domain state
 - [[CON-006-go-control-plane-and-data-plane-on-postgresql]] Go control plane and data plane with separate PostgreSQL databases
-- [[CON-007-one-logical-agent-rollout-mechanism]] One logical agent rollout mechanism
-- [[CON-008-logical-agent-delivery-is-kubernetes-independent]] Logical agent delivery is Kubernetes independent
 - [[CON-009-credential-values-stay-in-the-fleet-trust-zone]] Credential values stay in the fleet trust zone
+- [[CON-010-one-logical-agent-rollout-mechanism]] One logical agent rollout mechanism
+- [[CON-011-logical-agent-delivery-is-kubernetes-independent]] Logical agent delivery is Kubernetes independent
 
 ## Resources
 
@@ -267,7 +277,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SOL-010-conversations-as-a-durable-journal-with-live-delivery]] Conversations as a durable journal with live delivery
 - [[SOL-011-architecture-rules-enforced-by-tests-and-gates]] Architecture rules enforced by tests and gates
 - [[SOL-012-the-goal-manager-reconciles-supervises-and-verifies-goals-in]] The Goal Manager reconciles, supervises and verifies goals in code
-- [[SOL-013-dependency-aware-agent-progressive-delivery]] Dependency-aware agent progressive delivery
+- [[SOL-013-workload-specific-isolation-and-trusted-capability-enforcement]] Workload-specific isolation and trusted capability enforcement
+- [[SOL-015-dependency-aware-agent-progressive-delivery]] Dependency-aware agent progressive delivery
 
 ## Building blocks
 
@@ -375,9 +386,9 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[DR-043-web-console-distribution-next-js-server-static-export-or-go]] Web console distribution: Next.js server, static export or Go-served SPA
 - [[DR-044-test-call-audio-is-recorded-only-at-the-simulated-caller-and]] Test-call audio is recorded only at the simulated caller and never stored in the product
 
-## Issues
 - [[ISS-001-align-agent-delivery-adrs-with-owner-direction]] Align agent delivery ADRs with owner direction
 - [[ISS-002-confirm-effective-revision-and-quality-targets]] Confirm effective revision and quality targets
+## Issues
 
 ## Sources
 
@@ -389,4 +400,6 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-006-robotelos-quality-documents-2026-12-08]] Robotelos quality documents (2026-12-08)
 - [[SRC-007-robotelos-external-integrations-2026-12-08]] Robotelos external integrations (2026-12-08)
 - [[SRC-008-robotelos-goal-reliability-review-issues-291-to-295]] Robotelos goal reliability review (issues 291 to 295)
-- [[SRC-009-dependency-aware-agent-delivery]] Dependency-aware agent delivery (owner direction and issue 450)
+- [[SRC-009-workload-isolation-and-capability-security]] Robotelos issue #389 — workload isolation and capability security
+- [[SRC-011-dependency-aware-agent-delivery]] Dependency-aware agent delivery (owner direction and issue 450)
+

@@ -1,11 +1,11 @@
 ---
-id: QR-027
+id: QR-037
 type: quality-requirement
 title: "Uninterrupted agent operation during deployments"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
-sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
+sources: ["[[raw/sources/SRC-011-dependency-aware-agent-delivery]]"]
 related: []
 tags: [quality-requirement]
 dimensions: [efficient, reliable]
@@ -30,8 +30,8 @@ testable: false
   - 0 synchronous control-plane requests required for admission of eligible already-distributed revisions. Existing fleet staleness and revocation policy still applies. Measure normal operation and the disconnected period separately.
   - Proposed comparison: p95 execution-admission and first-audio latency with and without fan-out; an illustrative ceiling is <5% additional latency for each, pending baseline, workload definition and owner confirmation.
 
-**Applies to.** [[FR-109-generate-candidates-after-dependency-changes]], [[FR-110-roll-out-effective-agent-revisions]].
+**Applies to.** [[FR-119-generate-candidates-after-dependency-changes]], [[FR-120-roll-out-effective-agent-revisions]].
 **Related quality scenarios.** [[QR-006-control-api-stays-responsive-under-load]], [[QR-010-voice-turns-answer-quickly]], [[QR-016-fleet-sync-survives-network-and-pod-faults]], [[QR-019-a-rollout-needs-no-redeployment]].
 **Tensions.** Resource limits and bounded reconciliation may slow background candidate generation; offline security expiry can intentionally stop further use.
 
-> [!note] This requirement protects serving performance and continuity; time needed to generate candidates is measured separately in [[QR-029-scalable-dependency-updates]]. Absolute voice gates in [[QR-010-voice-turns-answer-quickly]] still apply. The 1,000 pairs and 5% are proposed benchmark inputs, not verified or approved SLOs. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.
+> [!note] This requirement protects serving performance and continuity; time needed to generate candidates is measured separately in [[QR-039-scalable-dependency-updates]]. Absolute voice gates in [[QR-010-voice-turns-answer-quickly]] still apply. The 1,000 pairs and 5% are proposed benchmark inputs, not verified or approved SLOs. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.

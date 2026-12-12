@@ -1,11 +1,11 @@
 ---
-id: FR-111
+id: FR-121
 type: functional-requirement
 title: "Verify a candidate can operate in its target fleets"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
-sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
+sources: ["[[raw/sources/SRC-011-dependency-aware-agent-delivery]]"]
 related: []
 tags: [functional-requirement]
 stereotype: agile

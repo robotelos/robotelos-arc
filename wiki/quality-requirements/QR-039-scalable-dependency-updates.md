@@ -1,11 +1,11 @@
 ---
-id: QR-029
+id: QR-039
 type: quality-requirement
 title: "Scalable dependency updates"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
-sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
+sources: ["[[raw/sources/SRC-011-dependency-aware-agent-delivery]]"]
 related: []
 tags: [quality-requirement]
 dimensions: [efficient, operable]
@@ -27,11 +27,11 @@ testable: false
 - **Response.** Robotelos completes the eligible update work using bounded resources, reports progress and avoids starvation of unrelated operations and does not enqueue repeated work for an unchanged configuration. It does not confuse candidate creation time with rollout soak, evaluation or approval time.
 - **Measure (acceptance targets).**
   - Measure time from committed eligible update to complete impact discovery and a durable preparation outcome for every affected pair (candidate, proposal, pinned or blocked), plus peak worker concurrency, database load and queue depth. Exclude time waiting on human action or external credential readiness; report that waiting separately.
-  - Record p95 Control API latency against [[QR-006-control-api-stays-responsive-under-load]] and serving impact against [[QR-027-dependency-updates-do-not-slow-execution-admission]].
+  - Record p95 Control API latency against [[QR-006-control-api-stays-responsive-under-load]] and serving impact against [[QR-037-dependency-updates-do-not-slow-execution-admission]].
   - Propose and confirm a completion-time/resource budget after establishing the baseline; no numeric convergence SLO is asserted.
 
-**Applies to.** [[FR-108-identify-agents-affected-by-dependency-changes]], [[FR-109-generate-candidates-after-dependency-changes]], [[FR-115-inspect-and-control-dependency-updates]].
-**Related quality scenarios.** [[QR-006-control-api-stays-responsive-under-load]], [[QR-024-dependency-reconciliation-converges-after-faults]], [[QR-027-dependency-updates-do-not-slow-execution-admission]].
+**Applies to.** [[FR-118-identify-agents-affected-by-dependency-changes]], [[FR-119-generate-candidates-after-dependency-changes]], [[FR-125-inspect-and-control-dependency-updates]].
+**Related quality scenarios.** [[QR-006-control-api-stays-responsive-under-load]], [[QR-024-dependency-reconciliation-converges-after-faults]], [[QR-037-dependency-updates-do-not-slow-execution-admission]].
 **Tensions.** Larger batches can increase contention or reduce fairness; preserving serving latency takes priority.
 
-> [!note] The fixture size is a starting point, not a capacity claim. This measures control-plane throughput, whereas [[QR-024-dependency-reconciliation-converges-after-faults]] measures correctness/recovery and [[QR-027-dependency-updates-do-not-slow-execution-admission]] protects serving workloads. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.
+> [!note] The fixture size is a starting point, not a capacity claim. This measures control-plane throughput, whereas [[QR-024-dependency-reconciliation-converges-after-faults]] measures correctness/recovery and [[QR-037-dependency-updates-do-not-slow-execution-admission]] protects serving workloads. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.

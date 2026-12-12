@@ -5,7 +5,7 @@ title: "Reproducible agent configurations"
 status: draft
 created: 2026-12-12
 updated: 2026-12-12
-sources: ["[[raw/sources/SRC-009-dependency-aware-agent-delivery]]"]
+sources: ["[[raw/sources/SRC-011-dependency-aware-agent-delivery]]"]
 related: []
 tags: [quality-requirement]
 dimensions: [reliable, operable]
@@ -30,8 +30,8 @@ testable: true
   - 0 unintended changes to in-flight execution pins across rollout, restart and rollback.
   - Repeated compilation of identical canonical dependency locks and artifact for the same agent/environment produces the same effective digest in every test. The candidate tested and promoted has the same effective identity.
 
-**Applies to.** [[FR-107-version-and-lock-agent-dependencies]], [[FR-110-roll-out-effective-agent-revisions]].
+**Applies to.** [[FR-117-version-and-lock-agent-dependencies]], [[FR-120-roll-out-effective-agent-revisions]].
 **Related quality scenarios.** [[QR-005-executions-are-pinned-to-an-immutable-release]].
 **Tensions.** No direct conflict. Retaining old configurations consumes storage and does not override revocation.
 
-> [!note] Configuration reproducibility does not mean identical model answers or identical behavior of an external service. Security revocation can block use of a pinned dependency, see [[QR-025-credential-revocation-overrides-pinned-revisions]]. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.
+> [!note] Configuration reproducibility does not mean identical model answers or identical behavior of an external service. Security revocation can block use of a pinned dependency, see [[QR-035-credential-revocation-overrides-pinned-revisions]]. These are target measures, not measured results. See [[ISS-002-confirm-effective-revision-and-quality-targets]] for open thresholds and decisions.
