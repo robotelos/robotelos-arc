@@ -191,6 +191,10 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[FR-109-authorize-privileged-actions-at-the-trusted-dispatch-boundary]] Authorize privileged actions at the trusted dispatch boundary
 - [[FR-110-use-third-party-credentials-only-through-trusted-call-adapters]] Use third-party credentials only through trusted call adapters
 - [[FR-111-enforce-disclosure-rules-on-data-from-untrusted-sources]] Enforce disclosure rules on data from untrusted sources
+- [[FR-112-invite-a-personal-agent-into-an-ongoing-call]] Invite a personal agent into an ongoing call
+- [[FR-113-authorize-and-bind-a-personal-agent]] Authorize and bind a personal agent
+- [[FR-114-join-and-leave-with-native-telephony-media]] Join and leave with native telephony media
+- [[FR-115-continue-authorized-work-after-the-call]] Continue authorized work after the call
 
 ## Quality requirements
 
@@ -221,6 +225,10 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[QR-027-revoked-or-stale-authority-cannot-authorize-new-effects]] Revoked or stale authority cannot authorize new effects
 - [[QR-028-security-enforcement-preserves-native-interaction-latency]] Security enforcement preserves native interaction latency
 - [[QR-029-restored-environments-cannot-resurrect-expired-authority-or-duplicate-effects]] Restored environments cannot resurrect expired authority or duplicate effects
+- [[QR-030-ai-failure-does-not-end-the-human-call]] AI failure does not end the human call
+- [[QR-031-ims-integration-adds-bounded-latency]] IMS integration adds bounded latency
+- [[QR-032-call-audio-and-private-agent-data-remain-authorized]] Call audio and private agent data remain authorized
+- [[QR-033-the-same-ai-as-interoperates-with-two-ims-cores]] The same AI AS interoperates with two IMS cores
 
 ## Constraints
 
@@ -230,6 +238,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[CON-004-projections-never-become-command-authority]] Projections never become command authority
 - [[CON-005-adapters-never-redefine-domain-state]] Adapters never redefine domain state
 - [[CON-006-go-control-plane-and-data-plane-on-postgresql]] Go control plane and data plane with separate PostgreSQL databases
+- [[CON-007-native-ims-does-not-require-a-vendor-ai-platform]] Native IMS does not require a vendor AI platform
+- [[CON-008-native-telephony-does-not-require-webrtc]] Native telephony does not require WebRTC
 
 ## Resources
 
@@ -257,6 +267,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SOL-011-architecture-rules-enforced-by-tests-and-gates]] Architecture rules enforced by tests and gates
 - [[SOL-012-the-goal-manager-reconciles-supervises-and-verifies-goals-in]] The Goal Manager reconciles, supervises and verifies goals in code
 - [[SOL-013-workload-specific-isolation-and-trusted-capability-enforcement]] Workload-specific isolation and trusted capability enforcement
+- [[SOL-014-standards-based-ims-assistant-with-external-media]] Standards-based IMS assistant with external media
 
 ## Building blocks
 
@@ -377,4 +388,5 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-007-robotelos-external-integrations-2026-12-08]] Robotelos external integrations (2026-12-08)
 - [[SRC-008-robotelos-goal-reliability-review-issues-291-to-295]] Robotelos goal reliability review (issues 291 to 295)
 - [[SRC-009-workload-isolation-and-capability-security]] Robotelos issue #389 — workload isolation and capability security
+- [[SRC-010-vendor-neutral-ims-assistant-issue-449]] Vendor-neutral IMS assistant (issue 449)
 

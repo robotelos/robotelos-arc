@@ -4,8 +4,8 @@ type: functional-requirement
 title: Talk to agents by voice
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
-sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]", "[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]"]
+updated: 2026-12-12
+sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]", "[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]", "[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]"]
 related: []
 tags: [functional-requirement]
 stereotype: agile
@@ -41,7 +41,7 @@ See [[GOAL-006-voice-conversations-as-reliable-as-text]]: voice gates Q1 to Q6 p
 ## Hierarchy
 
 - **Parent:** none (top level).
-- **Children:** [[FR-041-the-livekit-tone-and-captions-test-runs-in-ci-instead-of-ski]], [[FR-045-the-pause-cause-of-a-failed-stop-check-is-named-in-the-repor]], [[FR-075-the-gateway-tells-the-journal-what-the-person-heard-when-spe]], [[FR-082-a-barge-in-spec-fails-when-the-journal-does-not-say-what-was]], [[FR-083-a-spoken-answer-given-before-the-question-was-played-is-not]], [[FR-084-a-call-is-recorded-only-when-the-caller-process-and-the-star]], [[FR-087-gate-q6-passes-on-three-consecutive-main-runs-of-the-voice-c]], [[FR-098-a-real-livekit-test-call-keeps-what-the-agent-said]].
+- **Children:** [[FR-041-the-livekit-tone-and-captions-test-runs-in-ci-instead-of-ski]], [[FR-045-the-pause-cause-of-a-failed-stop-check-is-named-in-the-repor]], [[FR-075-the-gateway-tells-the-journal-what-the-person-heard-when-spe]], [[FR-082-a-barge-in-spec-fails-when-the-journal-does-not-say-what-was]], [[FR-083-a-spoken-answer-given-before-the-question-was-played-is-not]], [[FR-084-a-call-is-recorded-only-when-the-caller-process-and-the-star]], [[FR-087-gate-q6-passes-on-three-consecutive-main-runs-of-the-voice-c]], [[FR-098-a-real-livekit-test-call-keeps-what-the-agent-said]], [[FR-112-invite-a-personal-agent-into-an-ongoing-call]].
 
 > [!note] Open points
 > No success metric in the sources.

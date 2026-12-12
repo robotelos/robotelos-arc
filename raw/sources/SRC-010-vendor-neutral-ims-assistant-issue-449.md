@@ -1,0 +1,25 @@
+---
+id: SRC-010
+type: source
+title: "Vendor-neutral IMS assistant (issue 449)"
+status: ingested
+created: 2026-12-12
+updated: 2026-12-12
+tags: [source]
+source-type: ticket
+origin: https://github.com/robotelos/robotelos/issues/449
+captured: 2026-12-12
+sha256: n/a
+ingested-pages: ["[[FR-112-invite-a-personal-agent-into-an-ongoing-call]]","[[FR-113-authorize-and-bind-a-personal-agent]]","[[FR-114-join-and-leave-with-native-telephony-media]]","[[FR-115-continue-authorized-work-after-the-call]]","[[QR-030-ai-failure-does-not-end-the-human-call]]","[[QR-031-ims-integration-adds-bounded-latency]]","[[QR-032-call-audio-and-private-agent-data-remain-authorized]]","[[QR-033-the-same-ai-as-interoperates-with-two-ims-cores]]","[[CON-007-native-ims-does-not-require-a-vendor-ai-platform]]","[[CON-008-native-telephony-does-not-require-webrtc]]","[[SOL-014-standards-based-ims-assistant-with-external-media]]","[[FR-007-talk-to-agents-by-voice]]","[[CTX-001-robotelos-platform-scope]]"]
+---
+
+# Vendor-neutral IMS assistant (issue 449)
+
+[Robotelos implementation epic #449](https://github.com/robotelos/robotelos/issues/449) captures the requested native, vendor-independent personal assistant integration and proposed implementation/test strategy.
+
+## Decisions while grilling
+- The owner requested vendor independence and an implementation issue plus ARC PR for the personal assistant joining an existing call. A Go AI IMS AS, external media reuse and no mandatory WebRTC/LiveKit server are the proposed solution strategy.
+- Proposed rather than confirmed: exact activation mechanism, signaling B2BUA vs focus control, numeric latency budgets, MRF protocol and recovery envelope. Existing voice/tenant/engine invariants remain in force.
+
+## Closing round
+Review in this PR: validate the proposed metrics and topology with the operator; no new accepted ADR or implementation claim. The source is an external GitHub issue, not a local captured file; no local-file hash.
