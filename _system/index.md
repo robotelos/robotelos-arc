@@ -186,6 +186,11 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[FR-104-rebook-a-confirmed-booking-that-the-provider-cancels]] Rebook a confirmed booking that the provider cancels
 - [[FR-105-offer-a-rebooking-through-a-standing-concern-without-write-a]] Offer a rebooking through a standing concern without write authority
 - [[FR-106-book-on-a-schedule-through-a-standing-concern]] Book on a schedule through a standing concern
+- [[FR-107-run-trusted-agent-work-in-shared-pools-without-per-user-workloads]] Run trusted agent work in shared pools without per-user workloads
+- [[FR-108-execute-untrusted-code-in-an-on-demand-isolated-environment]] Execute untrusted code in an on-demand isolated environment
+- [[FR-109-authorize-privileged-actions-at-the-trusted-dispatch-boundary]] Authorize privileged actions at the trusted dispatch boundary
+- [[FR-110-use-third-party-credentials-only-through-trusted-call-adapters]] Use third-party credentials only through trusted call adapters
+- [[FR-111-enforce-disclosure-rules-on-data-from-untrusted-sources]] Enforce disclosure rules on data from untrusted sources
 
 ## Quality requirements
 
@@ -211,6 +216,11 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[QR-020-completion-only-on-evidence-of-the-full-objective]] Completion only on evidence of the full objective
 - [[QR-021-bounded-unattended-work]] Bounded unattended work
 - [[QR-022-no-progress-detection-for-plan-revisions]] No-progress detection for plan revisions
+- [[QR-025-hostile-workloads-cannot-cross-isolation-boundaries]] Hostile workloads cannot cross isolation boundaries
+- [[QR-026-idle-logical-agents-consume-no-dedicated-execution-compute]] Idle logical agents consume no dedicated execution compute
+- [[QR-027-revoked-or-stale-authority-cannot-authorize-new-effects]] Revoked or stale authority cannot authorize new effects
+- [[QR-028-security-enforcement-preserves-native-interaction-latency]] Security enforcement preserves native interaction latency
+- [[QR-029-restored-environments-cannot-resurrect-expired-authority-or-duplicate-effects]] Restored environments cannot resurrect expired authority or duplicate effects
 
 ## Constraints
 
@@ -246,6 +256,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SOL-010-conversations-as-a-durable-journal-with-live-delivery]] Conversations as a durable journal with live delivery
 - [[SOL-011-architecture-rules-enforced-by-tests-and-gates]] Architecture rules enforced by tests and gates
 - [[SOL-012-the-goal-manager-reconciles-supervises-and-verifies-goals-in]] The Goal Manager reconciles, supervises and verifies goals in code
+- [[SOL-013-workload-specific-isolation-and-trusted-capability-enforcement]] Workload-specific isolation and trusted capability enforcement
 
 ## Building blocks
 
@@ -365,4 +376,5 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-006-robotelos-quality-documents-2026-12-08]] Robotelos quality documents (2026-12-08)
 - [[SRC-007-robotelos-external-integrations-2026-12-08]] Robotelos external integrations (2026-12-08)
 - [[SRC-008-robotelos-goal-reliability-review-issues-291-to-295]] Robotelos goal reliability review (issues 291 to 295)
+- [[SRC-009-workload-isolation-and-capability-security]] Robotelos issue #389 — workload isolation and capability security
 
