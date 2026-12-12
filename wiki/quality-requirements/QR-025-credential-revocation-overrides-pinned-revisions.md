@@ -28,7 +28,7 @@ testable: true
 - **Measure (acceptance targets).**
   - 0 successful new resolutions of v3 after the local revocation commit, including cache-hit paths.
   - 0 new admissions to rollback targets known to require a revoked or unavailable credential.
-  - Measure control-plane revocation commit to local deny enforcement for connected fleets. Separately test that an offline fleet denies use after its configured authorization expiry, including a warm cache. Numerical propagation and expiry bounds must be agreed before production use.
+  - Measure control-plane revocation commit to local deny enforcement for connected fleets. Separately test that an offline fleet denies use after its configured authorization expiry, including a warm cache and fleet restart. Numerical propagation and expiry bounds must be agreed before using this path for credential-backed production traffic.
 
 **Applies to.** [[FR-110-roll-out-effective-agent-revisions]], [[FR-113-revoke-credentials-without-a-rollout]].
 **Related quality scenarios.** [[QR-005-executions-are-pinned-to-an-immutable-release]], [[QR-016-fleet-sync-survives-network-and-pod-faults]].

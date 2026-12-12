@@ -26,9 +26,9 @@ testable: true
 - **Environment.** A gated canary, with candidate-specific evaluation policy, minimum samples or required synthetic evidence, and a previous stable revision that may itself be unhealthy.
 - **Response.** The rollout advances only when the evidence and authorization required for that stage match the exact candidate, environment and policy. A policy-authorized canary may collect evidence before the final promotion gate. Missing, stale, insufficient or inconclusive evidence blocks automatic advancement. A verified regression triggers configured abort or rollback only to an admissible target; otherwise the rollout pauses or escalates. The administrator sees the reason.
 - **Measure (acceptance targets).**
-  - 0 automatic promotions on missing, stale, insufficient, inconclusive or failing required evidence.
+  - 0 manual or automatic transitions across a gate with missing, stale, insufficient, inconclusive or failing required evidence.
   - 0 admissions to a canary without its required authorization or readiness; 0 final promotions when required environment approval is absent.
-  - 0 automatic rollback admissions to unavailable, revoked or otherwise inadmissible targets in the deterministic fault tests.
+  - 0 rollback admissions to unavailable, revoked or otherwise inadmissible targets in the deterministic fault tests.
 
 **Applies to.** [[FR-110-roll-out-effective-agent-revisions]], [[FR-111-check-dependency-readiness-in-target-fleets]], [[FR-112-evaluate-candidates-and-remediate-regressions]], [[FR-115-inspect-and-control-dependency-updates]].
 **Related quality scenarios.** [[QR-025-credential-revocation-overrides-pinned-revisions]], [[QR-005-executions-are-pinned-to-an-immutable-release]].

@@ -32,6 +32,7 @@ Impact discovery is automatic even when the update policy requires manual approv
 
 - **Given** Concierge and Travel use the same restaurant MCP server indirectly through a capability, while Billing does not, **when** the restaurant connection version changes, **then** the platform identifies Concierge and Travel in every affected environment and not Billing.
 - **Given** a production-specific binding overrides a binding for all environments, **when** the shared binding changes, **then** production is excluded if its effective configuration is unchanged.
+- **Given** production inherits the shared binding, **when** an override is added or an existing override is removed, **then** impact identifies the production consumers whose binding changes, even when the new binding had no previous consumers.
 - **Given** one agent follows eligible dependency updates and another is explicitly fixed to an older version, **when** a newer version is available, **then** both relevant consumers are discoverable, but their results distinguish an eligible configuration change from an available update requiring a pin change. Neither fixed pins nor unrelated configurations are changed.
 - **Given** an authorized administrator requests impact, **when** the results are returned, **then** they include the affected agent, environment, dependency path, old/new versions and why it is eligible, fixed or blocked; inaccessible tenants and resources are not disclosed.
 

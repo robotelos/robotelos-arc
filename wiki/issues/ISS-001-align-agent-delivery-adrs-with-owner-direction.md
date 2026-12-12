@@ -24,6 +24,6 @@ resolved: null
 
 **Context / evidence.** [[raw/sources/SRC-009-dependency-aware-agent-delivery]]; [ADR 0032](https://github.com/robotelos/robotelos/blob/main/docs/adr/0032-connection-rollout-and-versioned-credentials.md); [implementation issue 450](https://github.com/robotelos/robotelos/issues/450).
 
-**Options.** 1. Amend ADRs 0013/0018/0032 and secrets design in robotelos, then refresh mirrors (recommended). 2. Keep independent rollouts (contradicts owner direction).
+**Options.** Review [proposed ADR 0046](https://github.com/robotelos/robotelos/blob/f3521454999142e4cbd6e1756f41071360a46bdc/docs/adr/0046-effective-revisions-for-agent-delivery.md), then amend ADRs 0013/0018/0032 and the secrets design in robotelos and refresh their mirrors. The previous option was to keep independent rollouts.
 
 **Resolution.** Owner direction is settled; authority synchronization remains open. No new wiki-only decision record.

@@ -30,9 +30,9 @@ Mandatory evidence/approval enforcement and safe manual remediation are the base
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- **Given** a candidate and an environment's evaluation policy, **when** required checks run, **then** the platform records the exact revision, policy version, observation window and outcome and makes them available to the rollout decision.
+- **Given** a candidate and an environment's evaluation policy, **when** required checks run, **then** the platform records the exact revision, destination environment, stage, applicable generation, policy version, observation scope, window and outcome and makes them available to the rollout decision.
 - **Given** a configured canary compares goal completion, tool errors, safety, latency or cost, **when** sufficient matching evidence meets its thresholds, **then** the rollout may advance under its authorization policy.
-- **Given** too few samples, a missing metric provider, inconclusive or stale evidence, or missing required approval, **when** a gate is evaluated, **then** it cannot automatically pass; the status explains the reason and supports pause or bounded retry.
+- **Given** too few samples, a missing metric provider, inconclusive or stale evidence, or missing required approval, **when** a gate is evaluated, **then** neither a manual nor an automatic transition can pass that gate; the status explains the reason and supports pause or bounded retry.
 - **Given** a confirmed regression and a usable previous revision, **when** configured remediation executes, **then** the rollout aborts or restores stable admission. If no safe target exists, it pauses or blocks affected admission and alerts the operator.
 - **Given** a candidate is replaced or a policy changes, **when** older evidence arrives, **then** it cannot authorize the new candidate or changed policy.
 
