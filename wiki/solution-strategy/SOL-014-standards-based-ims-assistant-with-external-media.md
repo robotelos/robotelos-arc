@@ -32,9 +32,13 @@ superseded-by:
 
 Logical boundaries, not a mandated microservice/package layout. The AI AS does not need to forward every RTP packet; human media stays on the operator's negotiated media path. No replacement MMTel TAS or general-purpose MRF.
 
+The IMS core, SIP signaling engine, conference/MRF provider and audio transport have separate replacement tests. Prefer the existing protocol boundary when it already isolates a provider. Expose a Go interface where participation or voice needs an app-owned operation contract, such as resource inventory or audio playout.
+
 ## How the requirements are realized
 
 ### 1. Network service control — [[FR-116-integrate-the-ai-service-into-an-ims-network]], [[CON-007-native-ims-does-not-require-a-vendor-ai-platform]]
+
+Keep Kamailio as a reference IMS and optional edge proxy. The AS uses standardized ISC/SIP with qualified cores. The operator owns iFC, service ordering and routing. Keep core-specific diagnostics and lab provisioning outside the AS. Preserve the service-chain continuation context at the protocol boundary, and keep subscriber trust, optional Diameter Sh and deployment-specific routing within the integration profile or its narrowly scoped adapters. A commercial S-CSCF can connect directly once its profile is qualified.
 
 Use ISC/SIP (3GPP TS 23.228, 24.229) with operator-provisioned iFC, originating and terminating profiles and explicit service-chain return. A normal call must work without starting a speech or agent session. For each direction, verify eligibility, downstream service-chain return and the configured S-CSCF behavior when the optional AS is unavailable at initial invocation. Keep established signaling ownership during drain. Capture exclusion of emergency/bypass traffic in the lab profile. iFC invokes a service at setup; it does not grant arbitrary access to established calls.
 
@@ -44,7 +48,7 @@ Define a versioned operator integration profile (AS URI and trust/transport, sub
 
 ### 2. Participation and media — [[FR-112-invite-a-personal-agent-into-an-ongoing-call]], [[FR-114-join-and-leave-with-native-telephony-media]], [[CON-008-native-telephony-does-not-require-webrtc]]
 
-On authorized activation, resolve the established call, allocate or reuse conference resources, negotiate the AI leg, attach it, announce participation and enable AI audio only when permitted. Declare active after authorization, conference attachment and local media readiness. Use independently decoded markers as lab evidence of end-to-end media in both directions. Dismissal, revocation or hang-up stops AI audio and detaches the AI leg; compensate partial joins and preserve or restore the human topology where supported.
+On authorized activation, resolve the established call, allocate or reuse conference resources, negotiate the AI leg, verify the required announcement, attach the assistant and enable AI audio under the approved participation and audience policy. Declare active after authorization, conference attachment and local media readiness. Use independently decoded markers as lab evidence of end-to-end media in both directions. Dismissal, revocation or hang-up stops AI audio and detaches the AI leg; compensate partial joins and preserve or restore the human topology where supported.
 
 Model the logical telephony session independently of SIP transactions and dialogs. A Call Leg Manager (a logical Go module, not a mandatory extra service) owns leg identities, dialog correlation, forked/early/confirmed branches, linked requests, offer/answer coordination and termination. The telephony session controller consumes typed events (established, hold/resume, participant change, termination) independently from the assistant's requested/authorized/joining/active/leaving/ended/failed lifecycle. A hold or transfer is not automatically an agent goal transition; re-evaluate membership/consent and suspend AI media if authority becomes uncertain. Use per-session serialization or equivalent concurrency control, not an LLM or general workflow engine for SIP.
 
@@ -93,4 +97,4 @@ Keep wake-word, IMS Data Channel/DCSF, multi-assistant conferences and full carr
 > [!assumption]
 > Use a pre-anchored external mixer for the first native-media lab and qualify external focus control first for IMS. The upstream ADR owns the supported topology, mandatory signaling and media profile, activation authority and recovery envelope. Advance a signaling B2BUA only with evidence for service-chain return, rollback and dialog ownership. A native SIP lab can ship as lab evidence while the ISC or second-core gate remains open.
 
-Implementation: [epic #449](https://github.com/robotelos/robotelos/issues/449).
+Implementation: [epic #449](https://github.com/robotelos/robotelos/issues/449), [provider-independence review](https://github.com/robotelos/robotelos/blob/e4ed1358fe6da347cbb4b1e37f76d33fd60448da/docs/architecture/ims-provider-independence-review.md).

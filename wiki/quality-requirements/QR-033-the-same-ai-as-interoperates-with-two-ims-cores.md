@@ -29,6 +29,8 @@ testable: true
 
 **Evidence boundaries.** Generic SIP/Asterisk-only tests prove media/feature behavior, not ISC/iFC interoperability. IMS core tests prove only the stated lab profile; they do not prove handset VoLTE/VoNR, IMS AKA, charging, roaming, emergency or carrier MRF interoperability unless separately exercised. A second independently implemented media-control provider is useful to demonstrate MRF portability; do not claim that property from two IMS cores sharing the same Asterisk adapter. Record standards release and optional deviations in the compatibility matrix.
 
+**Hold the other variables fixed.** Record the signaling engine, conference/MRF provider and audio transport for both runs. Keep them fixed with the AS and voice artifacts and the common fixture. A replay with a shared Asterisk mixer can satisfy the IMS-core gate when real ISC scenarios pass on both cores. A signaling-engine, media-provider or audio-transport swap needs its own controlled replay. Keep the fixture and artifact digests and the per-direction network trace with the result.
+
 **Applies to.** [[FR-112-invite-a-personal-agent-into-an-ongoing-call]], [[FR-114-join-and-leave-with-native-telephony-media]], [[CON-007-native-ims-does-not-require-a-vendor-ai-platform]], [[CON-008-native-telephony-does-not-require-webrtc]].
 
 This is a proposed measurable minimum portability gate, not a claim that either lab is already passing.
