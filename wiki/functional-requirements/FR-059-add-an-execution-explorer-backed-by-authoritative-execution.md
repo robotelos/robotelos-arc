@@ -4,7 +4,7 @@ type: functional-requirement
 title: Add an Execution Explorer backed by authoritative execution state
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-15
 sources: ["[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]"]
 related: []
 tags: [functional-requirement, issue-165]
@@ -15,7 +15,7 @@ building-blocks: []
 priority: Should
 lane: platform
 order:
-goal: []
+goal: ["[[GOAL-020-operational-transparency-and-safe-intervention]]"]
 delivery:
 delivery-checked:
 ---

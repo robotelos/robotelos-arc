@@ -1,30 +1,32 @@
 ---
 id: GOAL-017
 type: goal
-title: "Continuous evidence-based agent improvement"
+title: "Continuous evaluation and improvement of customer-defined agents"
 status: draft
 created: 2026-12-15
 updated: 2026-12-15
-sources: ["[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]"]
+sources: ["[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]","[[raw/sources/SRC-012-goal-readability-and-architecture-review]]"]
 related: ["[[FR-011-keep-the-platform-verifiably-correct]]","[[GOAL-007-planner-quality-proven-with-small-models]]","[[SOL-011-architecture-rules-enforced-by-tests-and-gates]]"]
 tags: [goal]
 stereotype: objective
 beneficiary: ["[[STK-003-agent-builder]]","[[STK-004-tenant-administrator]]","[[STK-005-operator]]"]
 short-title:
 parent: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
-metric: "Fraction of agent changes evaluated against the required versioned scenario suite before promotion."
+metric: "Percentage of in-scope customer-defined agent releases promoted after passing the required versioned behavioral evaluation suite"
 baseline:
 target:
 horizon:
 ---
 
-# Continuous evidence-based agent improvement
+# Continuous evaluation and improvement of customer-defined agents
 
 ## Objective
 
-- **Purpose.** Teams evaluate agent behavior consistently and detect regressions before release, including changes to models, instructions, skills, capabilities and orchestration strategies.
-- **Advantage.** Organizations improve agents using reproducible evidence rather than relying on demonstrations or marketing claims.
-- **Metric.** Fraction of agent changes evaluated against the required versioned scenario suite before promotion.
+- **Purpose.** Teams can evaluate their own agents before deploying changes to models, instructions, skills or orchestration, using reproducible behavioral scenarios and release evidence.
+- **Advantage.** Builders detect regressions and administrators can promote versions with evidence that the agent still meets its requirements.
+- **Metric.** Percentage of in-scope customer-defined agent releases promoted after passing the required versioned behavioral evaluation suite.
+
+**Example.** Before changing a service agent's model, a team reruns representative billing, safety and handover scenarios and blocks promotion if required outcomes regress.
 
 **Parent.** [[GOAL-001-durable-recoverable-agents-that-people-talk-to]].
 
@@ -34,4 +36,4 @@ horizon:
 - **Served by:** projected from the FRs that name this goal.
 
 > [!note] Open points
-> Define the protected suite, evidence requirements and release-gate policy; target and horizon remain open. Keep the existing planner benchmark objective as a distinct protected quality measure.
+> Define the evaluation and promotion policy, suite and denominator. Platform CI tests are separate from customer-agent evaluation; FR-011 covers the former. Dedicated customer-agent evaluation requirements still need refinement. Baseline, target and horizon remain open.

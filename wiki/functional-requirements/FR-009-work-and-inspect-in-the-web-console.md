@@ -4,7 +4,7 @@ type: functional-requirement
 title: Work and inspect in the web console
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-15
 sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]", "[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]"]
 related: []
 tags: [functional-requirement]
@@ -15,7 +15,7 @@ building-blocks: ["[[BB-006-web-ui]]"]
 priority: Should
 lane: backbone
 order:
-goal: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
+goal: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]","[[GOAL-020-operational-transparency-and-safe-intervention]]"]
 delivery:
 delivery-checked:
 ---

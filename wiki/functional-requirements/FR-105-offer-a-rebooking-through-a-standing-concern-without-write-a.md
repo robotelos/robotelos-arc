@@ -4,7 +4,7 @@ type: functional-requirement
 title: Offer a rebooking through a standing concern without write authority
 status: draft
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-15
 sources: ["[[raw/sources/SRC-008-robotelos-goal-reliability-review-issues-291-to-295]]"]
 related: ["[[FR-103-decide-how-goals-react-to-the-world-without-a-message]]"]
 tags: [functional-requirement, issue-294]
@@ -15,7 +15,7 @@ building-blocks: ["[[BB-016-engine-role]]", "[[BB-018-goal-manager]]"]
 priority: Could
 lane: platform
 order:
-goal: []
+goal: ["[[GOAL-010-agents-proactively-fulfill-ongoing-responsibilities]]"]
 delivery:
 delivery-checked:
 ---

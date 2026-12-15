@@ -4,7 +4,7 @@ type: functional-requirement
 title: Record logical LLM invocations and physical attempts for authorized diagnostics
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-15
 sources: ["[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]"]
 related: []
 tags: [functional-requirement, issue-168]
@@ -15,7 +15,7 @@ building-blocks: []
 priority: Should
 lane: platform
 order:
-goal: []
+goal: ["[[GOAL-020-operational-transparency-and-safe-intervention]]"]
 delivery:
 delivery-checked:
 ---

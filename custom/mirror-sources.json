@@ -796,6 +796,14 @@
     {
       "source": "raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449.md",
       "reason": "the body of robotelos issue 449 as captured on 2026-12-12; a GitHub issue, not a repository file"
+    },
+    {
+      "source": "raw/sources/SRC-011-purposeful-autonomy-platform-vision.md",
+      "reason": "Owner direction captured in conversation and companion product PR; not a copy of a robotelos repository file."
+    },
+    {
+      "source": "raw/sources/SRC-012-goal-readability-and-architecture-review.md",
+      "reason": "Owner-authorized goal readability review and follow-up direction in conversation; not a robotelos repository file."
     }
   ],
   "known_gaps": [
