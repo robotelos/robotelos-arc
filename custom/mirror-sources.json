@@ -804,6 +804,10 @@
     {
       "source": "raw/sources/SRC-012-goal-readability-and-architecture-review.md",
       "reason": "Owner-authorized goal readability review and follow-up direction in conversation; not a robotelos repository file."
+    },
+    {
+      "source": "raw/sources/SRC-013-dependency-aware-agent-delivery.md",
+      "reason": "Owner direction and robotelos issue 450; GitHub discussion rather than a copy of a repository file. Proposed ADR and implementation plan remain under review in robotelos PR 452."
     }
   ],
   "known_gaps": [
