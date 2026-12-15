@@ -4,7 +4,7 @@ type: functional-requirement
 title: Decompose a goal into tasks and delegate within an attenuated grant
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-15
 sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]"]
 related: []
 tags: [functional-requirement]
@@ -15,7 +15,7 @@ building-blocks: []
 priority: Should
 lane: backbone
 order:
-goal: []
+goal: ["[[GOAL-016-an-open-ecosystem-of-reusable-agent-capabilities]]"]
 delivery:
 delivery-checked:
 ---

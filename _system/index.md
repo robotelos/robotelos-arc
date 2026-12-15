@@ -41,13 +41,23 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Goals
 
-- [[GOAL-001-durable-recoverable-agents-that-people-talk-to]] Vision: durable, recoverable agents that people talk to
+- [[GOAL-001-durable-recoverable-agents-that-people-talk-to]] Vision: Engineering purposeful autonomy
 - [[GOAL-002-no-accepted-work-lost-no-effect-duplicated]] No accepted work lost, no effect duplicated
 - [[GOAL-003-continue-any-conversation-on-any-client]] Continue any conversation on any client
 - [[GOAL-004-tenants-never-see-each-other]] Tenants never see each other
 - [[GOAL-005-install-and-run-fully-self-hosted]] Install and run fully self-hosted
 - [[GOAL-006-voice-conversations-as-reliable-as-text]] Voice conversations as reliable as text
 - [[GOAL-007-planner-quality-proven-with-small-models]] Planner quality proven with small models
+- [[GOAL-008-organizations-own-the-entire-agent-lifecycle]] Organizations own the entire agent lifecycle
+- [[GOAL-009-agents-reliably-achieve-desired-outcomes]] Agents reliably achieve desired outcomes
+- [[GOAL-010-agents-proactively-fulfill-ongoing-responsibilities]] Agents proactively fulfill ongoing responsibilities
+- [[GOAL-011-reliable-and-cost-efficient-agent-intelligence]] Reliable and cost-efficient agent intelligence
+- [[GOAL-012-seamless-native-multimodal-agent-experiences]] Seamless native multimodal agent experiences
+- [[GOAL-013-infrastructure-and-provider-independence]] Infrastructure and provider independence
+- [[GOAL-014-autonomy-remains-under-human-and-organizational-control]] Autonomy remains under human and organizational control
+- [[GOAL-015-economical-operation-at-scale]] Economical operation at scale
+- [[GOAL-016-an-open-ecosystem-of-reusable-agent-capabilities]] An open ecosystem of reusable agent capabilities
+- [[GOAL-017-continuous-evidence-based-agent-improvement]] Continuous evidence-based agent improvement
 
 ## Stakeholders
 
@@ -391,4 +401,4 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-008-robotelos-goal-reliability-review-issues-291-to-295]] Robotelos goal reliability review (issues 291 to 295)
 - [[SRC-009-workload-isolation-and-capability-security]] Robotelos issue #389 — workload isolation and capability security
 - [[SRC-010-vendor-neutral-ims-assistant-issue-449]] Vendor-neutral IMS assistant (issue 449)
-
+- [[SRC-011-purposeful-autonomy-platform-vision]] Robotelos purposeful autonomy platform vision (owner direction)

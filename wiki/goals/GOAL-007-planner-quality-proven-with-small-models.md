@@ -4,9 +4,9 @@ type: goal
 title: Planner quality proven with small models
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
-sources: ["[[raw/sources/SRC-006-robotelos-quality-documents-2026-12-08]]", "[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]"]
-related: []
+updated: 2026-12-15
+sources: ["[[raw/sources/SRC-006-robotelos-quality-documents-2026-12-08]]","[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]"]
+related: ["[[GOAL-011-reliable-and-cost-efficient-agent-intelligence]]","[[GOAL-017-continuous-evidence-based-agent-improvement]]"]
 tags: [goal]
 stereotype: objective
 beneficiary: ["[[STK-003-agent-builder]]"]
@@ -35,3 +35,5 @@ horizon: "before the goal_task and react strategies are compared"
 
 > [!note] Open points
 > None. The horizon was proposed from ADR 0037 and confirmed by the owner on 2026-12-08.
+
+Keep the protected small-model benchmark; the wider cost per achieved outcome and continuous evaluation objectives complement it.

@@ -4,7 +4,7 @@ type: functional-requirement
 title: Execute work durably with safe effects
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-15
 sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]", "[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]"]
 related: []
 tags: [functional-requirement]
@@ -15,7 +15,7 @@ building-blocks: ["[[BB-002-data-plane]]", "[[BB-003-harness]]"]
 priority: Must
 lane: backbone
 order:
-goal: ["[[GOAL-002-no-accepted-work-lost-no-effect-duplicated]]"]
+goal: ["[[GOAL-002-no-accepted-work-lost-no-effect-duplicated]]","[[GOAL-009-agents-reliably-achieve-desired-outcomes]]","[[GOAL-014-autonomy-remains-under-human-and-organizational-control]]"]
 delivery:
 delivery-checked:
 ---

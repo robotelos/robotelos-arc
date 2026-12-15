@@ -4,7 +4,7 @@ type: functional-requirement
 title: Converse with agents from any client
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-15
 sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]", "[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]"]
 related: []
 tags: [functional-requirement]
@@ -15,7 +15,7 @@ building-blocks: ["[[BB-002-data-plane]]"]
 priority: Must
 lane: backbone
 order:
-goal: ["[[GOAL-003-continue-any-conversation-on-any-client]]"]
+goal: ["[[GOAL-003-continue-any-conversation-on-any-client]]","[[GOAL-012-seamless-native-multimodal-agent-experiences]]"]
 delivery:
 delivery-checked:
 ---
