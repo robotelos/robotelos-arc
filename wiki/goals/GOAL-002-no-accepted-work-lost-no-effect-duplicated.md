@@ -4,9 +4,9 @@ type: goal
 title: No accepted work lost, no effect duplicated
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
-sources: ["[[raw/sources/SRC-006-robotelos-quality-documents-2026-12-08]]", "[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]"]
-related: ["[[QR-001-accepted-work-survives-restarts-and-lost-clients]]", "[[QR-002-no-duplicated-or-guessed-external-effects]]", "[[QR-009-exactly-one-reply-per-turn]]"]
+updated: 2026-12-15
+sources: ["[[raw/sources/SRC-006-robotelos-quality-documents-2026-12-08]]","[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]"]
+related: ["[[QR-001-accepted-work-survives-restarts-and-lost-clients]]","[[QR-002-no-duplicated-or-guessed-external-effects]]","[[QR-009-exactly-one-reply-per-turn]]","[[GOAL-009-agents-reliably-achieve-desired-outcomes]]","[[GOAL-014-autonomy-remains-under-human-and-organizational-control]]"]
 tags: [goal]
 stereotype: objective
 beneficiary: ["[[STK-005-operator]]", "[[STK-002-customer-or-represented-party]]"]
@@ -22,7 +22,7 @@ horizon: "first release v0.1.0"
 
 ## Objective
 
-- **Purpose.** Accepted work and its external effects survive every failure
+- **Purpose.** Accepted work and its recorded external effects survive the supported failure scenarios
 - **Advantage.** Operators recover without double bookings or guessed outcomes
 - **Metric.** duplicate or lost effects in the fault-injection suite (origin: PRD acceptance outcome 6).
 
@@ -35,3 +35,5 @@ horizon: "first release v0.1.0"
 
 > [!note] Open points
 > None. The horizon was proposed from ADR 0037 and confirmed by the owner on 2026-12-08.
+
+Goal durability is evaluated against supported fault scenarios; ambiguous effects stay UNKNOWN until evidence resolves them. No universal exactly-once claim is made.

@@ -4,7 +4,7 @@ type: functional-requirement
 title: Have goals pursued through planned tasks
 status: draft
 created: 2026-12-08
-updated: 2026-12-09
+updated: 2026-12-15
 sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]", "[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]"]
 related: []
 tags: [functional-requirement]
@@ -15,7 +15,7 @@ building-blocks: ["[[BB-002-data-plane]]"]
 priority: Must
 lane: backbone
 order:
-goal: ["[[GOAL-007-planner-quality-proven-with-small-models]]"]
+goal: ["[[GOAL-007-planner-quality-proven-with-small-models]]","[[GOAL-009-agents-reliably-achieve-desired-outcomes]]","[[GOAL-011-reliable-and-cost-efficient-agent-intelligence]]"]
 delivery:
 delivery-checked:
 ---

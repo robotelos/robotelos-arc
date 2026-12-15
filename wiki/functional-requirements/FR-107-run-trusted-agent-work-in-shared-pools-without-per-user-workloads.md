@@ -4,7 +4,7 @@ type: functional-requirement
 title: "Run trusted agent work in shared pools without per-user workloads"
 status: draft
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-15
 sources: ["[[raw/sources/SRC-009-workload-isolation-and-capability-security]]"]
 related: ["[[SOL-013-workload-specific-isolation-and-trusted-capability-enforcement]]"]
 tags: [functional-requirement]
@@ -15,7 +15,7 @@ building-blocks: ["[[BB-016-engine-role]]","[[BB-017-execution-providers]]","[[B
 priority: Must
 lane: backbone
 order:
-goal: []
+goal: ["[[GOAL-015-economical-operation-at-scale]]"]
 delivery:
 delivery-checked:
 ---

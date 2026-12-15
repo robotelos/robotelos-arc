@@ -4,9 +4,9 @@ type: goal
 title: Install and run fully self-hosted
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
-sources: ["[[raw/sources/SRC-006-robotelos-quality-documents-2026-12-08]]", "[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]"]
-related: []
+updated: 2026-12-15
+sources: ["[[raw/sources/SRC-006-robotelos-quality-documents-2026-12-08]]","[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]"]
+related: ["[[GOAL-013-infrastructure-and-provider-independence]]"]
 tags: [goal]
 stereotype: objective
 beneficiary: ["[[STK-005-operator]]"]
@@ -35,3 +35,5 @@ horizon: "first release v0.1.0"
 
 > [!note] Open points
 > None. The horizon was proposed from ADR 0037 and confirmed by the owner on 2026-12-08.
+
+Self-hosting without mandatory vendor-operated services is distinct from the broader infrastructure and provider portability objective [[GOAL-013-infrastructure-and-provider-independence]]. The existing horizon is unchanged.

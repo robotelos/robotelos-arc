@@ -4,7 +4,7 @@ type: functional-requirement
 title: Run Robotelos self-hosted
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-15
 sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]", "[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]"]
 related: []
 tags: [functional-requirement]
@@ -15,7 +15,7 @@ building-blocks: ["[[BB-004-fleet-agent]]", "[[BB-005-kubernetes-operator]]"]
 priority: Should
 lane: backbone
 order:
-goal: ["[[GOAL-005-install-and-run-fully-self-hosted]]"]
+goal: ["[[GOAL-005-install-and-run-fully-self-hosted]]","[[GOAL-013-infrastructure-and-provider-independence]]"]
 delivery:
 delivery-checked:
 ---

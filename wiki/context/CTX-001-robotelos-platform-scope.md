@@ -4,8 +4,8 @@ type: context
 title: Robotelos platform scope
 status: draft
 created: 2026-12-08
-updated: 2026-12-12
-sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]", "[[raw/sources/SRC-007-robotelos-external-integrations-2026-12-08]]", "[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]"]
+updated: 2026-12-15
+sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]","[[raw/sources/SRC-007-robotelos-external-integrations-2026-12-08]]","[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]"]
 related: []
 tags: [context]
 kind: business
@@ -18,6 +18,8 @@ diagram: generated
 user roles' `provides:`/`receives:` edges; not hand-maintained here.
 
 **In scope.** A durable engine and control plane for versioned agent definitions: separate control plane and data plane processes; PostgreSQL persistence with row security; immutable agent releases, environments, deployments, staged rollout, pause, drain and rollback; admission and execution with leases and fencing; hierarchical goals and tasks with per-agent planning and bounded delegation; deterministic compilation of semantic plans into executable behavior; capability mediation, typed human approvals, effect idempotency, audit, budgets and reconciliation; an account-scoped interaction stream with replay; provider and transport adapters (candidates A2A, MCP, AG-UI/A2UI, voice); an execution-provider seam; full self-hosting.
+
+**Strategic target.** The broader platform serves the complete agent lifecycle, including evaluation and improvement. It enables authorized event- and schedule-triggered work, ongoing concerns and goal reconciliation without an active conversation, and native multimodal interaction across text, voice, files/artifacts and generative UI. The execution-provider seam also supports a target non-Kubernetes managed deployment profile; Kubernetes remains the existing fleet integration. See [[GOAL-001-durable-recoverable-agents-that-people-talk-to]]. This is target scope, not an implementation claim.
 
 **Planned extension.** [[FR-112-invite-a-personal-agent-into-an-ongoing-call]] adds a standards-based AI IMS AS and native media adapter; no mandatory vendor AI platform or WebRTC for telephony. See [[SOL-014-standards-based-ims-assistant-with-external-media]]. No IMS external-interface page is claimed until the channel gateway exists, consistent with the earlier source.
 

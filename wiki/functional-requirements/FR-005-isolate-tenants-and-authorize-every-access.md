@@ -4,7 +4,7 @@ type: functional-requirement
 title: Isolate tenants and authorize every access
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-15
 sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]", "[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]"]
 related: []
 tags: [functional-requirement]
@@ -15,7 +15,7 @@ building-blocks: ["[[BB-001-control-plane]]", "[[BB-002-data-plane]]"]
 priority: Must
 lane: backbone
 order:
-goal: ["[[GOAL-004-tenants-never-see-each-other]]"]
+goal: ["[[GOAL-004-tenants-never-see-each-other]]","[[GOAL-014-autonomy-remains-under-human-and-organizational-control]]"]
 delivery:
 delivery-checked:
 ---

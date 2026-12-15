@@ -4,9 +4,9 @@ type: goal
 title: Continue any conversation on any client
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
-sources: ["[[raw/sources/SRC-006-robotelos-quality-documents-2026-12-08]]", "[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]"]
-related: ["[[QR-008-a-command-is-applied-at-most-once]]", "[[QR-009-exactly-one-reply-per-turn]]"]
+updated: 2026-12-15
+sources: ["[[raw/sources/SRC-006-robotelos-quality-documents-2026-12-08]]","[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]"]
+related: ["[[QR-008-a-command-is-applied-at-most-once]]","[[QR-009-exactly-one-reply-per-turn]]","[[GOAL-012-seamless-native-multimodal-agent-experiences]]"]
 tags: [goal]
 stereotype: objective
 beneficiary: ["[[STK-002-customer-or-represented-party]]"]
@@ -35,3 +35,5 @@ horizon: "first release v0.1.0"
 
 > [!note] Open points
 > None. The horizon was proposed from ADR 0037 and confirmed by the owner on 2026-12-08.
+
+This objective protects synchronized committed conversation state. The broader multimodal outcome is covered separately by [[GOAL-012-seamless-native-multimodal-agent-experiences]].

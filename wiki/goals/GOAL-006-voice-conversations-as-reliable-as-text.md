@@ -4,9 +4,9 @@ type: goal
 title: Voice conversations as reliable as text
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
-sources: ["[[raw/sources/SRC-006-robotelos-quality-documents-2026-12-08]]", "[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]"]
-related: ["[[QR-010-voice-turns-answer-quickly]]", "[[QR-011-barge-in-stops-the-agent-at-once]]", "[[QR-012-speech-is-understood-correctly]]"]
+updated: 2026-12-15
+sources: ["[[raw/sources/SRC-006-robotelos-quality-documents-2026-12-08]]","[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]"]
+related: ["[[QR-010-voice-turns-answer-quickly]]","[[QR-011-barge-in-stops-the-agent-at-once]]","[[QR-012-speech-is-understood-correctly]]","[[GOAL-012-seamless-native-multimodal-agent-experiences]]"]
 tags: [goal]
 stereotype: objective
 beneficiary: ["[[STK-002-customer-or-represented-party]]"]
@@ -35,3 +35,5 @@ horizon: "the first release that ships the voice gateway (not v0.1.0)"
 
 > [!note] Open points
 > None. The horizon was proposed from ADR 0037 and confirmed by the owner on 2026-12-08.
+
+The existing voice quality gates remain a specific protected measure within the wider multimodal experience objective [[GOAL-012-seamless-native-multimodal-agent-experiences]].
