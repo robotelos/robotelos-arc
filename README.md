@@ -2,8 +2,7 @@
 
 This repository describes **what [Robotelos](https://github.com/robotelos/robotelos)
 must do and how it is built**, in a form you can read without opening the code.
-Robotelos is an open-source platform for durable, recoverable AI agents that people
-talk to on any channel, text or voice.
+Robotelos is an open-source platform for the full AI agent lifecycle, from development and evaluation to deployment and operation. Its target is durable, goal-driven and proactive agents with native multimodal interaction, inspired by autonomous robotics and independent of a mandatory Kubernetes deployment.
 
 **Browse it:** [arc.robotelos.dev](https://arc.robotelos.dev/)
 (rebuilt on every push to `main`).
@@ -46,8 +45,7 @@ What has been captured so far:
 | [Target architecture, charts, binaries](raw/sources/SRC-005-robotelos-target-architecture-deployment-charts-and-binaries.md) | building blocks, runtime scenarios, deployment nodes, crosscutting concepts |
 | [Quality documents](raw/sources/SRC-006-robotelos-quality-documents-2026-12-08.md) | quality requirements and objectives |
 
-Not captured yet: the external interfaces (model providers, MCP servers, identity
-provider, secret store, telephony).
+See also the [platform vision source](raw/sources/SRC-011-purposeful-autonomy-platform-vision.md) for the expanded strategic objectives and the corresponding [product documentation PR](https://github.com/robotelos/robotelos/pull/548). The new objectives are draft proposals with open measurement targets and horizons.
 
 ## Page status
 
