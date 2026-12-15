@@ -209,6 +209,15 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[FR-114-join-and-leave-with-native-telephony-media]] Join and leave with native telephony media
 - [[FR-115-continue-authorized-work-after-the-call]] Continue authorized work after the call
 - [[FR-116-integrate-the-ai-service-into-an-ims-network]] Integrate the AI service into an IMS network
+- [[FR-117-version-and-lock-agent-dependencies]] Publish a fixed agent configuration with exact dependency versions
+- [[FR-118-identify-agents-affected-by-dependency-changes]] Automatically identify affected agents and environments
+- [[FR-119-generate-candidates-after-dependency-changes]] Automatically prepare agent candidates when dependencies change
+- [[FR-120-roll-out-effective-agent-revisions]] Test, deploy and roll back complete agent configurations
+- [[FR-121-check-dependency-readiness-in-target-fleets]] Verify a candidate can operate in its target fleets
+- [[FR-122-evaluate-candidates-and-remediate-regressions]] Evaluate agent candidates and stop unsafe rollouts
+- [[FR-123-revoke-credentials-without-a-rollout]] Stop use of a compromised credential immediately where revocation is applied
+- [[FR-124-retire-dependencies-with-reference-awareness]] Prevent deletion of dependency versions still needed by agents
+- [[FR-125-inspect-and-control-dependency-updates]] Understand dependency updates and control how they are released
 
 ## Quality requirements
 
@@ -234,6 +243,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[QR-020-completion-only-on-evidence-of-the-full-objective]] Completion only on evidence of the full objective
 - [[QR-021-bounded-unattended-work]] Bounded unattended work
 - [[QR-022-no-progress-detection-for-plan-revisions]] No-progress detection for plan revisions
+- [[QR-023-effective-revision-reproducibility]] Reproducible agent configurations
+- [[QR-024-dependency-reconciliation-converges-after-faults]] Reliable propagation of dependency changes
 - [[QR-025-hostile-workloads-cannot-cross-isolation-boundaries]] Hostile workloads cannot cross isolation boundaries
 - [[QR-026-idle-logical-agents-consume-no-dedicated-execution-compute]] Idle logical agents consume no dedicated execution compute
 - [[QR-027-revoked-or-stale-authority-cannot-authorize-new-effects]] Revoked or stale authority cannot authorize new effects
@@ -244,6 +255,12 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[QR-032-call-audio-and-private-agent-data-remain-authorized]] Call audio and private agent data remain authorized
 - [[QR-033-the-same-ai-as-interoperates-with-two-ims-cores]] The same AI AS interoperates with two IMS cores
 - [[QR-034-telephony-remains-available-under-ai-overload-and-drain]] Telephony remains available under AI overload and drain
+- [[QR-035-credential-revocation-overrides-pinned-revisions]] Compromised credentials cannot remain in use
+- [[QR-036-rollout-evidence-is-current-and-sufficient]] Safe promotion based on trustworthy evidence
+- [[QR-037-dependency-updates-do-not-slow-execution-admission]] Uninterrupted agent operation during deployments
+- [[QR-038-dependency-provenance-is-auditable-without-secret-values]] Transparent deployment decisions and history
+- [[QR-039-scalable-dependency-updates]] Scalable dependency updates
+- [[QR-040-confidential-deployment-metadata]] Confidential deployment metadata
 
 ## Constraints
 
@@ -255,6 +272,9 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[CON-006-go-control-plane-and-data-plane-on-postgresql]] Go control plane and data plane with separate PostgreSQL databases
 - [[CON-007-native-ims-does-not-require-a-vendor-ai-platform]] Native IMS does not require a vendor AI platform
 - [[CON-008-native-telephony-does-not-require-webrtc]] Native telephony does not require WebRTC
+- [[CON-009-credential-values-stay-in-the-fleet-trust-zone]] Credential values stay in the fleet trust zone
+- [[CON-010-one-logical-agent-rollout-mechanism]] One logical agent rollout mechanism
+- [[CON-011-logical-agent-delivery-is-kubernetes-independent]] Logical agent delivery is Kubernetes independent
 
 ## Resources
 
@@ -283,6 +303,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SOL-012-the-goal-manager-reconciles-supervises-and-verifies-goals-in]] The Goal Manager reconciles, supervises and verifies goals in code
 - [[SOL-013-workload-specific-isolation-and-trusted-capability-enforcement]] Workload-specific isolation and trusted capability enforcement
 - [[SOL-014-standards-based-ims-assistant-with-external-media]] Standards-based IMS assistant with external media
+- [[SOL-015-dependency-aware-agent-progressive-delivery]] Dependency-aware agent progressive delivery
 
 ## Building blocks
 
@@ -391,6 +412,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[DR-044-test-call-audio-is-recorded-only-at-the-simulated-caller-and]] Test-call audio is recorded only at the simulated caller and never stored in the product
 
 ## Issues
+- [[ISS-001-align-agent-delivery-adrs-with-owner-direction]] Align agent delivery ADRs with owner direction
+- [[ISS-002-confirm-effective-revision-and-quality-targets]] Confirm effective revision and quality targets
 
 ## Sources
 
@@ -406,3 +429,4 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-010-vendor-neutral-ims-assistant-issue-449]] Vendor-neutral IMS assistant (issue 449)
 - [[SRC-011-purposeful-autonomy-platform-vision]] Robotelos purposeful autonomy platform vision (owner direction)
 - [[SRC-012-goal-readability-and-architecture-review]] Goal readability and architecture review
+- [[SRC-013-dependency-aware-agent-delivery]] Dependency-aware agent delivery (owner direction and issue 450)
