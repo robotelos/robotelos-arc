@@ -532,8 +532,10 @@ class RealRegistryTest(unittest.TestCase):
     def test_issue_sources_have_no_origin_file_with_a_reason_each(self):
         registry = mirror_drift.load_registry(self.WIKI / "custom" / "mirror-sources.json")
         listed = {Path(s["source"]).stem[:7]: s["reason"] for s in registry["no_origin_file"]}
-        self.assertEqual(set(listed), {"SRC-003", "SRC-008", "SRC-009"})
-        self.assertEqual(len(set(listed.values())), 3)
+        # New GitHub-issue sources may be added; the ones known today must stay, each with its own reason.
+        self.assertTrue({"SRC-003", "SRC-008", "SRC-009"} <= set(listed), set(listed))
+        self.assertEqual(len(set(listed.values())), len(listed))
+        self.assertTrue(all(r.strip() for r in listed.values()))
 
 
 def tree_digest(root):

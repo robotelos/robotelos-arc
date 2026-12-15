@@ -792,6 +792,10 @@
     {
       "source": "raw/sources/SRC-009-workload-isolation-and-capability-security.md",
       "reason": "the design proposal and implementation comments of robotelos issue 389; a GitHub issue thread, not a repository file"
+    },
+    {
+      "source": "raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449.md",
+      "reason": "the body of robotelos issue 449 as captured on 2026-12-12; a GitHub issue, not a repository file"
     }
   ],
   "known_gaps": [
