@@ -41,23 +41,26 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Goals
 
-- [[GOAL-001-durable-recoverable-agents-that-people-talk-to]] Vision: Engineering purposeful autonomy
-- [[GOAL-002-no-accepted-work-lost-no-effect-duplicated]] No accepted work lost, no effect duplicated
-- [[GOAL-003-continue-any-conversation-on-any-client]] Continue any conversation on any client
-- [[GOAL-004-tenants-never-see-each-other]] Tenants never see each other
-- [[GOAL-005-install-and-run-fully-self-hosted]] Install and run fully self-hosted
-- [[GOAL-006-voice-conversations-as-reliable-as-text]] Voice conversations as reliable as text
-- [[GOAL-007-planner-quality-proven-with-small-models]] Planner quality proven with small models
-- [[GOAL-008-organizations-own-the-entire-agent-lifecycle]] Organizations own the entire agent lifecycle
-- [[GOAL-009-agents-reliably-achieve-desired-outcomes]] Agents reliably achieve desired outcomes
-- [[GOAL-010-agents-proactively-fulfill-ongoing-responsibilities]] Agents proactively fulfill ongoing responsibilities
-- [[GOAL-011-reliable-and-cost-efficient-agent-intelligence]] Reliable and cost-efficient agent intelligence
-- [[GOAL-012-seamless-native-multimodal-agent-experiences]] Seamless native multimodal agent experiences
-- [[GOAL-013-infrastructure-and-provider-independence]] Infrastructure and provider independence
-- [[GOAL-014-autonomy-remains-under-human-and-organizational-control]] Autonomy remains under human and organizational control
-- [[GOAL-015-economical-operation-at-scale]] Economical operation at scale
-- [[GOAL-016-an-open-ecosystem-of-reusable-agent-capabilities]] An open ecosystem of reusable agent capabilities
-- [[GOAL-017-continuous-evidence-based-agent-improvement]] Continuous evidence-based agent improvement
+- [[GOAL-001-durable-recoverable-agents-that-people-talk-to]] Vision: An open-source platform for purposeful AI agents
+- [[GOAL-002-no-accepted-work-lost-no-effect-duplicated]] Reliable recovery without lost work or duplicate effects
+- [[GOAL-003-continue-any-conversation-on-any-client]] Consistent interaction state across devices and clients
+- [[GOAL-004-tenants-never-see-each-other]] Secure isolation between tenants
+- [[GOAL-005-install-and-run-fully-self-hosted]] Self-hosting on infrastructure the organization controls
+- [[GOAL-006-voice-conversations-as-reliable-as-text]] Reliable, low-latency voice interaction
+- [[GOAL-007-planner-quality-proven-with-small-models]] Reliable planning with resource-efficient AI models
+- [[GOAL-008-organizations-own-the-entire-agent-lifecycle]] Productive development and operation across the agent lifecycle
+- [[GOAL-009-agents-reliably-achieve-desired-outcomes]] Reliable achievement of desired outcomes
+- [[GOAL-010-agents-proactively-fulfill-ongoing-responsibilities]] Proactive fulfillment of ongoing responsibilities
+- [[GOAL-011-reliable-and-cost-efficient-agent-intelligence]] High-quality agent outcomes with efficient model reasoning
+- [[GOAL-012-seamless-native-multimodal-agent-experiences]] Seamless multimodal interaction across channels
+- [[GOAL-013-infrastructure-and-provider-independence]] Portable agents across infrastructure and AI providers
+- [[GOAL-014-autonomy-remains-under-human-and-organizational-control]] Human and organizational control over autonomous actions
+- [[GOAL-015-economical-operation-at-scale]] Resource-efficient operation at scale
+- [[GOAL-016-an-open-ecosystem-of-reusable-agent-capabilities]] Reusable capabilities and open integrations
+- [[GOAL-017-continuous-evidence-based-agent-improvement]] Continuous evaluation and improvement of customer-defined agents
+- [[undefined]] Persistent agent identity, memory and context
+- [[undefined]] Accountable collaboration between specialized agents
+- [[undefined]] Operational transparency and safe intervention
 
 ## Stakeholders
 
@@ -402,3 +405,4 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-009-workload-isolation-and-capability-security]] Robotelos issue #389 — workload isolation and capability security
 - [[SRC-010-vendor-neutral-ims-assistant-issue-449]] Vendor-neutral IMS assistant (issue 449)
 - [[SRC-011-purposeful-autonomy-platform-vision]] Robotelos purposeful autonomy platform vision (owner direction)
+- [[SRC-012-goal-readability-and-architecture-review]] Goal readability and architecture review

@@ -1,11 +1,11 @@
 ---
 id: GOAL-001
 type: goal
-title: "Engineering purposeful autonomy"
+title: "An open-source platform for purposeful AI agents"
 status: draft
 created: 2026-12-08
 updated: 2026-12-15
-sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]"]
+sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]","[[raw/sources/SRC-012-goal-readability-and-architecture-review]]"]
 related: ["[[STK-001-core-maintainer]]", "[[DT-001-run]]", "[[DT-002-effect]]", "[[DT-003-task]]"]
 tags: [goal]
 stereotype: vision
@@ -13,19 +13,30 @@ beneficiary: ["[[STK-001-core-maintainer]]","[[STK-002-customer-or-represented-p
 short-title: Purposeful autonomy
 ---
 
-# Engineering purposeful autonomy
+# An open-source platform for purposeful AI agents
 
 ## Vision
 
-For **organizations building and operating AI agents** that need **reliable, adaptable and secure agents without rebuilding the underlying infrastructure**, **Robotelos** is an **open-source, infrastructure-independent AI agent platform** that enables the complete agent lifecycle: development, evaluation, deployment, management, operation and continuous improvement.
+**Engineering purposeful autonomy.**
 
-Agents pursue goals, adapt to changing circumstances and proactively respond to authorized events and ongoing responsibilities. Inspired by autonomous robotics, Robotelos combines AI reasoning with deterministic software, semantic capabilities, hierarchical task planning, reactive execution and evidence-based verification. Agent identity, durable work and authority are independent of any client or process.
+For **organizations and developers building AI agents** that need reliable, adaptable and secure agents without rebuilding distributed execution, interaction and management infrastructure, **Robotelos** is an **open-source AI agent platform** for development, evaluation, deployment, management, operation and continuous improvement.
 
-A unified Control Plane and distributed Data Planes support native multimodal interaction across text, real-time voice, files and generative UI. Organizations retain control of their agents, data, models and customer experiences. Cloud, on-premises, edge and standalone deployments are target profiles; Kubernetes is a supported backend, not a mandatory domain model.
+The target goes beyond answering chat messages. Agents pursue finite goals, retain relevant authorized context, collaborate, adapt to changes and proactively fulfill ongoing responsibilities. Work survives disconnects and process failures, and completion requires evidence of the intended outcome.
 
-Unlike an agent SDK or end-user assistant, Robotelos provides shared infrastructure for the lifecycle, orchestration, execution, interaction and governance of agents. The current focus is durable conversational AI; broader proactive autonomy and portable hosting are target directions.
+Inspired by autonomous robotics, Robotelos combines AI reasoning with deterministic software, planning, reactive execution and feedback. These approaches are replaceable; outcome quality, reliability and control are the goals.
 
-**Objectives.** [[GOAL-002-no-accepted-work-lost-no-effect-duplicated]], [[GOAL-003-continue-any-conversation-on-any-client]], [[GOAL-004-tenants-never-see-each-other]], [[GOAL-005-install-and-run-fully-self-hosted]], [[GOAL-006-voice-conversations-as-reliable-as-text]], [[GOAL-007-planner-quality-proven-with-small-models]], [[GOAL-008-organizations-own-the-entire-agent-lifecycle]], [[GOAL-009-agents-reliably-achieve-desired-outcomes]], [[GOAL-010-agents-proactively-fulfill-ongoing-responsibilities]], [[GOAL-011-reliable-and-cost-efficient-agent-intelligence]], [[GOAL-012-seamless-native-multimodal-agent-experiences]], [[GOAL-013-infrastructure-and-provider-independence]], [[GOAL-014-autonomy-remains-under-human-and-organizational-control]], [[GOAL-015-economical-operation-at-scale]], [[GOAL-016-an-open-ecosystem-of-reusable-agent-capabilities]], [[GOAL-017-continuous-evidence-based-agent-improvement]].
+A Control Plane manages the lifecycle; distributed Data Planes execute work and support native text, real-time voice, files and generative UI. Organizations control their agents, data, models and infrastructure. Kubernetes is a supported option; standalone, cloud, on-premises and edge hosting are target profiles.
+
+**Example.** An organization builds a personal assistant that remembers authorized preferences, reacts to a cancelled reservation, coordinates specialist agents and asks for approval through a different device, without losing the original goal.
+
+## Objectives by strategic area
+
+- **Agent lifecycle management:** [[GOAL-008-organizations-own-the-entire-agent-lifecycle|Productive development and operation across the agent lifecycle]]; [[GOAL-016-an-open-ecosystem-of-reusable-agent-capabilities|Reusable capabilities and open integrations]]; [[GOAL-017-continuous-evidence-based-agent-improvement|Continuous evaluation and improvement of customer-defined agents]].
+- **Purposeful autonomy and intelligence:** [[GOAL-007-planner-quality-proven-with-small-models|Reliable planning with resource-efficient AI models]]; [[GOAL-009-agents-reliably-achieve-desired-outcomes|Reliable achievement of desired outcomes]]; [[GOAL-010-agents-proactively-fulfill-ongoing-responsibilities|Proactive fulfillment of ongoing responsibilities]]; [[GOAL-011-reliable-and-cost-efficient-agent-intelligence|High-quality agent outcomes with efficient model reasoning]]; [[GOAL-018-persistent-agent-identity-memory-and-context|Persistent agent identity, memory and context]]; [[GOAL-019-accountable-collaboration-between-specialized-agents|Accountable collaboration between specialized agents]].
+- **Durable execution:** [[GOAL-002-no-accepted-work-lost-no-effect-duplicated|Reliable recovery without lost work or duplicate effects]].
+- **Multimodal interaction:** [[GOAL-003-continue-any-conversation-on-any-client|Consistent interaction state across devices and clients]]; [[GOAL-006-voice-conversations-as-reliable-as-text|Reliable, low-latency voice interaction]]; [[GOAL-012-seamless-native-multimodal-agent-experiences|Seamless multimodal interaction across channels]].
+- **Portable and efficient infrastructure:** [[GOAL-005-install-and-run-fully-self-hosted|Self-hosting on infrastructure the organization controls]]; [[GOAL-013-infrastructure-and-provider-independence|Portable agents across infrastructure and AI providers]]; [[GOAL-015-economical-operation-at-scale|Resource-efficient operation at scale]].
+- **Security, governance and operations:** [[GOAL-004-tenants-never-see-each-other|Secure isolation between tenants]]; [[GOAL-014-autonomy-remains-under-human-and-organizational-control|Human and organizational control over autonomous actions]]; [[GOAL-020-operational-transparency-and-safe-intervention|Operational transparency and safe intervention]].
 
 ## Impact
 
@@ -33,4 +44,4 @@ Unlike an agent SDK or end-user assistant, Robotelos provides shared infrastruct
 - **Served by:** projected from the FRs that name this goal.
 
 > [!note] Open points
-> The owner has requested the broader vision and objectives. Numerical targets and release horizons for the new objectives remain for review; existing agreed horizons are unchanged. The source PR in robotelos is pending.
+> This is the target product vision, not a claim of shipped functionality. Existing release commitments are retained; new metrics, baselines, targets and horizons need review.

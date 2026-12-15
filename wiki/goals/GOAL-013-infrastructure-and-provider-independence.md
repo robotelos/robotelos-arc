@@ -1,30 +1,32 @@
 ---
 id: GOAL-013
 type: goal
-title: "Infrastructure and provider independence"
+title: "Portable agents across infrastructure and AI providers"
 status: draft
 created: 2026-12-15
 updated: 2026-12-15
-sources: ["[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]"]
+sources: ["[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]","[[raw/sources/SRC-012-goal-readability-and-architecture-review]]"]
 related: ["[[GOAL-005-install-and-run-fully-self-hosted]]","[[FR-006-run-robotelos-self-hosted]]","[[SOL-013-workload-specific-isolation-and-trusted-capability-enforcement]]"]
 tags: [goal]
 stereotype: objective
 beneficiary: ["[[STK-004-tenant-administrator]]","[[STK-005-operator]]","[[STK-006-integrator]]"]
 short-title:
 parent: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
-metric: "Number of independently deployable reference profiles passing the same domain conformance suite."
+metric: "Percentage of required deployment and compatible-provider substitution scenarios passing the same domain conformance suite"
 baseline:
 target:
 horizon:
 ---
 
-# Infrastructure and provider independence
+# Portable agents across infrastructure and AI providers
 
 ## Objective
 
-- **Purpose.** Organizations can choose hosting, models, capabilities, transports and execution providers without changing domain semantics. Kubernetes is a supported option, not mandatory for all workloads.
-- **Advantage.** Organizations retain data sovereignty and deployment choice across cloud, on-premises, edge and standalone environments.
-- **Metric.** Number of independently deployable reference profiles passing the same domain conformance suite.
+- **Purpose.** Organizations can run the same agent definition on different supported infrastructure and replace compatible model, tool or execution providers without rewriting business logic. Kubernetes is an option, not a mandatory agent domain model.
+- **Advantage.** Teams retain deployment choice and avoid unnecessary infrastructure or provider lock-in.
+- **Metric.** Percentage of required deployment and compatible-provider substitution scenarios passing the same domain conformance suite.
+
+**Example.** A developer runs an agent locally and later deploys its unchanged business definition to Kubernetes or an on-premises server, with environment-specific model and credential bindings.
 
 **Parent.** [[GOAL-001-durable-recoverable-agents-that-people-talk-to]].
 
@@ -34,4 +36,4 @@ horizon:
 - **Served by:** projected from the FRs that name this goal.
 
 > [!note] Open points
-> Proposed reference profiles include Kubernetes and a non-Kubernetes standalone deployment; model and provider replacement are related conformance checks. Exact profiles, target and release horizon require review.
+> Propose Kubernetes and standalone managed deployments plus compatible model and execution-provider substitutions. Define the conformance suite and explicit capability differences; do not promise identical behavior from every model. GOAL-005 covers self-hosting. Baseline, target and horizon remain open.

@@ -4,7 +4,7 @@ type: functional-requirement
 title: Reliable goal outcomes
 status: draft
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-15
 sources: ["[[raw/sources/SRC-008-robotelos-goal-reliability-review-issues-291-to-295]]"]
 related: []
 tags: [functional-requirement, issue-295]
@@ -15,7 +15,7 @@ building-blocks: ["[[BB-018-goal-manager]]", "[[BB-019-task-planner]]", "[[BB-01
 priority: Must
 lane: platform
 order:
-goal: []
+goal: ["[[GOAL-009-agents-reliably-achieve-desired-outcomes]]"]
 delivery:
 delivery-checked:
 ---

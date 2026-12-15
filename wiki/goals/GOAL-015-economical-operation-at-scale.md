@@ -1,30 +1,32 @@
 ---
 id: GOAL-015
 type: goal
-title: "Economical operation at scale"
+title: "Resource-efficient operation at scale"
 status: draft
 created: 2026-12-15
 updated: 2026-12-15
-sources: ["[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]"]
+sources: ["[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]","[[raw/sources/SRC-012-goal-readability-and-architecture-review]]"]
 related: ["[[FR-107-run-trusted-agent-work-in-shared-pools-without-per-user-workloads]]","[[QR-026-idle-logical-agents-consume-no-dedicated-execution-compute]]","[[QR-013-one-noisy-principal-does-not-starve-others]]"]
 tags: [goal]
 stereotype: objective
 beneficiary: ["[[STK-004-tenant-administrator]]","[[STK-005-operator]]"]
 short-title:
 parent: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
-metric: "Infrastructure cost per verified completed goal under a defined concurrency and idle-agent workload."
+metric: "Total attributable platform infrastructure cost, excluding model inference, divided by verified completed goals under a defined concurrency and idle-agent workload"
 baseline:
 target:
 horizon:
 ---
 
-# Economical operation at scale
+# Resource-efficient operation at scale
 
 ## Objective
 
-- **Purpose.** Support many logical agents and concurrent users without permanently assigning compute to every idle identity; enforce workload-appropriate isolation.
-- **Advantage.** Organizations operate assistants and enterprise agents economically while preserving security and latency requirements.
-- **Metric.** Infrastructure cost per verified completed goal under a defined concurrency and idle-agent workload.
+- **Purpose.** Many logical agents can remain available without allocating dedicated compute to every idle identity; active work receives appropriate resources and isolation.
+- **Advantage.** Organizations can serve large populations of assistants economically while maintaining latency and security.
+- **Metric.** Total attributable platform infrastructure cost, excluding model inference, divided by verified completed goals under a defined concurrency and idle-agent workload.
+
+**Example.** A provider offers assistants to a million customers. Their identities, preferences and pending goals persist while idle; active work uses shared capacity or isolated execution when required.
 
 **Parent.** [[GOAL-001-durable-recoverable-agents-that-people-talk-to]].
 
@@ -34,4 +36,4 @@ horizon:
 - **Served by:** projected from the FRs that name this goal.
 
 > [!note] Open points
-> Report active/idle CPU and memory, p95/p99 latency, saturation and isolation overhead alongside cost. No assumed capacity or SLO; measure baseline before setting target and horizon.
+> The population is illustrative, not a capacity claim. Define load, cost accounting, idle duration, security and latency floors; report CPU, memory, storage, p95/p99 latency and isolation overhead. Baseline, target and horizon remain open.

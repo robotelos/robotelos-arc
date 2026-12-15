@@ -1,30 +1,32 @@
 ---
 id: GOAL-016
 type: goal
-title: "An open ecosystem of reusable agent capabilities"
+title: "Reusable capabilities and open integrations"
 status: draft
 created: 2026-12-15
 updated: 2026-12-15
-sources: ["[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]"]
+sources: ["[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]","[[raw/sources/SRC-012-goal-readability-and-architecture-review]]"]
 related: ["[[FR-018-decompose-a-goal-into-tasks-and-delegate-within-an-attenuate]]"]
 tags: [goal]
 stereotype: objective
 beneficiary: ["[[STK-003-agent-builder]]","[[STK-006-integrator]]"]
 short-title:
 parent: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
-metric: "Engineering effort to integrate and validate an independently developed reference capability or adapter."
+metric: "Engineering hours from receiving a documented reference integration contract to passing its conformance tests"
 baseline:
 target:
 horizon:
 ---
 
-# An open ecosystem of reusable agent capabilities
+# Reusable capabilities and open integrations
 
 ## Objective
 
-- **Purpose.** Independently developed skills, semantic capabilities, agents, models, channels and providers can interoperate through documented contracts.
-- **Advantage.** Builders and integrators reuse existing systems and specialized agents instead of rewriting integration and orchestration code.
-- **Metric.** Engineering effort to integrate and validate an independently developed reference capability or adapter.
+- **Purpose.** Developers can integrate independently built skills, tools, channels and providers through documented contracts with predictable authorization and failure behavior.
+- **Advantage.** Teams reuse existing integrations and domain capabilities rather than building platform-specific versions for each agent.
+- **Metric.** Engineering hours from receiving a documented reference integration contract to passing its conformance tests.
+
+**Example.** An integrator exposes a calendar capability once, and several agents can discover and use it within their own permissions.
 
 **Parent.** [[GOAL-001-durable-recoverable-agents-that-people-talk-to]].
 
@@ -34,4 +36,4 @@ horizon:
 - **Served by:** projected from the FRs that name this goal.
 
 > [!note] Open points
-> Measure from documented contract to passing conformance tests; include authorization, failure mapping and provider replacement. Baseline, target and horizon open.
+> Define the reference integration, developer experience assumptions and conformance checks. GOAL-019 addresses coordination between agents, not merely integration of capabilities. Baseline, target and horizon remain open.

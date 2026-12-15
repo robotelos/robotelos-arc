@@ -4,7 +4,7 @@ type: functional-requirement
 title: See progress and approvals without private model data
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-15
 sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]"]
 related: []
 tags: [functional-requirement]
@@ -15,7 +15,7 @@ building-blocks: []
 priority: Must
 lane: backbone
 order:
-goal: []
+goal: ["[[GOAL-020-operational-transparency-and-safe-intervention]]"]
 delivery:
 delivery-checked:
 ---

@@ -4,7 +4,7 @@ type: functional-requirement
 title: Cancel work that stopped
 status: draft
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-15
 sources: ["[[raw/sources/SRC-008-robotelos-goal-reliability-review-issues-291-to-295]]"]
 related: []
 tags: [functional-requirement, issue-291]
@@ -15,7 +15,7 @@ building-blocks: ["[[BB-016-engine-role]]", "[[BB-018-goal-manager]]"]
 priority: Must
 lane: platform
 order:
-goal: []
+goal: ["[[GOAL-020-operational-transparency-and-safe-intervention]]"]
 delivery:
 delivery-checked:
 ---

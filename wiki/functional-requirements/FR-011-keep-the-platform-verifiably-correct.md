@@ -15,7 +15,7 @@ building-blocks: []
 priority: Should
 lane: backbone
 order:
-goal: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]","[[GOAL-017-continuous-evidence-based-agent-improvement]]"]
+goal: ["[[GOAL-001-durable-recoverable-agents-that-people-talk-to]]"]
 delivery:
 delivery-checked:
 ---

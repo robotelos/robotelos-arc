@@ -15,7 +15,7 @@ building-blocks: []
 priority: Should
 lane: backbone
 order:
-goal: ["[[GOAL-016-an-open-ecosystem-of-reusable-agent-capabilities]]"]
+goal: ["[[GOAL-016-an-open-ecosystem-of-reusable-agent-capabilities]]","[[GOAL-019-accountable-collaboration-between-specialized-agents]]"]
 delivery:
 delivery-checked:
 ---
