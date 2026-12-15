@@ -832,7 +832,15 @@
       "reason": "no mirror page yet; writing it is a separate capture"
     },
     {
+      "file": "docs/adr/0048-ims-assistant-participation-and-call-control.md",
+      "reason": "no mirror page yet; writing it is a separate capture"
+    },
+    {
       "file": "docs/adr/0049-effective-revision-of-a-release-and-its-connections.md",
+      "reason": "no mirror page yet; writing it is a separate capture"
+    },
+    {
+      "file": "docs/adr/0051-sipgo-as-the-sip-library.md",
       "reason": "no mirror page yet; writing it is a separate capture"
     }
   ]
