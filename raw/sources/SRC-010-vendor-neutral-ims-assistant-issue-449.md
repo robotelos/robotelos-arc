@@ -4,7 +4,7 @@ type: source
 title: "Vendor-neutral IMS assistant (issue 449)"
 status: ingested
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-15
 tags: [source]
 source-type: ticket
 origin: https://github.com/robotelos/robotelos/issues/449
@@ -27,3 +27,7 @@ Review in this PR: the owner requested clearer quality goals. Separate AI-only f
 Review refinement: distinguish user-visible join/dismiss, authorization, media, durable continuation and operator service integration. Added a proposed overload/drain quality scenario; the exact capacity and production limits remain operator decisions. Strategy now maps the requirements to concrete components and proof stages. No owner approval of new numerical limits or architecture alternatives is implied.
 
 Follow-up review: the owner asked for additional standards-based implementation findings and public Java research references without a dependency on a proprietary TAS. Clarified logical call continuity versus SIP dialog replacement, operator profiles, conference conversion, call-leg/state ownership, overload protection and reference-only library evaluation. This does not select an untested conference or recovery profile.
+
+## Topology and SIP library decision (2026-12-15)
+
+The owner decided two points in conversation: an external mixer is the first topology, and sipgo is the SIP library. The owner also approved updating [[SOL-014-standards-based-ims-assistant-with-external-media]]. Recorded in [ADR 0048](https://github.com/robotelos/robotelos/blob/main/docs/adr/0048-ims-assistant-participation-and-call-control.md) and [ADR 0051](https://github.com/robotelos/robotelos/blob/main/docs/adr/0051-sipgo-as-the-sip-library.md). This replaces "signaling B2BUA vs focus control" in the list of proposed points above. The other points of ADR 0048 were accepted with the document and were not reviewed one by one. The operator profile and the recovery envelope stay open.
