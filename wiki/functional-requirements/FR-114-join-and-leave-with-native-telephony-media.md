@@ -4,7 +4,7 @@ type: functional-requirement
 title: "Join and leave with native telephony media"
 status: draft
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-16
 sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]"]
 related: []
 tags: [functional-requirement]
@@ -24,11 +24,11 @@ delivery-checked:
 
 ## Story
 
-As a [[STK-006-integrator]] I want to connect the assistant to the existing telephone media path and remove it independently, so that I can reuse the network's conferencing and media resources without operating a mandatory WebRTC service.
+As a [[STK-006-integrator]] I want to connect the assistant to the existing telephone media path and remove it independently, so that I can reuse the network's controllable media resources without requiring a standard IMS conference or WebRTC service.
 
 **PROBLEM / GOAL**
 
-The operator may already provide an MRF or conference focus. Robotelos needs an agent media endpoint, not another full conference mixer. A control-plane success response is not proof that audio works.
+The operator may provide a controllable media anchor, MRF or conference focus. Robotelos needs an agent media endpoint and an assistant-only attachment mechanism, not a mandatory IMS conference or its own full mixer. A control-plane success response is not proof that audio works.
 
 **Success metric(s).**
 
@@ -36,14 +36,17 @@ The native test demonstrates two-way human/assistant audio, assistant removal, c
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- Given an authorized activation on a supported topology, when the service adds the agent, then a negotiated bidirectional media leg is established using the external conference/media provider and native RTP or SRTP. The service reports media ready after both directions are enabled for the authorized leg under the declared profile. Lab acceptance verifies decoded audio independently at both ends.
+- Given an authorized activation on a supported topology, when the service adds the agent, then a negotiated bidirectional media leg is established using the external media participation provider and native RTP or SRTP. The service reports media ready after both directions are enabled for the authorized leg under the declared profile. Lab acceptance verifies decoded audio independently at both ends.
 - Given both humans are speaking in turn, when the assistant is active, then it receives permitted human audio and its own output is not fed back into recognition; mixed input is explicitly unattributed unless a verified source identity is available.
 - Given the agent speaks or a person interrupts it, when the voice session handles the event, then the assistant stops queued playout and the native profile reports the available playout evidence. Heard-state reporting must reflect what the transport can verify.
-- Given a supported conference conversion intentionally replaces or renegotiates human dialogs, when the migration succeeds, then the logical human call remains connected without redial, the replacement legs are correlated, and human media continuity meets [[QR-030-ai-failure-does-not-end-the-human-call]]. A failed or partial migration follows the declared compensation policy.
+- Given an optionally supported conference conversion intentionally replaces or renegotiates human dialogs, when the migration succeeds, then the logical human call remains connected without redial, the replacement legs are correlated, and human media continuity meets [[QR-030-ai-failure-does-not-end-the-human-call]]. A failed or partial migration follows the declared compensation policy.
 - Given removal, failure of only the AI leg, or a partial join, when cleanup or compensation completes, then the human call is retained on the supported topology and the AI resources are removed or reconciled.
 - Given the native profile is started without a LiveKit server or WebRTC connectivity, when the complete join/speech/leave scenario runs, then it succeeds while existing WebRTC channels remain unchanged.
 
-**Scope.** Native agent media leg, conference control, negotiated media and transport capability reporting. Excludes an in-house carrier MRF, universal codec support or handset certification.
+- Given a provider cannot attest current call membership, generation or required media attachment/lifecycle capabilities, activation is refused before allocation; the existing human call is unchanged.
+- Given lifecycle events are stale, missing or uncertain, close the AI media gate and reconcile the assistant-only resource against authoritative provider state without affecting the human legs.
+
+**Scope.** Native agent media leg, optional conference control, negotiated media and capability reporting. No mandatory LiveKit, WebRTC, standard IMS conference or named media backend. Excludes an in-house carrier MRF, universal codec support or handset certification.
 
 ## Hierarchy
 
