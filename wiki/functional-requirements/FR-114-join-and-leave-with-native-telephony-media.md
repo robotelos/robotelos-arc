@@ -22,6 +22,15 @@ delivery-checked:
 
 # Join and leave with native telephony media
 
+## Media-provider capability refinement
+
+- Given a human call anchored by a qualified provider, when the assistant is attached or removed, then only its own media resources change; original human audio and session resources remain intact, unless a separately approved topology explicitly requires controlled migration.
+- Given optional independent speaker streams or selective injection are declared, verify their attribution and audio isolation independently. No generic conference requirement.
+- Given RTP inactivity or provider diagnostics, do not treat these as authoritative call termination; use trusted network/call lifecycle evidence and reconcile uncertain participation fail-closed.
+
+Asterisk is the current reference; RTPengine is the preferred candidate pending [executable qualification #619](https://github.com/robotelos/robotelos/issues/619) and [common media contract #622](https://github.com/robotelos/robotelos/issues/622), not a mandatory dependency.
+
+
 ## Story
 
 As a [[STK-006-integrator]] I want to connect the assistant to the existing telephone media path and remove it independently, so that I can reuse the network's controllable media resources without requiring a standard IMS conference or WebRTC service.
