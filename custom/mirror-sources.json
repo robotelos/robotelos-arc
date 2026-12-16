@@ -808,6 +808,10 @@
     {
       "source": "raw/sources/SRC-013-dependency-aware-agent-delivery.md",
       "reason": "Owner direction and robotelos issue 450; GitHub discussion rather than a copy of a repository file. Proposed ADR and implementation plan remain under review in robotelos PR 452."
+    },
+    {
+      "source": "raw/sources/SRC-014-persistent-personal-assistant-experience.md",
+      "reason": "Owner direction, public product research and issue #592; not a copy of a robotelos repository file."
     }
   ],
   "known_gaps": [

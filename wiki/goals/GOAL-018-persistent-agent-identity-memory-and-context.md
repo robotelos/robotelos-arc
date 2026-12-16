@@ -4,9 +4,9 @@ type: goal
 title: "Persistent agent identity, memory and context"
 status: draft
 created: 2026-12-15
-updated: 2026-12-15
-sources: ["[[raw/sources/SRC-012-goal-readability-and-architecture-review]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]"]
-related: ["[[GOAL-002-no-accepted-work-lost-no-effect-duplicated]]","[[GOAL-010-agents-proactively-fulfill-ongoing-responsibilities]]","[[GOAL-014-autonomy-remains-under-human-and-organizational-control]]","[[FR-065-expose-execution-artifacts-and-evidence-in-a-secure-workspac]]","[[QR-003-tenant-isolation]]"]
+updated: 2026-12-16
+sources: ["[[raw/sources/SRC-012-goal-readability-and-architecture-review]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]","[[raw/sources/SRC-014-persistent-personal-assistant-experience]]"]
+related: ["[[GOAL-002-no-accepted-work-lost-no-effect-duplicated]]","[[GOAL-010-agents-proactively-fulfill-ongoing-responsibilities]]","[[GOAL-014-autonomy-remains-under-human-and-organizational-control]]","[[FR-065-expose-execution-artifacts-and-evidence-in-a-secure-workspac]]","[[QR-003-tenant-isolation]]","[[FR-127-discover-and-resume-the-primary-assistant-conversation]]","[[FR-132-inspect-and-control-persistent-assistant-memory]]","[[GOAL-021-continuous-and-proactive-personal-assistant-experience]]"]
 tags: [goal]
 stereotype: objective
 beneficiary: ["[[STK-002-customer-or-represented-party]]","[[STK-003-agent-builder]]","[[STK-004-tenant-administrator]]"]

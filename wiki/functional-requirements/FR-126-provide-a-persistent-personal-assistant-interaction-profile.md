@@ -1,0 +1,39 @@
+---
+id: FR-126
+type: functional-requirement
+title: "Provide a persistent personal assistant interaction profile"
+status: draft
+created: 2026-12-16
+updated: 2026-12-16
+sources: ["[[raw/sources/SRC-014-persistent-personal-assistant-experience]]"]
+related: ["[[FR-099-reliable-goal-outcomes]]","[[FR-107-run-trusted-agent-work-in-shared-pools-without-per-user-workloads]]"]
+tags: [functional-requirement, issue-592]
+stereotype: agile
+level: feature
+parent: ["[[FR-002-converse-with-agents-from-any-client]]"]
+building-blocks: []
+priority: Must
+lane: platform
+order:
+goal: ["[[GOAL-021-continuous-and-proactive-personal-assistant-experience]]","[[GOAL-018-persistent-agent-identity-memory-and-context]]","[[GOAL-010-agents-proactively-fulfill-ongoing-responsibilities]]","[[GOAL-012-seamless-native-multimodal-agent-experiences]]"]
+delivery:
+delivery-checked:
+---
+
+# Provide a persistent personal assistant interaction profile
+
+## Story
+
+As a [[STK-002-customer-or-represented-party]] I want **one persistent assistant that remembers relevant context, continues delegated work and proactively contacts me when useful**, so that **I do not need to organize my life into separate chat sessions**.
+
+Tracker: [robotelos#592](https://github.com/robotelos/robotelos/issues/592).
+
+**Scope.** Opt-in personal interaction profile; session, collaborative and task profiles remain supported. Logical assistant identity is not a process, VM or deployment. Existing engine and authorization are reused. Success is measured by [[GOAL-021-continuous-and-proactive-personal-assistant-experience]].
+
+## Hierarchy
+
+- **Parent:** [[FR-002-converse-with-agents-from-any-client]].
+- **Children:** [[FR-127-discover-and-resume-the-primary-assistant-conversation]], [[FR-128-manage-independent-activities-while-conversing]], [[FR-129-receive-durable-agent-initiated-messages]], [[FR-130-receive-and-manage-authorized-offline-notifications]], [[FR-131-manage-ongoing-responsibilities-and-scheduled-work]], [[FR-132-inspect-and-control-persistent-assistant-memory]], [[FR-133-control-assistant-autonomy-and-lifecycle]], [[FR-134-upgrade-an-assistant-without-losing-identity-or-work]], [[FR-135-continue-personal-work-across-modalities-and-channels]], [[FR-136-use-a-reference-personal-assistant-through-public-interfaces]].
+
+> [!note] Open points
+> Target only. Resolve identity and release pinning with #593 and #450, and proactive activation with the existing #294 decision gate before implementing affected slices.
