@@ -4,7 +4,7 @@ type: solution-strategy
 title: "Standards-based IMS assistant with external media"
 status: draft
 created: 2026-12-12
-updated: 2026-12-15
+updated: 2026-12-16
 sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]"]
 related: []
 tags: [solution-strategy]
@@ -20,14 +20,20 @@ superseded-by:
 
 **In short.** Add an optional Go AI IMS Application Server and a native RTP media adapter to the existing [[BB-009-voice-gateway]], retaining the [[BB-002-data-plane]] as authority for agent work. The operator's IMS and external media resources remain responsible for telecommunications and mixing. Two points are the owner's decisions in robotelos: an external mixer is the first topology ([ADR 0048](https://github.com/robotelos/robotelos/blob/main/docs/adr/0048-ims-assistant-participation-and-call-control.md)), and sipgo is the SIP library ([ADR 0051](https://github.com/robotelos/robotelos/blob/main/docs/adr/0051-sipgo-as-the-sip-library.md)). The other points of ADR 0048, including who runs the mixer, who owns participation and the call identity, were accepted with that document and were not reviewed one by one. No production path uses any of this yet. The rest of this page is a proposed target.
 
+## Approved scope update — 2026-12-16
+
+Retain the external pre-anchored reference topology, stateless ISC proxy and SIPGo. Treat a conference focus as one possible external media participation provider, not an IMS CONF requirement. The provider contract exposes trusted call/generation and membership correlation, capability discovery, assistant-only resource attachment/removal, media gating, authoritative lifecycle and reconciliation. Asterisk is the first reference lab, not a deployment mandate; RTPengine/operator media adapters require feasibility evidence. No mandatory B2BUA, LiveKit, WebRTC or named media vendor. An ISC connection does not grant arbitrary mid-call media access. If the required media anchor or authority is unavailable, reopen the topology decision, not an automatic B2BUA migration. The separate controller fails closed for AI while human calls continue; shared media-anchor failures are distinct.
+
+Use the existing Robotelos Test SDK with a derived, versioned SIP/ISC and media/AI compatibility catalog based on verified 3GPP, ETSI and IETF requirements. Independent SIPp/raw-wire checks, native RTP markers and qualified real-core integration are separate evidence layers. All mandatory applicable cases must pass; restricted lab evidence cannot prove full or carrier conformance. See [[QR-033-the-same-ai-as-interoperates-with-two-ims-cores]] and [Robotelos compatibility design PR #624](https://github.com/robotelos/robotelos/pull/624). No mandatory TTCN-3 runtime or formal ETSI certification claim. Work tracked in [#618–#623](https://github.com/robotelos/robotelos/issues/449).
+
 ## Responsibility and integration boundary
 
 | Part | Responsibility |
 |---|---|
 | Operator IMS / S-CSCF and existing MMTel services | Subscriber registration, network trust, iFC service ordering and ordinary call routing. The operator owns the telephony service. |
-| Robotelos AI IMS Application Server (proposed) | Deterministic SIP/ISC service invocation, call/dialog correlation and conference control; no model on the signaling path. |
-| Participation controller (accepted target, not built) | Owns the assistant's participation. It admits the assistant only with a grant from the data plane, call membership attested by the trusted network integration, and current consent of both people. Whether it runs inside the Application Server process or next to it is open ([#532](https://github.com/robotelos/robotelos/issues/532), [#542](https://github.com/robotelos/robotelos/issues/542)). |
-| External conference focus / MRF | Conference control, media allocation, mixing, transcoding and participant media paths. Control and processing may be separate functions. |
+| Robotelos AI IMS Application Server (proposed) | Deterministic stateless SIP/ISC proxy, service-chain return; no model, database or media control on the signaling path. Does not Record-Route or own human dialogs in the initial topology. |
+| Participation controller (accepted target, not built) | Owns the assistant's participation. It admits the assistant only with a grant from the data plane, call membership attested by the trusted network integration, and current consent of both people. Runs separately from the Application Server process; exact placement is open ([#532](https://github.com/robotelos/robotelos/issues/532), [#542](https://github.com/robotelos/robotelos/issues/542)). |
+| External media participation provider / optional conference focus or MRF | Media allocation, mixing, transcoding and participant media paths; authoritative call identity, membership and lifecycle from trusted network/media integration. Control and processing may be separate functions. |
 | [[BB-009-voice-gateway]] | Bidirectional agent audio, existing speech/turn/interrupt/heard-state pipeline, native RTP adapter alongside the LiveKit adapter. |
 | [[BB-002-data-plane]] | Authenticated conversation, principal/agent access, authoritative goals, capabilities, approvals, effect ledger and durable work. |
 
@@ -49,7 +55,7 @@ Define a versioned operator integration profile (AS URI and trust/transport, sub
 
 ### 2. Participation and media — [[FR-112-invite-a-personal-agent-into-an-ongoing-call]], [[FR-114-join-and-leave-with-native-telephony-media]], [[CON-008-native-telephony-does-not-require-webrtc]]
 
-On authorized activation, resolve the established call, allocate or reuse conference resources, negotiate the AI leg, verify the required announcement, attach the assistant and enable AI audio under the approved participation and audience policy. Declare active after authorization, conference attachment and local media readiness. Use independently decoded markers as lab evidence of end-to-end media in both directions. Dismissal, revocation or hang-up stops AI audio and detaches the AI leg; compensate partial joins and preserve or restore the human topology where supported.
+On authorized activation, resolve the established call, reserve or reuse assistant-only media resources, negotiate the AI leg, verify the required announcement, attach the assistant and enable AI audio under the approved participation and audience policy. Declare active after authorization, media attachment and local media readiness. Use independently decoded markers as lab evidence of end-to-end media in both directions. Dismissal, revocation or hang-up stops AI audio and detaches the AI leg; compensate partial joins and preserve or restore the human topology where supported.
 
 Robotelos gives each human call its own stable ID. SIP Call-IDs, tags and dialog IDs stay inside the SIP adapter. Model the logical telephony session independently of SIP transactions and dialogs. A Call Leg Manager (a logical Go module, not a mandatory extra service) owns leg identities, dialog correlation, forked/early/confirmed branches, linked requests, offer/answer coordination and termination. The telephony session controller consumes typed events (established, hold/resume, participant change, termination) independently from the assistant's requested/authorized/joining/active/leaving/ended/failed lifecycle. The table "State names" in [ADR 0048](https://github.com/robotelos/robotelos/blob/main/docs/adr/0048-ims-assistant-participation-and-call-control.md) connects these names to the names in the code. A hold or transfer is not automatically an agent goal transition; re-evaluate membership/consent and suspend AI media if authority becomes uncertain. Use per-session serialization or equivalent concurrency control, not an LLM or general workflow engine for SIP.
 
