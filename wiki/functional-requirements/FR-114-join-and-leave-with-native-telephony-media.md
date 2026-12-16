@@ -30,7 +30,6 @@ delivery-checked:
 
 Asterisk is the current reference; RTPengine is the preferred candidate pending [executable qualification #619](https://github.com/robotelos/robotelos/issues/619) and [common media contract #622](https://github.com/robotelos/robotelos/issues/622), not a mandatory dependency.
 
-
 ## Story
 
 As a [[STK-006-integrator]] I want to connect the assistant to the existing telephone media path and remove it independently, so that I can reuse the network's controllable media resources without requiring a standard IMS conference or WebRTC service.
@@ -52,7 +51,7 @@ The native test demonstrates two-way human/assistant audio, assistant removal, c
 - Given removal, failure of only the AI leg, or a partial join, when cleanup or compensation completes, then the human call is retained on the supported topology and the AI resources are removed or reconciled.
 - Given the native profile is started without a LiveKit server or WebRTC connectivity, when the complete join/speech/leave scenario runs, then it succeeds while existing WebRTC channels remain unchanged.
 
-- Given a provider cannot attest current call membership, generation or required media attachment/lifecycle capabilities, activation is refused before allocation; the existing human call is unchanged.
+- Given neither the provider nor a trusted network/call controller attests current call membership, generation and lifecycle, or the provider lacks the required media attachment capabilities, activation is refused before allocation; the existing human call is unchanged.
 - Given lifecycle events are stale, missing or uncertain, close the AI media gate and reconcile the assistant-only resource against authoritative provider state without affecting the human legs.
 
 **Scope.** Native agent media leg, optional conference control, negotiated media and capability reporting. No mandatory LiveKit, WebRTC, standard IMS conference or named media backend. Excludes an in-house carrier MRF, universal codec support or handset certification.
