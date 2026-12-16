@@ -61,6 +61,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[undefined]] Persistent agent identity, memory and context
 - [[undefined]] Accountable collaboration between specialized agents
 - [[undefined]] Operational transparency and safe intervention
+- [[GOAL-021-continuous-and-proactive-personal-assistant-experience]] Continuous and proactive personal assistant experience
 
 ## Stakeholders
 
@@ -218,6 +219,17 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[FR-123-revoke-credentials-without-a-rollout]] Stop use of a compromised credential immediately where revocation is applied
 - [[FR-124-retire-dependencies-with-reference-awareness]] Prevent deletion of dependency versions still needed by agents
 - [[FR-125-inspect-and-control-dependency-updates]] Understand dependency updates and control how they are released
+- [[FR-126-provide-a-persistent-personal-assistant-interaction-profile]] Provide a persistent personal assistant interaction profile
+- [[FR-127-discover-and-resume-the-primary-assistant-conversation]] Discover the same assistant and resume its primary conversation
+- [[FR-128-manage-independent-activities-while-conversing]] Manage independent activities while continuing the conversation
+- [[FR-129-receive-durable-agent-initiated-messages]] Receive durable agent-initiated messages
+- [[FR-130-receive-and-manage-authorized-offline-notifications]] Receive and manage authorized offline notifications
+- [[FR-131-manage-ongoing-responsibilities-and-scheduled-work]] Manage ongoing responsibilities and scheduled work
+- [[FR-132-inspect-and-control-persistent-assistant-memory]] Inspect and control persistent assistant memory
+- [[FR-133-control-assistant-autonomy-and-lifecycle]] Control assistant autonomy and lifecycle
+- [[FR-134-upgrade-an-assistant-without-losing-identity-or-work]] Upgrade an assistant without losing its identity or work
+- [[FR-135-continue-personal-work-across-modalities-and-channels]] Continue personal work across modalities and channels
+- [[FR-136-use-a-reference-personal-assistant-through-public-interfaces]] Use a reference personal assistant through public interfaces
 
 ## Quality requirements
 
@@ -261,6 +273,11 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[QR-038-dependency-provenance-is-auditable-without-secret-values]] Transparent deployment decisions and history
 - [[QR-039-scalable-dependency-updates]] Scalable dependency updates
 - [[QR-040-confidential-deployment-metadata]] Confidential deployment metadata
+- [[QR-041-responsive-conversations-during-background-work]] Responsive conversations during concurrent background work
+- [[QR-042-reliable-offline-updates-and-activity-attribution]] Reliable offline updates and correct activity attribution
+- [[QR-043-long-lived-assistants-remain-efficient-and-portable]] Long-lived assistants remain efficient and portable
+- [[QR-044-personal-context-and-notifications-respect-user-control]] Personal context and notifications respect user control
+- [[QR-045-assistant-upgrades-preserve-accepted-work]] Assistant upgrades preserve accepted work
 
 ## Constraints
 
@@ -304,6 +321,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SOL-013-workload-specific-isolation-and-trusted-capability-enforcement]] Workload-specific isolation and trusted capability enforcement
 - [[SOL-014-standards-based-ims-assistant-with-external-media]] Standards-based IMS assistant with external media
 - [[SOL-015-dependency-aware-agent-progressive-delivery]] Dependency-aware agent progressive delivery
+- [[SOL-016-persistent-agent-centric-interaction-and-proactive-communication]] Persistent agent-centric interaction and proactive communication
 
 ## Building blocks
 
@@ -430,3 +448,4 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-011-purposeful-autonomy-platform-vision]] Robotelos purposeful autonomy platform vision (owner direction)
 - [[SRC-012-goal-readability-and-architecture-review]] Goal readability and architecture review
 - [[SRC-013-dependency-aware-agent-delivery]] Dependency-aware agent delivery (owner direction and issue 450)
+- [[SRC-014-persistent-personal-assistant-experience]] Persistent personal assistant experience research and owner direction

@@ -4,9 +4,9 @@ type: goal
 title: "Proactive fulfillment of ongoing responsibilities"
 status: draft
 created: 2026-12-15
-updated: 2026-12-15
-sources: ["[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]","[[raw/sources/SRC-012-goal-readability-and-architecture-review]]"]
-related: ["[[FR-103-decide-how-goals-react-to-the-world-without-a-message]]","[[FR-105-offer-a-rebooking-through-a-standing-concern-without-write-a]]","[[FR-106-book-on-a-schedule-through-a-standing-concern]]","[[QR-021-bounded-unattended-work]]"]
+updated: 2026-12-16
+sources: ["[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]","[[raw/sources/SRC-012-goal-readability-and-architecture-review]]","[[raw/sources/SRC-014-persistent-personal-assistant-experience]]"]
+related: ["[[FR-103-decide-how-goals-react-to-the-world-without-a-message]]","[[FR-105-offer-a-rebooking-through-a-standing-concern-without-write-a]]","[[FR-106-book-on-a-schedule-through-a-standing-concern]]","[[QR-021-bounded-unattended-work]]","[[FR-131-manage-ongoing-responsibilities-and-scheduled-work]]","[[GOAL-021-continuous-and-proactive-personal-assistant-experience]]"]
 tags: [goal]
 stereotype: objective
 beneficiary: ["[[STK-002-customer-or-represented-party]]","[[STK-004-tenant-administrator]]"]

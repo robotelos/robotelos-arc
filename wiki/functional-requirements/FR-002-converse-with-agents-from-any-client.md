@@ -4,9 +4,9 @@ type: functional-requirement
 title: Converse with agents from any client
 status: draft
 created: 2026-12-08
-updated: 2026-12-15
-sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]", "[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]"]
-related: []
+updated: 2026-12-16
+sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]","[[raw/sources/SRC-003-robotelos-open-github-issues-2026-12-08]]","[[raw/sources/SRC-014-persistent-personal-assistant-experience]]"]
+related: ["[[FR-126-provide-a-persistent-personal-assistant-interaction-profile]]"]
 tags: [functional-requirement]
 stereotype: agile
 level: epic
@@ -41,7 +41,7 @@ See [[GOAL-003-continue-any-conversation-on-any-client]]: the two-client attach 
 ## Hierarchy
 
 - **Parent:** none (top level).
-- **Children:** [[FR-014-attach-a-client-to-a-running-conversation-with-snapshot-and]], [[FR-015-send-idempotent-version-checked-commands-from-several-client]], [[FR-016-see-progress-and-approvals-without-private-model-data]], [[FR-053-a-turn-s-span-carries-the-load-run-id-so-the-run-link-finds]], [[FR-058-harden-robocop-realtime-delivery-recovery-and-backpressure-c]], [[FR-073-a-voice-client-can-record-how-much-of-an-agent-message-was-h]], [[FR-074-a-message-shows-whether-it-was-interrupted]], [[FR-076-a-spoken-answer-does-not-bind-to-a-choice-the-person-did-not]], [[FR-077-an-unheard-choice-is-asked-again-and-the-old-question-is-sup]], [[FR-078-the-model-is-told-which-replies-were-cut-off]], [[FR-080-conversation-messages-say-whether-they-were-interrupted]].
+- **Children:** [[FR-014-attach-a-client-to-a-running-conversation-with-snapshot-and]], [[FR-015-send-idempotent-version-checked-commands-from-several-client]], [[FR-016-see-progress-and-approvals-without-private-model-data]], [[FR-053-a-turn-s-span-carries-the-load-run-id-so-the-run-link-finds]], [[FR-058-harden-robocop-realtime-delivery-recovery-and-backpressure-c]], [[FR-073-a-voice-client-can-record-how-much-of-an-agent-message-was-h]], [[FR-074-a-message-shows-whether-it-was-interrupted]], [[FR-076-a-spoken-answer-does-not-bind-to-a-choice-the-person-did-not]], [[FR-077-an-unheard-choice-is-asked-again-and-the-old-question-is-sup]], [[FR-078-the-model-is-told-which-replies-were-cut-off]], [[FR-080-conversation-messages-say-whether-they-were-interrupted]], [[FR-126-provide-a-persistent-personal-assistant-interaction-profile]].
 
 > [!note] Open points
 > No success metric in the sources.
