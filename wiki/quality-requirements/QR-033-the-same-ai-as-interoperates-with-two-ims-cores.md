@@ -45,6 +45,10 @@ The same applicable media participation contract tests must be reusable against 
 
 This derived compatibility kit is not formal ETSI certification. See [Robotelos #620](https://github.com/robotelos/robotelos/issues/620), [#621](https://github.com/robotelos/robotelos/issues/621), [#622](https://github.com/robotelos/robotelos/issues/622), [#623](https://github.com/robotelos/robotelos/issues/623) and [design PR #624](https://github.com/robotelos/robotelos/pull/624).
 
+## Distributed participation evidence
+
+Run the same applicable controller ownership, restart, permission expiry, stale-event and ambiguous-effect cases from QR-030 and QR-032 against each declared media-provider profile. Record actual event source, provider fencing or safe resource-isolation mechanism, observed audio and durable receipts. Standalone AS protocol compatibility, real IMS interoperability, media-provider compatibility and distributed-controller recovery are separate verdicts. A successful single-process test cannot establish replica safety.
+
 **Applies to.** [[FR-112-invite-a-personal-agent-into-an-ongoing-call]], [[FR-114-join-and-leave-with-native-telephony-media]], [[CON-007-native-ims-does-not-require-a-vendor-ai-platform]], [[CON-008-native-telephony-does-not-require-webrtc]].
 
 This is a proposed measurable minimum portability gate, not a claim that either lab is already passing.

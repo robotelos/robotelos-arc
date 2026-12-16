@@ -4,7 +4,7 @@ type: quality-requirement
 title: "AI failure does not end the human call"
 status: draft
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-16
 sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]"]
 related: []
 tags: [quality-requirement]
@@ -32,6 +32,14 @@ testable: true
 - **Stimulus.** Kill the in-path AS, lose a shared conference resource or interrupt the network during re-INVITE. Include a lost reply after provider allocation and a partial two-leg media change if the selected profile can produce one.
 - **Response.** Preserve/restore the original call when the chosen topology supports it; otherwise record the actual loss of service, reconcile uncertain resources without blind retries, and release resources when reachable.
 - **Measure.** Report logical call survival, dialog replacements/correlation, audio outage duration, recovery time and leaks separately for every fault and topology. No blanket fail-open claim for unsupported recovery. The selected topology must state the supported failure envelope and operator acceptance criteria before production.
+
+## Scenario C — controller crash and uncertain resource effects
+
+- **Source.** Participation worker, replacement worker, durable store or media-control connection.
+- **Stimulus.** Kill the owner before allocation, after provider success but before recording the response, or during removal; delay a create reply across takeover; partition an old controller while a replacement claims ownership.
+- **Environment.** Two controller replicas, durable store, qualified media provider and healthy human call; independent audio and resource-inventory probes. Repeat with a DB outage and restore.
+- **Response.** Stop AI media on authority loss, recover the recorded reservation and unknown effect, prevent overlapping participation, reconcile assistant-only resources and report pending until removal is confirmed. Fresh authorized reattachment may follow safe settlement; seamless speech migration is not required.
+- **Measure.** Zero unintended human-call releases, zero duplicate live assistant resources, zero unauthorized frames admitted after local gate closure, zero terminal cleanup claims without confirmed absence. Report fault-to-detection, gate closure, provider cleanup and reattachment time separately; use existing proposed budgets for reachable resources, not for unreachable infrastructure. Record unresolved cleanup explicitly and retry within the declared policy.
 
 **Applies to.** [[FR-112-invite-a-personal-agent-into-an-ongoing-call]], [[FR-114-join-and-leave-with-native-telephony-media]].
 

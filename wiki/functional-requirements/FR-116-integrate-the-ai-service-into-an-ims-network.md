@@ -4,7 +4,7 @@ type: functional-requirement
 title: "Integrate the AI service into an IMS network"
 status: draft
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-16
 sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]"]
 related: []
 tags: [functional-requirement]
@@ -44,6 +44,9 @@ Mandatory originating and terminating service-invocation, service-chain return a
 - Given operator rollback or disablement, when new calls arrive, then apply the configured bypass policy. Route established dialogs to their existing signaling owner until they end or a tested handover completes.
 
 - Given a supported hold, resume, transfer or participant change, when the operator delivers the corresponding signaling event, then preserve the existing telephone service and re-evaluate the assistant's participation permissions before further AI media; unsupported interactions follow the declared profile and do not silently grant access.
+
+- Given ordinary telephone setup with AI inactive, when the AI participation service, its durable store or model providers are unavailable, then no AI-side dependency is needed to forward the call on the declared profile. The configured S-CSCF default handling governs AS failure.
+- Given the AS does not own established dialogs in the initial profile, when activation or recovery needs live call context, then the configured trusted network/call owner supplies current identity, generation, membership and lifecycle evidence independently of the AS. If absent or uncertain, refuse or close AI media without changing ordinary telephony.
 
 **Scope.** Additional IMS service and configuration, not a full MMTel TAS; network-specific emergency, supplementary service and failover validation remain prerequisites for production.
 
