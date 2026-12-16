@@ -15,6 +15,11 @@ testable: true
 
 # The same AI AS interoperates with two IMS cores
 
+## Separate media-provider portability
+
+The same applicable media participation contract tests must be reusable against independently implemented providers. Asterisk is the baseline; RTPengine is a candidate subject to #619 qualification and #622 contract evidence. Record provider version/digest, capability profile, signalling/anchor owner and authoritative event source. Independently decode human and AI audio, verify consent, assistant-only removal and AI-only failure isolation. Optional selective injection and attributable streams require separate evidence. Two IMS cores using the same media backend establish no media-provider portability claim; a second provider is not a prerequisite to the existing two-core gate.
+
+
 **Why this matters.** Vendor independence means a network operator can deploy Robotelos without buying a specific TAS/AI platform or replacing its existing IMS core and MRF. It does not mean all optional features of every IMS implementation are supported.
 
 **Q42 dimensions.** Flexible, suitable.
