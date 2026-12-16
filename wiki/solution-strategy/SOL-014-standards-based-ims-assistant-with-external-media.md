@@ -16,6 +16,11 @@ superseded-by:
 
 # Standards-based IMS assistant with external media
 
+## RTPengine qualification refinement — 2026-12-16
+
+Separate the logical responsibilities of human media anchoring/ownership, assistant-only participation and authoritative call identity/membership/lifecycle. Asterisk remains the current reference fixture; RTPengine is the preferred candidate for future reference media anchoring/participation only after executable qualification ([#619](https://github.com/robotelos/robotelos/issues/619)) and a maintained adapter passes the common contract ([#622](https://github.com/robotelos/robotelos/issues/622)). A trusted network/call controller can supply lifecycle independently of the media backend. RTP inactivity is not authoritative termination. The participation controller must never delete the original human media session. Optional selective injection and independent attributable streams have separate capabilities and tests. No mandatory RTPengine, B2BUA, IMS CONF, WebRTC or LiveKit. If qualification fails, retain Asterisk and record gaps; operator deployment still requires its own media-access and trust evidence.
+
+
 > follows [[arc42]] (section 4)
 
 **In short.** Add an optional Go AI IMS Application Server and a native RTP media adapter to the existing [[BB-009-voice-gateway]], retaining the [[BB-002-data-plane]] as authority for agent work. The operator's IMS and external media resources remain responsible for telecommunications and mixing. Two points are the owner's decisions in robotelos: an external mixer is the first topology ([ADR 0048](https://github.com/robotelos/robotelos/blob/main/docs/adr/0048-ims-assistant-participation-and-call-control.md)), and sipgo is the SIP library ([ADR 0051](https://github.com/robotelos/robotelos/blob/main/docs/adr/0051-sipgo-as-the-sip-library.md)). The other points of ADR 0048, including who runs the mixer, who owns participation and the call identity, were accepted with that document and were not reviewed one by one. No production path uses any of this yet. The rest of this page is a proposed target.
