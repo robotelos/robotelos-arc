@@ -812,6 +812,10 @@
     {
       "source": "raw/sources/SRC-014-persistent-personal-assistant-experience.md",
       "reason": "Owner direction, public product research and issue #592; not a copy of a robotelos repository file."
+    },
+    {
+      "source": "raw/sources/SRC-015-principal-aware-shared-agent-definitions.md",
+      "reason": "Owner direction and GitHub issue #640; source inspection pinned in provenance record, not a copied repository file."
     }
   ],
   "known_gaps": [

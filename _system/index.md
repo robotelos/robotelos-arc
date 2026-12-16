@@ -62,6 +62,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[undefined]] Accountable collaboration between specialized agents
 - [[undefined]] Operational transparency and safe intervention
 - [[GOAL-021-continuous-and-proactive-personal-assistant-experience]] Continuous and proactive personal assistant experience
+- [[GOAL-022-personalize-shared-agent-definitions-at-scale]] Personalize shared agent definitions at scale
 
 ## Stakeholders
 
@@ -230,6 +231,11 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[FR-134-upgrade-an-assistant-without-losing-identity-or-work]] Upgrade an assistant without losing its identity or work
 - [[FR-135-continue-personal-work-across-modalities-and-channels]] Continue personal work across modalities and channels
 - [[FR-136-use-a-reference-personal-assistant-through-public-interfaces]] Use a reference personal assistant through public interfaces
+- [[FR-137-serve-personalized-instances-from-shared-agent-definitions]] Serve personalized instances from shared agent definitions
+- [[FR-138-resolve-typed-personalization-and-conditional-capabilities]] Resolve typed personalization and conditional capabilities
+- [[FR-139-preserve-represented-principal-through-execution]] Preserve represented principal through execution
+- [[FR-140-resolve-principal-bound-resources-with-current-authority]] Resolve principal-bound resources with current authority
+- [[FR-141-manage-personal-assistant-preferences]] Manage personal assistant preferences
 
 ## Quality requirements
 
@@ -278,6 +284,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[QR-043-long-lived-assistants-remain-efficient-and-portable]] Long-lived assistants remain efficient and portable
 - [[QR-044-personal-context-and-notifications-respect-user-control]] Personal context and notifications respect user control
 - [[QR-045-assistant-upgrades-preserve-accepted-work]] Assistant upgrades preserve accepted work
+- [[QR-046-personalization-is-isolated-and-reproducible]] Personalization is isolated and reproducible
+- [[QR-047-personalization-does-not-multiply-deployments]] Personalization does not multiply deployments
 
 ## Constraints
 
@@ -322,6 +330,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SOL-014-standards-based-ims-assistant-with-external-media]] Standards-based IMS assistant with external media
 - [[SOL-015-dependency-aware-agent-progressive-delivery]] Dependency-aware agent progressive delivery
 - [[SOL-016-persistent-agent-centric-interaction-and-proactive-communication]] Persistent agent-centric interaction and proactive communication
+- [[SOL-017-principal-aware-agent-instance-resolution]] Principal-aware agent instance resolution
 
 ## Building blocks
 
@@ -449,3 +458,4 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-012-goal-readability-and-architecture-review]] Goal readability and architecture review
 - [[SRC-013-dependency-aware-agent-delivery]] Dependency-aware agent delivery (owner direction and issue 450)
 - [[SRC-014-persistent-personal-assistant-experience]] Persistent personal assistant experience research and owner direction
+- [[SRC-015-principal-aware-shared-agent-definitions]] Principal-aware shared agent definitions and owner direction
