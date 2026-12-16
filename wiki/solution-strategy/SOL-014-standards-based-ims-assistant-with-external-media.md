@@ -5,7 +5,7 @@ title: "Standards-based IMS assistant with external media"
 status: draft
 created: 2026-12-12
 updated: 2026-12-16
-sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]"]
+sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]","[[raw/sources/SRC-015-principal-aware-shared-agent-definitions]]"]
 related: []
 tags: [solution-strategy]
 drivers: ["[[FR-112-invite-a-personal-agent-into-an-ongoing-call]]","[[FR-113-authorize-and-bind-a-personal-agent]]","[[FR-114-join-and-leave-with-native-telephony-media]]","[[FR-115-continue-authorized-work-after-the-call]]","[[QR-030-ai-failure-does-not-end-the-human-call]]","[[QR-031-ims-integration-adds-bounded-latency]]","[[QR-032-call-audio-and-private-agent-data-remain-authorized]]","[[QR-033-the-same-ai-as-interoperates-with-two-ims-cores]]","[[CON-007-native-ims-does-not-require-a-vendor-ai-platform]]","[[CON-008-native-telephony-does-not-require-webrtc]]","[[QR-001-accepted-work-survives-restarts-and-lost-clients]]","[[QR-004-the-model-cannot-grant-authority]]","[[CON-005-adapters-never-redefine-domain-state]]","[[FR-116-integrate-the-ai-service-into-an-ims-network]]","[[QR-034-telephony-remains-available-under-ai-overload-and-drain]]"]
@@ -133,3 +133,7 @@ Keep wake-word, IMS Data Channel/DCSF, multi-assistant conferences and full carr
 > It is not proven that an operator has such a provider and lets Robotelos use it. In the lab, the calls go through the mixer from the start. The operator profile and its evidence stay open in [ADR 0048](https://github.com/robotelos/robotelos/blob/main/docs/adr/0048-ims-assistant-participation-and-call-control.md). Advance a signaling B2BUA only after a separate decision, with evidence for service-chain return, rollback and dialog ownership. A native SIP lab can ship as lab evidence while the ISC or second-core gate remains open.
 
 Implementation: [epic #449](https://github.com/robotelos/robotelos/issues/449), [provider-independence review](https://github.com/robotelos/robotelos/blob/e4ed1358fe6da347cbb4b1e37f76d33fd60448da/docs/architecture/ims-provider-independence-review.md).
+
+## Shared personal concierge integration
+
+Use [[SOL-017-principal-aware-agent-instance-resolution]] for verified subscriber-to-principal mapping, shared definition selection, stable instance resolution and scoped participation grant. The controller admits the already resolved logical assistant; the stateless ISC AS has no preference or identity database dependency. [#647](https://github.com/robotelos/robotelos/issues/647) qualifies the channel integration. No caller-ID-only or mixed-speech authentication.

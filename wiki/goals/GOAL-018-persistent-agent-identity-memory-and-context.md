@@ -5,7 +5,7 @@ title: "Persistent agent identity, memory and context"
 status: draft
 created: 2026-12-15
 updated: 2026-12-16
-sources: ["[[raw/sources/SRC-012-goal-readability-and-architecture-review]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]","[[raw/sources/SRC-014-persistent-personal-assistant-experience]]"]
+sources: ["[[raw/sources/SRC-012-goal-readability-and-architecture-review]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]","[[raw/sources/SRC-014-persistent-personal-assistant-experience]]","[[raw/sources/SRC-015-principal-aware-shared-agent-definitions]]"]
 related: ["[[GOAL-002-no-accepted-work-lost-no-effect-duplicated]]","[[GOAL-010-agents-proactively-fulfill-ongoing-responsibilities]]","[[GOAL-014-autonomy-remains-under-human-and-organizational-control]]","[[FR-065-expose-execution-artifacts-and-evidence-in-a-secure-workspac]]","[[QR-003-tenant-isolation]]","[[FR-127-discover-and-resume-the-primary-assistant-conversation]]","[[FR-132-inspect-and-control-persistent-assistant-memory]]","[[GOAL-021-continuous-and-proactive-personal-assistant-experience]]"]
 tags: [goal]
 stereotype: objective
@@ -29,6 +29,8 @@ horizon:
 **Example.** A user tells an assistant about a dietary preference. In a later conversation on another device, the assistant uses it when relevant. A correction supersedes the earlier preference and another customer cannot retrieve it.
 
 **Parent.** [[GOAL-001-durable-recoverable-agents-that-people-talk-to]].
+
+**Shared-definition extension.** A stable personal identity belongs to the represented principal, not to an individually authored definition. See [[GOAL-022-personalize-shared-agent-definitions-at-scale]].
 
 ## Impact
 

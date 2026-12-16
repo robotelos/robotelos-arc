@@ -5,7 +5,7 @@ title: "Personal context and notifications respect user control"
 status: draft
 created: 2026-12-16
 updated: 2026-12-16
-sources: ["[[raw/sources/SRC-014-persistent-personal-assistant-experience]]"]
+sources: ["[[raw/sources/SRC-014-persistent-personal-assistant-experience]]","[[raw/sources/SRC-015-principal-aware-shared-agent-definitions]]"]
 related: ["[[QR-003-tenant-isolation]]","[[QR-021-bounded-unattended-work]]","[[QR-027-revoked-or-stale-authority-cannot-authorize-new-effects]]"]
 tags: [quality-requirement]
 dimensions: ["secure","safe"]
@@ -32,3 +32,5 @@ testable: false
 **Tensions.** Reliability and personalization must respect authorization, resource limits and retention.
 
 > [!note] Draft quality scenario; proposed criteria are not measured results or approved SLOs. Reference fixtures and performance budgets require review.
+
+The concurrent principal personalization and resource-resolution scenario is specified in [[QR-046-personalization-is-isolated-and-reproducible]].
