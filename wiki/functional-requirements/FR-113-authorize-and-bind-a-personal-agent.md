@@ -4,7 +4,7 @@ type: functional-requirement
 title: "Authorize and bind a personal agent"
 status: draft
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-16
 sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]"]
 related: []
 tags: [functional-requirement]
@@ -41,6 +41,9 @@ Zero unauthorized activations or disclosures in the defined negative cases; at m
 - Given a valid activation is retried or duplicated concurrently, when requests are reconciled, then return the same logical participation for the same authenticated request. Reject reuse with different request data and keep at most one assistant participation per call. A new invite after dismissal uses a new activation ID.
 - Given participation is revoked during an active call, when the service receives the authoritative revocation, then stop admission of new audio, stop assistant output and detach the assistant.
 - Given mixed or unattributed speech, when it reaches the voice session, then the service preserves its untrusted origin. Only explicitly allowed shared-speech operations are available on that path. An owner action requires separate authenticated authorization that identifies the intended action. Shared output requires a separate audience decision.
+
+- Given the same call generation is handled by multiple service replicas, when concurrent invitations or retries arrive, then at most one assistant has permission to participate and a duplicate authenticated request refers to the same receipt even after restart. A conflicting request is refused; unresolved prior attachment stays pending rather than admitting a second assistant.
+- Given a former controller, expired permission or stale membership/consent event, when it attempts to renew or reopen participation, then it cannot authorize new audio or change the current participation. If current call membership or authorization cannot be verified, refuse new media until fresh authority is established.
 
 **Scope.** Subscriber-to-principal binding and permission enforcement; no implicit grant from call membership, caller ID, speech attribution or consent to participate. Retention/recording permission is separate.
 

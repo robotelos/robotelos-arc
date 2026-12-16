@@ -54,6 +54,9 @@ The native test demonstrates two-way human/assistant audio, assistant removal, c
 - Given neither the provider nor a trusted network/call controller attests current call membership, generation and lifecycle, or the provider lacks the required media attachment capabilities, activation is refused before allocation; the existing human call is unchanged.
 - Given lifecycle events are stale, missing or uncertain, close the AI media gate and reconcile the assistant-only resource against authoritative provider state without affecting the human legs.
 
+- Given attachment or removal is requested, when the service performs an external media operation, then its assistant-only resource identity and intent are recoverable before the effect. If the outcome is uncertain, report pending/unknown rather than success or absence; reconcile the same resource without blind duplicate creation.
+- Given a participation controller restarts or loses authority, when recovery runs, then close AI media, reconcile only the assistant's resources and report ended only after absence is verified. Do not remove human media or require human redial. Reattachment is allowed only after prior effects and access are safely settled and fresh authorization is verified.
+
 **Scope.** Native agent media leg, optional conference control, negotiated media and capability reporting. No mandatory LiveKit, WebRTC, standard IMS conference or named media backend. Excludes an in-house carrier MRF, universal codec support or handset certification.
 
 ## Hierarchy

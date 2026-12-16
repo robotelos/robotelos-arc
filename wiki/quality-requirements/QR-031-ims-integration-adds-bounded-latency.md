@@ -4,7 +4,7 @@ type: quality-requirement
 title: "IMS integration adds bounded latency"
 status: draft
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-16
 sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]"]
 related: []
 tags: [quality-requirement]
@@ -42,6 +42,12 @@ testable: true
 - **Measure.** Reuse [[QR-010-voice-turns-answer-quickly]], [[QR-011-barge-in-stops-the-agent-at-once]] and [[QR-012-speech-is-understood-correctly]] using the native transport and its measured baseline. Report RTP jitter/loss, human media latency, audio gaps and end-of-speech to first audible response. Do not equate media readiness with AI answer latency.
 
 **Benchmark protocol.** Report topology, codec, packetization, hardware, software versions, network conditions, warm/cold state, concurrency and sample counts (proposed minimum 100 attempts per steady-state profile). Include failures/timeouts and separate successful latency distributions; a fast error does not pass. Measure idle and increasing load, with declared admission limits; production budgets and capacity are pending operator validation.
+
+## Scenario D — durable control without per-packet persistence
+
+- **Stimulus.** Exercise ordinary setup and active voice under concurrent calls, ownership renewal, reconciliation and slow/unavailable participation storage.
+- **Response.** Ordinary call forwarding does not wait on participation DB, speech or model services; real-time packet handling uses bounded in-memory state, not synchronous per-packet durable writes. Durable admission/ownership/permission transitions remain separate. On authority expiry close AI media.
+- **Measure.** Apply existing scenario A–C latency and error measures under matched load. Report ownership/DB operation latency separately, plus packet pacing/jitter/loss, queue bounds and media-only versus AI-response latency. Verify no per-packet DB dependency and no AI allocation for ordinary inactive calls. No new numerical SLA.
 
 **Applies to.** [[FR-112-invite-a-personal-agent-into-an-ongoing-call]], [[FR-114-join-and-leave-with-native-telephony-media]].
 

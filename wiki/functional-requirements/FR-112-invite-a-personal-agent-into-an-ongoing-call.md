@@ -4,7 +4,7 @@ type: functional-requirement
 title: "Invite a personal agent into an ongoing call"
 status: draft
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-16
 sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]"]
 related: []
 tags: [functional-requirement]
@@ -40,6 +40,8 @@ All mandatory end-to-end scenarios pass: ordinary call without AI; authorized jo
 - Given the same established call, when the subscriber explicitly requests their assistant and the required participation permissions are satisfied, then the assistant is identified to the participants and can hear and speak in the call.
 - Given the assistant is active, when the subscriber dismisses it, then the assistant stops participating and both humans can continue the same call without redialing.
 - Given the human call ends, when teardown is observed, then the assistant's participation ends; authorized durable work follows [[FR-115-continue-authorized-work-after-the-call]].
+
+- Given activation is pending or a participation controller fails, when the subscriber retries or dismisses the assistant through an authenticated channel, then the service returns the same logical participation status or an explicit pending/unavailable result, never starts a duplicate assistant, and preserves the human call. A fresh authorized invitation after safe cleanup may start a new participation. Seamless recovery of the interrupted AI speech is not required in the initial profile.
 
 **Scope.** One personal assistant invited into a supported two-person call; excludes arbitrary call interception, a full IMS core/MMTel replacement and multi-assistant coordination.
 

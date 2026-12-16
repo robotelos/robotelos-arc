@@ -4,7 +4,7 @@ type: quality-requirement
 title: "Call audio and private agent data remain authorized"
 status: draft
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-16
 sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]"]
 related: []
 tags: [quality-requirement]
@@ -40,6 +40,12 @@ testable: true
 - **Stimulus.** Request private calendar/email/credentials, attempt privileged actions or ask the assistant to repeat private results in the conference.
 - **Response.** Keep mixed speech outside the privileged owner-command path. Use a scoped shared-speech session and enforce audience authorization before TTS/captions. Keep private owner-context output on the authenticated channel. Test synthetic private fixtures returned by the same agent and late events after dismissal.
 - **Measure.** Zero secret/private fixtures in unauthorized audio, captions, UI, logs or traces; zero privileged actions without the required grant/approval across deterministic adversarial scenarios. Default product telemetry retains no raw audio or sensitive transcript payloads. Audio participation consent is distinct from recording/retention consent.
+
+## Scenario D — stale controller and independent leases
+
+- **Stimulus.** Concurrent activation on two replicas; owner partition or expiry; delayed membership/revocation event, old-generation replay, stale owner attempts to renew, open media or mutate provider resources; permission expires while ownership remains valid (and vice versa).
+- **Response.** At most one logically authorized participation owner; both ownership and current permission are required for media. Reject stale generations/epochs, close local gate and prevent unsafe external mutations/overlap. A new owner reconciles prior effects and re-verifies call membership/consent before reopening. If the provider cannot enforce safe fencing or isolation, quarantine and fail closed.
+- **Measure.** Zero unauthorized joins or duplicate live assistant legs; zero stale writes/effects affecting current resources; zero new frames admitted after acknowledged gate closure; no stale renewal extending either lease. Record local expiry margin, event-to-gate closure and actual provider gate/cleanup separately, including already-transmitted audio. No guarantee of instantaneous remote recall. Test both durable records and independent media observations.
 
 **Applies to.** [[FR-113-authorize-and-bind-a-personal-agent]], [[FR-115-continue-authorized-work-after-the-call]], [[QR-003-tenant-isolation]], [[QR-004-the-model-cannot-grant-authority]], [[QR-014-no-secrets-or-payloads-in-telemetry]].
 

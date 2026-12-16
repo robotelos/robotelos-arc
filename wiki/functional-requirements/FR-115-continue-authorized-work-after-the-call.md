@@ -4,7 +4,7 @@ type: functional-requirement
 title: "Continue authorized work after the call"
 status: draft
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-16
 sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]"]
 related: []
 tags: [functional-requirement]
@@ -40,6 +40,8 @@ All cross-channel continuation scenarios preserve authorized goal/effect identit
 - Given an authenticated permitted client reconnects after the call, when it opens the authorized conversation, then committed progress and pending approvals/results are available without repeating completed effects.
 - Given the outstanding action has only call-scoped authority, expired consent or needs additional approval, when a new effect is authorized or dispatched, including a retry after the call, then the engine checks the authority for that operation. An already dispatched effect keeps its operation identity and is reconciled if its outcome is uncertain.
 - Given the other caller has no permission to the subscriber's personal conversation, when they attempt to resume it in another channel, then access is refused.
+
+- Given a controller or voice worker crashes during participation, when the assistant media session is safely detached or recovered, then the same accepted work and operation identities remain available; continuation is subject to the original durable authority, not to the lifetime or ownership of the voice worker. A fresh invitation does not repeat completed effects.
 
 **Scope.** Durable work and authorized conversation continuity; does not require restoring live SIP/media sessions after hang-up or retaining call recordings.
 
