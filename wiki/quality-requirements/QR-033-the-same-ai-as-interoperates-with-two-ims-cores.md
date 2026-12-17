@@ -4,7 +4,7 @@ type: quality-requirement
 title: "The same AI AS interoperates with two IMS cores"
 status: draft
 created: 2026-12-12
-updated: 2026-12-16
+updated: 2026-12-17
 sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]"]
 related: []
 tags: [quality-requirement]
@@ -27,7 +27,7 @@ The same applicable media participation contract tests must be reusable against 
 
 - **Source.** Network integrator.
 - **Stimulus.** Deploy the same version of the Robotelos AI AS and voice gateway against another independently implemented IMS.
-- **Environment.** Two independent pinned IMS implementations with provisioned subscriber iFC, a declared common profile and equivalent endpoints. Kamailio IMS is the initial candidate. Qualify OpenSIPS IMS CE or another independent candidate with originating and terminating ISC invocation and service-chain return traces before counting it. Asterisk or another external media server may supply lab conferencing; state exactly which interface was used.
+- **Environment.** Two independent pinned IMS implementations with provisioned subscriber iFC, a declared common profile and equivalent endpoints. Kamailio IMS is the initial candidate. The second one is not chosen: OpenSIPS IMS CE is deferred since 2026-12-17, so this requirement stays open. Qualify any second candidate with originating and terminating ISC invocation and service-chain return traces before counting it. Asterisk or another external media server may supply lab conferencing; state exactly which interface was used.
 - **Response.** Configure network addresses, trust, service profile and provider adapters without editing the shared AI AS, voice session or agent engine; run the same black-box scenarios.
 - **Measure.** Same AS and voice-gateway artifact versions/digests pass 100% of the mandatory common-profile scenarios on both IMS implementations: originating and terminating ISC invocation and correct return to the service chain; A–B call established before AI activation; authorized agent join and bidirectional media; removal and continued A–B audio; hang-up cleanup; unauthorized activation rejected; AI-side failure isolation. Native profile starts with no LiveKit server, no WebRTC and no named commercial TAS/AI service. Capture SIP traces, media assertions, exact configuration differences and adapter-specific changes. A missing second qualifying core or an unsupported mandatory scenario leaves the portability gate open. Hand-written SIP routing can be used for a simulation report.
 
