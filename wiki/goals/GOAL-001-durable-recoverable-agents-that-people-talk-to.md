@@ -4,8 +4,8 @@ type: goal
 title: "An open-source platform for purposeful AI agents"
 status: draft
 created: 2026-12-08
-updated: 2026-12-16
-sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]","[[raw/sources/SRC-012-goal-readability-and-architecture-review]]","[[raw/sources/SRC-014-persistent-personal-assistant-experience]]"]
+updated: 2026-12-17
+["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]","[[raw/sources/SRC-012-goal-readability-and-architecture-review]]","[[raw/sources/SRC-014-persistent-personal-assistant-experience]]","[[raw/sources/SRC-016-carrier-multimedia-communications]]"]
 related: ["[[STK-001-core-maintainer]]", "[[DT-001-run]]", "[[DT-002-effect]]", "[[DT-003-task]]"]
 tags: [goal]
 stereotype: vision
@@ -27,6 +27,8 @@ Inspired by autonomous robotics, Robotelos combines AI reasoning with determinis
 
 A Control Plane manages the lifecycle; distributed Data Planes execute work and support native text, real-time voice, files and generative UI. Organizations control their agents, data, models and infrastructure. Kubernetes is a supported option; standalone, cloud, on-premises and edge hosting are target profiles.
 
+**Carrier communications mission.** Operators and integrators can offer developer-friendly AI and human multimedia communication over native telephone, browser and mobile app. Web users need no personal number or SIM. Authorized participants, external human handover and durable context are supported through qualified network/media providers without a mandatory communications vendor. The target reuses carrier infrastructure rather than replacing it and excludes a contact center or full media platform. See [[GOAL-023-programmable-carrier-multimedia-access]] and [[GOAL-024-reliable-external-human-handover]].
+
 **Example.** An organization builds a personal assistant that remembers authorized preferences, reacts to a cancelled reservation, coordinates specialist agents and asks for approval through a different device, without losing the original goal.
 
 ## Objectives by strategic area
@@ -35,6 +37,7 @@ A Control Plane manages the lifecycle; distributed Data Planes execute work and 
 - **Purposeful autonomy and intelligence:** [[GOAL-007-planner-quality-proven-with-small-models|Reliable planning with resource-efficient AI models]]; [[GOAL-009-agents-reliably-achieve-desired-outcomes|Reliable achievement of desired outcomes]]; [[GOAL-010-agents-proactively-fulfill-ongoing-responsibilities|Proactive fulfillment of ongoing responsibilities]]; [[GOAL-011-reliable-and-cost-efficient-agent-intelligence|High-quality agent outcomes with efficient model reasoning]]; [[GOAL-018-persistent-agent-identity-memory-and-context|Persistent agent identity, memory and context]]; [[GOAL-019-accountable-collaboration-between-specialized-agents|Accountable collaboration between specialized agents]].
 - **Durable execution:** [[GOAL-002-no-accepted-work-lost-no-effect-duplicated|Reliable recovery without lost work or duplicate effects]].
 - **Multimodal interaction:** [[GOAL-003-continue-any-conversation-on-any-client|Consistent interaction state across devices and clients]]; [[GOAL-006-voice-conversations-as-reliable-as-text|Reliable, low-latency voice interaction]]; [[GOAL-012-seamless-native-multimodal-agent-experiences|Seamless multimodal interaction across channels]]; [[GOAL-021-continuous-and-proactive-personal-assistant-experience]].
+- **Carrier communications:** [[GOAL-023-programmable-carrier-multimedia-access]]; [[GOAL-024-reliable-external-human-handover]].
 - **Portable and efficient infrastructure:** [[GOAL-005-install-and-run-fully-self-hosted|Self-hosting on infrastructure the organization controls]]; [[GOAL-013-infrastructure-and-provider-independence|Portable agents across infrastructure and AI providers]]; [[GOAL-015-economical-operation-at-scale|Resource-efficient operation at scale]].
 - **Security, governance and operations:** [[GOAL-004-tenants-never-see-each-other|Secure isolation between tenants]]; [[GOAL-014-autonomy-remains-under-human-and-organizational-control|Human and organizational control over autonomous actions]]; [[GOAL-020-operational-transparency-and-safe-intervention|Operational transparency and safe intervention]].
 

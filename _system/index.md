@@ -63,6 +63,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[undefined]] Operational transparency and safe intervention
 - [[GOAL-021-continuous-and-proactive-personal-assistant-experience]] Continuous and proactive personal assistant experience
 - [[GOAL-022-personalize-shared-agent-definitions-at-scale]] Personalize shared agent definitions at scale
+- [[GOAL-023-programmable-carrier-multimedia-access]] programmable carrier multimedia access
+- [[GOAL-024-reliable-external-human-handover]] reliable external human handover
 
 ## Stakeholders
 
@@ -236,6 +238,12 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[FR-139-preserve-represented-principal-through-execution]] Preserve represented principal through execution
 - [[FR-140-resolve-principal-bound-resources-with-current-authority]] Resolve principal-bound resources with current authority
 - [[FR-141-manage-personal-assistant-preferences]] Manage personal assistant preferences
+- [[FR-142-provide-programmable-multimedia-communication]] provide programmable multimedia communication
+- [[FR-143-enable-numberless-web-and-app-access]] enable numberless web and app access
+- [[FR-144-invite-participants-and-negotiate-media]] invite participants and negotiate media
+- [[FR-145-transfer-to-external-human-services]] transfer to external human services
+- [[FR-146-preserve-authorized-context-across-communication-links]] preserve authorized context across communication links
+- [[FR-147-expose-communication-capabilities-through-public-apis]] expose communication capabilities through public apis
 
 ## Quality requirements
 
@@ -286,6 +294,11 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[QR-045-assistant-upgrades-preserve-accepted-work]] Assistant upgrades preserve accepted work
 - [[QR-046-personalization-is-isolated-and-reproducible]] Personalization is isolated and reproducible
 - [[QR-047-personalization-does-not-multiply-deployments]] Personalization does not multiply deployments
+- [[QR-048-numberless-access-and-identity-reuse-remain-isolated]] numberless access and identity reuse remain isolated
+- [[QR-049-handover-is-confirmed-and-recoverable]] handover is confirmed and recoverable
+- [[QR-050-communication-failure-domains-remain-isolated]] communication failure domains remain isolated
+- [[QR-051-multimedia-meets-profile-quality-and-capacity-budgets]] multimedia meets profile quality and capacity budgets
+- [[QR-052-communication-profiles-are-portable-and-independently-qualified]] communication profiles are portable and independently qualified
 
 ## Constraints
 
@@ -300,6 +313,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[CON-009-credential-values-stay-in-the-fleet-trust-zone]] Credential values stay in the fleet trust zone
 - [[CON-010-one-logical-agent-rollout-mechanism]] One logical agent rollout mechanism
 - [[CON-011-logical-agent-delivery-is-kubernetes-independent]] Logical agent delivery is Kubernetes independent
+- [[CON-012-no-internal-contact-center-or-general-media-platform]] no internal contact center or general media platform
 
 ## Resources
 
@@ -331,6 +345,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SOL-015-dependency-aware-agent-progressive-delivery]] Dependency-aware agent progressive delivery
 - [[SOL-016-persistent-agent-centric-interaction-and-proactive-communication]] Persistent agent-centric interaction and proactive communication
 - [[SOL-017-principal-aware-agent-instance-resolution]] Principal-aware agent instance resolution
+- [[SOL-018-carrier-multimedia-communication-and-external-handover]] carrier multimedia communication and external handover
 
 ## Building blocks
 
@@ -459,3 +474,4 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-013-dependency-aware-agent-delivery]] Dependency-aware agent delivery (owner direction and issue 450)
 - [[SRC-014-persistent-personal-assistant-experience]] Persistent personal assistant experience research and owner direction
 - [[SRC-015-principal-aware-shared-agent-definitions]] Principal-aware shared agent definitions and owner direction
+- [[SRC-016-carrier-multimedia-communications]] Carrier multimedia communications and numberless access
