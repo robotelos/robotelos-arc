@@ -4,7 +4,7 @@ type: solution-strategy
 title: "Standards-based IMS assistant with external media"
 status: draft
 created: 2026-12-12
-updated: 2026-12-16
+updated: 2026-12-17
 sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]","[[raw/sources/SRC-015-principal-aware-shared-agent-definitions]]"]
 related: []
 tags: [solution-strategy]
@@ -73,7 +73,7 @@ The IMS core, SIP signaling engine, conference/MRF provider and audio transport 
 
 ### 1. Network service control — [[FR-116-integrate-the-ai-service-into-an-ims-network]], [[CON-007-native-ims-does-not-require-a-vendor-ai-platform]]
 
-Keep Kamailio as a reference IMS and optional edge proxy. The AS uses standardized ISC/SIP with qualified cores. The operator owns iFC, service ordering and routing. Keep core-specific diagnostics and lab provisioning outside the AS. Preserve the service-chain continuation context at the protocol boundary, and keep subscriber trust, optional Diameter Sh and deployment-specific routing within the integration profile or its narrowly scoped adapters. A commercial S-CSCF can connect directly once its profile is qualified.
+Keep Kamailio as a reference IMS and optional edge proxy. The [Docker Compose lab](https://github.com/robotelos/robotelos/blob/main/deploy/ims-lab/README.md) with Kamailio and PyHSS is the reference lab for local development, integration and end-to-end tests. None of its components is a mandatory production dependency, and a passed lab run is no carrier-grade qualification. The AS uses standardized ISC/SIP with qualified cores. The operator owns iFC, service ordering and routing. Keep core-specific diagnostics and lab provisioning outside the AS. Preserve the service-chain continuation context at the protocol boundary, and keep subscriber trust, optional Diameter Sh and deployment-specific routing within the integration profile or its narrowly scoped adapters. A commercial S-CSCF can connect directly once its profile is qualified.
 
 Use ISC/SIP (3GPP TS 23.228, 24.229) with operator-provisioned iFC, originating and terminating profiles and explicit service-chain return. A normal call must work without starting a speech or agent session. For each direction, verify eligibility, downstream service-chain return and the configured S-CSCF behavior when the optional AS is unavailable at initial invocation. Keep established signaling ownership during drain. Capture exclusion of emergency/bypass traffic in the lab profile. iFC invokes a service at setup; it does not grant arbitrary access to established calls.
 
@@ -123,7 +123,7 @@ AI-only faults must not terminate the human call; shared IMS/MRF/in-path AS fail
 |---|---|
 | Native transport and deterministic tests | SIPp/synthetic PCM fixtures, existing voice test harness, speech mocks and no mandatory LiveKit server. |
 | Conference feature | Asterisk ARI bridges and externalMedia in containers: establish A–B before join, prove speech both ways, remove AI and preserve human audio. This is SIP/media proof only. |
-| IMS service integration | Kamailio IMS with provisioned HSS/iFC and real service-chain invocation/return, both call directions, bypass and selected mid-call conversion with correlated leg traces. Qualify OpenSIPS IMS CE or another independent IMS with originating and terminating iFC/ISC traces. Repeat the common profile with identical AS/voice artifacts after qualification. |
+| IMS service integration | Kamailio IMS with provisioned HSS/iFC and real service-chain invocation/return, both call directions, bypass and selected mid-call conversion with correlated leg traces. OpenSIPS IMS CE is deferred. Once a second independent IMS is chosen, qualify it with originating and terminating iFC/ISC traces and repeat the common profile with identical AS/voice artifacts. |
 | Operational and negative cases | Fault injection including failed replacement/re-INVITE and ownership conflicts, authorization and audience tests, RTP timing, active signaling under AI saturation, load, draining and cleanup; compare baseline and report unsupported scenarios. |
 | Optional carrier/mobile validation | Open5GS with appropriate RAN/UE setup, independent external media provider, then authorized carrier lab. Distinguish MRF portability from IMS core portability and handset/VoLTE/VoNR compliance. |
 
