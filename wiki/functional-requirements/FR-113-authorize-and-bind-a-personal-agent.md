@@ -5,7 +5,7 @@ title: "Authorize and bind a personal agent"
 status: draft
 created: 2026-12-12
 updated: 2026-12-16
-sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]"]
+sources: ["[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]","[[raw/sources/SRC-015-principal-aware-shared-agent-definitions]]"]
 related: []
 tags: [functional-requirement]
 stereotype: agile
@@ -46,6 +46,8 @@ Zero unauthorized activations or disclosures in the defined negative cases; at m
 - Given a former controller, expired permission or stale membership/consent event, when it attempts to renew or reopen participation, then it cannot authorize new audio or change the current participation. If current call membership or authorization cannot be verified, refuse new media until fresh authority is established.
 
 **Scope.** Subscriber-to-principal binding and permission enforcement; no implicit grant from call membership, caller ID, speech attribution or consent to participate. Retention/recording permission is separate.
+
+**Shared concierge acceptance.** Given verified operator subscriber-to-principal binding and trusted live call membership, when either eligible participant requests their concierge, resolve the shared definition and that principal's existing logical instance, authorized revision and audience. No per-person definition or caller-ID-only lookup. A grant binds the represented principal, actor, instance, current call generation and consent. Refuse ambiguous, stale or revoked mappings. See [[FR-137-serve-personalized-instances-from-shared-agent-definitions]] and [#647](https://github.com/robotelos/robotelos/issues/647).
 
 ## Hierarchy
 

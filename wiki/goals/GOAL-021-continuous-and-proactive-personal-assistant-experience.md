@@ -5,7 +5,7 @@ title: "Continuous and proactive personal assistant experience"
 status: draft
 created: 2026-12-16
 updated: 2026-12-16
-sources: ["[[raw/sources/SRC-014-persistent-personal-assistant-experience]]"]
+sources: ["[[raw/sources/SRC-014-persistent-personal-assistant-experience]]","[[raw/sources/SRC-015-principal-aware-shared-agent-definitions]]"]
 related: ["[[GOAL-003-continue-any-conversation-on-any-client]]","[[GOAL-010-agents-proactively-fulfill-ongoing-responsibilities]]","[[GOAL-012-seamless-native-multimodal-agent-experiences]]","[[GOAL-018-persistent-agent-identity-memory-and-context]]","[[FR-126-provide-a-persistent-personal-assistant-interaction-profile]]"]
 tags: [goal]
 stereotype: objective
@@ -29,6 +29,8 @@ horizon:
 **Example.** A user starts dinner planning and a report, checks an unrelated question, closes the app, receives an update, and later resumes the same assistant on a phone.
 
 **Parent.** [[GOAL-001-durable-recoverable-agents-that-people-talk-to]].
+
+**Shared-definition extension.** The same personalized instance is discovered across authenticated channels, including IMS. The definition and revision may be shared across many principals; private state and audience remain isolated. See [[GOAL-022-personalize-shared-agent-definitions-at-scale]].
 
 ## Impact
 

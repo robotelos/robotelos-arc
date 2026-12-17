@@ -5,7 +5,7 @@ title: "Discover the same assistant and resume its primary conversation"
 status: draft
 created: 2026-12-16
 updated: 2026-12-16
-sources: ["[[raw/sources/SRC-014-persistent-personal-assistant-experience]]"]
+sources: ["[[raw/sources/SRC-014-persistent-personal-assistant-experience]]","[[raw/sources/SRC-015-principal-aware-shared-agent-definitions]]"]
 related: ["[[FR-014-attach-a-client-to-a-running-conversation-with-snapshot-and]]","[[FR-113-authorize-and-bind-a-personal-agent]]"]
 tags: [functional-requirement, issue-593]
 stereotype: agile
@@ -33,6 +33,8 @@ Issue: [robotelos#593](https://github.com/robotelos/robotelos/issues/593).
 - Two authenticated devices concurrently resolve or initialize the same logical assistant; both receive the same primary logical interaction address.
 - After clearing local storage or reconnecting, the principal finds the assistant, authorized history and activities; another same-account principal cannot discover private state.
 - Session, group and task-oriented interactions remain available; the personal profile is opt-in. No requirement for a permanently allocated runtime.
+
+**Shared definition acceptance.** Given two eligible principals resolve the same concierge definition, each discovers their distinct logical assistant; concurrent devices of one principal resolve the same instance. Neither creates a per-person definition or deployment. See [[FR-137-serve-personalized-instances-from-shared-agent-definitions]].
 
 ## Hierarchy
 

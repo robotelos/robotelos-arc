@@ -5,7 +5,7 @@ title: "Long-lived assistants remain efficient and portable"
 status: draft
 created: 2026-12-16
 updated: 2026-12-16
-sources: ["[[raw/sources/SRC-014-persistent-personal-assistant-experience]]"]
+sources: ["[[raw/sources/SRC-014-persistent-personal-assistant-experience]]","[[raw/sources/SRC-015-principal-aware-shared-agent-definitions]]"]
 related: ["[[QR-026-idle-logical-agents-consume-no-dedicated-execution-compute]]"]
 tags: [quality-requirement]
 dimensions: ["efficient","flexible"]
@@ -32,3 +32,5 @@ testable: false
 **Tensions.** Reliability and personalization must respect authorization, resource limits and retention.
 
 > [!note] Draft quality scenario; proposed criteria are not measured results or approved SLOs. Reference fixtures and performance budgets require review.
+
+The shared-definition cardinality and personalization load scenario is specified separately in [[QR-047-personalization-does-not-multiply-deployments]].

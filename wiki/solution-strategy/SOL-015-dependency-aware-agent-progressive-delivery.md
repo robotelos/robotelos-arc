@@ -4,8 +4,8 @@ type: solution-strategy
 title: "Dependency-aware agent progressive delivery"
 status: draft
 created: 2026-12-12
-updated: 2026-12-15
-sources: ["[[raw/sources/SRC-013-dependency-aware-agent-delivery]]"]
+updated: 2026-12-16
+sources: ["[[raw/sources/SRC-013-dependency-aware-agent-delivery]]","[[raw/sources/SRC-015-principal-aware-shared-agent-definitions]]"]
 related: []
 tags: [solution-strategy]
 drivers: ["[[GOAL-008-organizations-own-the-entire-agent-lifecycle]]","[[QR-023-effective-revision-reproducibility]]","[[QR-024-dependency-reconciliation-converges-after-faults]]","[[QR-035-credential-revocation-overrides-pinned-revisions]]","[[QR-036-rollout-evidence-is-current-and-sufficient]]","[[QR-037-dependency-updates-do-not-slow-execution-admission]]","[[QR-038-dependency-provenance-is-auditable-without-secret-values]]","[[CON-010-one-logical-agent-rollout-mechanism]]","[[CON-011-logical-agent-delivery-is-kubernetes-independent]]","[[CON-009-credential-values-stay-in-the-fleet-trust-zone]]","[[QR-039-scalable-dependency-updates]]","[[QR-040-confidential-deployment-metadata]]","[[GOAL-017-continuous-evidence-based-agent-improvement]]","[[GOAL-013-infrastructure-and-provider-independence]]","[[GOAL-014-autonomy-remains-under-human-and-organizational-control]]","[[GOAL-015-economical-operation-at-scale]]","[[GOAL-020-operational-transparency-and-safe-intervention]]"]
@@ -89,3 +89,7 @@ Neither connections nor credentials get their own rollout controllers. The opera
 3. Complete typed transitive impact, continuous analysis and safe remediation. Then finish retention, surface parity and separate serving/fan-out benchmarks.
 
 The [implementation plan](https://github.com/robotelos/robotelos/blob/8a2e832ae41dc6bee5f94ee9d8574819fe608c37/docs/architecture/dependency-aware-agent-delivery-plan.md) contains the code review, task list, upgrade path and test traceability. Progress is tracked in [implementation issue 450](https://github.com/robotelos/robotelos/issues/450). [[SOL-007-immutable-releases-delivered-as-desired-state]] records prior architecture. [[ISS-001-align-agent-delivery-adrs-with-owner-direction]] and [[ISS-002-confirm-effective-revision-and-quality-targets]] track outstanding authority and design choices. This strategy is target, not a delivery claim.
+
+## Principal-bound runtime resources (proposed clarification)
+
+The shared concierge requires a distinction between immutable deployment dependencies and personal resource slots resolved under current principal authority. Slot contract, shared provider and deployment binding changes retain AgentRollout. Personal preference and personal authorization changes do not create a deployment revision. Record nonsecret execution context and binding references where needed; revocation wins. [#642](https://github.com/robotelos/robotelos/issues/642) and [#645](https://github.com/robotelos/robotelos/issues/645) must reconcile this with #450 and ADR 0025/0049 before implementation; this draft does not override accepted ADRs. See [[SOL-017-principal-aware-agent-instance-resolution]].

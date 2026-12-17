@@ -5,7 +5,7 @@ title: "Continue personal work across modalities and channels"
 status: draft
 created: 2026-12-16
 updated: 2026-12-16
-sources: ["[[raw/sources/SRC-014-persistent-personal-assistant-experience]]"]
+sources: ["[[raw/sources/SRC-014-persistent-personal-assistant-experience]]","[[raw/sources/SRC-015-principal-aware-shared-agent-definitions]]"]
 related: ["[[FR-007-talk-to-agents-by-voice]]","[[FR-014-attach-a-client-to-a-running-conversation-with-snapshot-and]]","[[FR-065-expose-execution-artifacts-and-evidence-in-a-secure-workspac]]","[[FR-112-invite-a-personal-agent-into-an-ongoing-call]]","[[FR-113-authorize-and-bind-a-personal-agent]]"]
 tags: [functional-requirement, issue-598]
 stereotype: agile
@@ -33,6 +33,8 @@ Issue: [robotelos#598](https://github.com/robotelos/robotelos/issues/598).
 - A voice-started goal can be continued via text and an authorized approval card; ending the call does not cancel accepted work.
 - Files, artifacts and interactive surfaces remain accessible to authorized clients after reconnect, with accessible fallback for unsupported capabilities.
 - Channel binding verifies identity and audience; private personal context is never implicitly injected into group calls or other external channels.
+
+**Shared concierge acceptance.** Authenticated web/mobile and qualified IMS interactions resolve the same logical instance and compatible personal preferences. A call may restrict capabilities and audience without creating a new personal identity. See [[FR-139-preserve-represented-principal-through-execution]].
 
 ## Hierarchy
 

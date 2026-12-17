@@ -5,7 +5,7 @@ title: "Persistent agent-centric interaction and proactive communication"
 status: draft
 created: 2026-12-16
 updated: 2026-12-16
-sources: ["[[raw/sources/SRC-014-persistent-personal-assistant-experience]]"]
+sources: ["[[raw/sources/SRC-014-persistent-personal-assistant-experience]]","[[raw/sources/SRC-015-principal-aware-shared-agent-definitions]]"]
 related: ["[[SOL-010-conversations-as-a-durable-journal-with-live-delivery]]","[[SOL-012-the-goal-manager-reconciles-supervises-and-verifies-goals-in]]","[[SOL-013-workload-specific-isolation-and-trusted-capability-enforcement]]","[[SOL-015-dependency-aware-agent-progressive-delivery]]"]
 tags: [solution-strategy]
 drivers: ["[[GOAL-021-continuous-and-proactive-personal-assistant-experience]]","[[GOAL-018-persistent-agent-identity-memory-and-context]]","[[GOAL-010-agents-proactively-fulfill-ongoing-responsibilities]]","[[GOAL-014-autonomy-remains-under-human-and-organizational-control]]","[[QR-041-responsive-conversations-during-background-work]]","[[QR-042-reliable-offline-updates-and-activity-attribution]]","[[QR-043-long-lived-assistants-remain-efficient-and-portable]]","[[QR-044-personal-context-and-notifications-respect-user-control]]","[[QR-045-assistant-upgrades-preserve-accepted-work]]"]
@@ -50,3 +50,7 @@ Map [[QR-041-responsive-conversations-during-background-work]] to listener respo
 ## Trade-offs and open decisions
 
 One literal endless journal simplifies UX but increases retention/replay costs and conflicts with existing release pinning; prefer stable address with explicit segmentation or eligible new-run selection, chosen by ADR. A single assistant identity may reuse existing binding instead of adding a resource type. Keep message durability separate from physical notification delivery. Bounded deterministic trigger matching is preferred to continuous LLM monitoring; broad contextual opportunity discovery remains optional later work. Memory and notification retention, channel security, release eligibility, concern admission, budgets and reference quality thresholds need owner review. No claimed change to accepted ADRs.
+
+## Principal-scoped shared definition
+
+[[SOL-017-principal-aware-agent-instance-resolution]] defines the generic admission, personalization and authority contract consumed by this personal interaction profile. [#593](https://github.com/robotelos/robotelos/issues/593) remains responsible for stable address and release selection; [#640](https://github.com/robotelos/robotelos/issues/640) owns shared-definition context resolution. No per-customer authored definition or idle deployment.
