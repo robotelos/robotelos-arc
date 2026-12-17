@@ -4,8 +4,8 @@ type: context
 title: Robotelos platform scope
 status: draft
 created: 2026-12-08
-updated: 2026-12-15
-sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]","[[raw/sources/SRC-007-robotelos-external-integrations-2026-12-08]]","[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]"]
+updated: 2026-12-17
+["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]","[[raw/sources/SRC-007-robotelos-external-integrations-2026-12-08]]","[[raw/sources/SRC-010-vendor-neutral-ims-assistant-issue-449]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]","[[raw/sources/SRC-016-carrier-multimedia-communications]]"]
 related: []
 tags: [context]
 kind: business
@@ -23,6 +23,8 @@ user roles' `provides:`/`receives:` edges; not hand-maintained here.
 
 **Planned extension.** [[FR-112-invite-a-personal-agent-into-an-ongoing-call]] adds a standards-based AI IMS AS and native media adapter; no mandatory vendor AI platform or WebRTC for telephony. See [[SOL-014-standards-based-ims-assistant-with-external-media]]. No IMS external-interface page is claimed until the channel gateway exists, consistent with the earlier source.
 
+**Carrier communications target.** Numberless browser/app access, native phone, authorized multimedia participation and external human handover. Separate transport, agent authority and external media/contact center. Audio first; optional video/data and operator profiles require qualification. External provider interface pages follow when concrete integrations are established.
+
 **Out of scope.**
 - Reimplementing a consensus system, Kubernetes, an agent SDK or a sandbox.
 - A general workflow visual editor.
@@ -30,7 +32,8 @@ user roles' `provides:`/`receives:` edges; not hand-maintained here.
 - Atomic rollback across external vendors.
 - A dedicated process or Kubernetes Pod per execution by default.
 - Wire compatibility with another product's client/server contract.
-- Replacing the operator's IMS core, general MMTel TAS or full MRF.
+- Replacing the operator's IMS core, general MMTel TAS or full MRF/SFU.
+- Building a contact center, staff/queue routing, workforce management, human agent desktop or CRM.
 
 **External interfaces.** [[EIF-001-model-provider]], [[EIF-002-mcp-servers]], [[EIF-003-ai-assistant-mcp-client]], [[EIF-004-identity-provider]], [[EIF-005-secret-and-key-backend]], [[EIF-006-capability-provider]], [[EIF-007-livekit]], [[EIF-008-speech-provider]], [[EIF-009-agent-substrate]], [[EIF-010-telemetry-backend]], [[EIF-011-kubernetes-api]], [[EIF-012-container-registry]]. PostgreSQL is not among them: Robotelos owns its databases ([[DN-004-control-database]], [[DN-005-data-database]]).
 
