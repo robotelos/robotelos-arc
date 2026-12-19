@@ -820,6 +820,10 @@
     {
       "source": "raw/sources/SRC-016-carrier-multimedia-communications.md",
       "reason": "Owner direction in conversation and proposed product PR #697; not copied from a robotelos repository file."
+    },
+    {
+      "source": "raw/sources/SRC-017-personal-assistant-product-epic-and-daily-life-journeys.md",
+      "reason": "Owner direction and GitHub product epic/acceptance issues, not a copied repository file."
     }
   ],
   "known_gaps": [
