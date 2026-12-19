@@ -65,6 +65,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[GOAL-022-personalize-shared-agent-definitions-at-scale]] Personalize shared agent definitions at scale
 - [[GOAL-023-programmable-carrier-multimedia-access]] programmable carrier multimedia access
 - [[GOAL-024-reliable-external-human-handover]] reliable external human handover
+- [[GOAL-025-make-informed-everyday-decisions-with-trustworthy-research]] Make informed everyday decisions with trustworthy research
 
 ## Stakeholders
 
@@ -244,6 +245,9 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[FR-145-transfer-to-external-human-services]] transfer to external human services
 - [[FR-146-preserve-authorized-context-across-communication-links]] preserve authorized context across communication links
 - [[FR-147-expose-communication-capabilities-through-public-apis]] expose communication capabilities through public apis
+- [[FR-148-research-current-information-with-verifiable-sources]] Research current information with verifiable sources
+- [[FR-149-compare-eligible-offers-and-their-total-costs]] Compare eligible offers and their total costs
+- [[FR-150-prepare-owner-controlled-handoffs-for-external-tasks]] Prepare owner-controlled handoffs for external tasks
 
 ## Quality requirements
 
@@ -299,6 +303,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[QR-050-communication-failure-domains-remain-isolated]] communication failure domains remain isolated
 - [[QR-051-multimedia-meets-profile-quality-and-capacity-budgets]] multimedia meets profile quality and capacity budgets
 - [[QR-052-communication-profiles-are-portable-and-independently-qualified]] communication profiles are portable and independently qualified
+- [[QR-053-research-results-support-accurate-and-reproducible-comparisons]] Research results support accurate and reproducible comparisons
 
 ## Constraints
 
@@ -314,6 +319,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[CON-010-one-logical-agent-rollout-mechanism]] One logical agent rollout mechanism
 - [[CON-011-logical-agent-delivery-is-kubernetes-independent]] Logical agent delivery is Kubernetes independent
 - [[CON-012-no-internal-contact-center-or-general-media-platform]] no internal contact center or general media platform
+- [[CON-013-personal-assistant-communicates-only-with-its-owner]] Personal assistant communicates only with its owner in this release scope
+- [[CON-014-first-personal-assistant-journeys-use-goal-task]] First personal assistant journeys use goal task
 
 ## Resources
 
@@ -475,3 +482,4 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-014-persistent-personal-assistant-experience]] Persistent personal assistant experience research and owner direction
 - [[SRC-015-principal-aware-shared-agent-definitions]] Principal-aware shared agent definitions and owner direction
 - [[SRC-016-carrier-multimedia-communications]] Carrier multimedia communications and numberless access
+- [[SRC-017-personal-assistant-product-epic-and-daily-life-journeys]] Personal assistant product epic and daily life acceptance journeys

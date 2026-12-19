@@ -4,8 +4,8 @@ type: goal
 title: "An open-source platform for purposeful AI agents"
 status: draft
 created: 2026-12-08
-updated: 2026-12-17
-["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]","[[raw/sources/SRC-012-goal-readability-and-architecture-review]]","[[raw/sources/SRC-014-persistent-personal-assistant-experience]]","[[raw/sources/SRC-016-carrier-multimedia-communications]]"]
+updated: 2026-12-19
+sources: ["[[raw/sources/SRC-001-robotelos-prd-2026-12-02]]","[[raw/sources/SRC-011-purposeful-autonomy-platform-vision]]","[[raw/sources/SRC-012-goal-readability-and-architecture-review]]","[[raw/sources/SRC-014-persistent-personal-assistant-experience]]","[[raw/sources/SRC-016-carrier-multimedia-communications]]","[[raw/sources/SRC-017-personal-assistant-product-epic-and-daily-life-journeys]]"]
 related: ["[[STK-001-core-maintainer]]", "[[DT-001-run]]", "[[DT-002-effect]]", "[[DT-003-task]]"]
 tags: [goal]
 stereotype: vision
@@ -34,7 +34,7 @@ A Control Plane manages the lifecycle; distributed Data Planes execute work and 
 ## Objectives by strategic area
 
 - **Agent lifecycle management:** [[GOAL-008-organizations-own-the-entire-agent-lifecycle|Productive development and operation across the agent lifecycle]]; [[GOAL-016-an-open-ecosystem-of-reusable-agent-capabilities|Reusable capabilities and open integrations]]; [[GOAL-017-continuous-evidence-based-agent-improvement|Continuous evaluation and improvement of customer-defined agents]].
-- **Purposeful autonomy and intelligence:** [[GOAL-007-planner-quality-proven-with-small-models|Reliable planning with resource-efficient AI models]]; [[GOAL-009-agents-reliably-achieve-desired-outcomes|Reliable achievement of desired outcomes]]; [[GOAL-010-agents-proactively-fulfill-ongoing-responsibilities|Proactive fulfillment of ongoing responsibilities]]; [[GOAL-011-reliable-and-cost-efficient-agent-intelligence|High-quality agent outcomes with efficient model reasoning]]; [[GOAL-018-persistent-agent-identity-memory-and-context|Persistent agent identity, memory and context]]; [[GOAL-019-accountable-collaboration-between-specialized-agents|Accountable collaboration between specialized agents]].
+- **Purposeful autonomy and intelligence:** [[GOAL-007-planner-quality-proven-with-small-models|Reliable planning with resource-efficient AI models]]; [[GOAL-009-agents-reliably-achieve-desired-outcomes|Reliable achievement of desired outcomes]]; [[GOAL-010-agents-proactively-fulfill-ongoing-responsibilities|Proactive fulfillment of ongoing responsibilities]]; [[GOAL-011-reliable-and-cost-efficient-agent-intelligence|High-quality agent outcomes with efficient model reasoning]]; [[GOAL-018-persistent-agent-identity-memory-and-context|Persistent agent identity, memory and context]]; [[GOAL-019-accountable-collaboration-between-specialized-agents|Accountable collaboration between specialized agents]]; [[GOAL-025-make-informed-everyday-decisions-with-trustworthy-research]].
 - **Durable execution:** [[GOAL-002-no-accepted-work-lost-no-effect-duplicated|Reliable recovery without lost work or duplicate effects]].
 - **Multimodal interaction:** [[GOAL-003-continue-any-conversation-on-any-client|Consistent interaction state across devices and clients]]; [[GOAL-006-voice-conversations-as-reliable-as-text|Reliable, low-latency voice interaction]]; [[GOAL-012-seamless-native-multimodal-agent-experiences|Seamless multimodal interaction across channels]]; [[GOAL-021-continuous-and-proactive-personal-assistant-experience]].
 - **Carrier communications:** [[GOAL-023-programmable-carrier-multimedia-access]]; [[GOAL-024-reliable-external-human-handover]].

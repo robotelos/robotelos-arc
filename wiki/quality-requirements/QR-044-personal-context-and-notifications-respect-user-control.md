@@ -4,9 +4,9 @@ type: quality-requirement
 title: "Personal context and notifications respect user control"
 status: draft
 created: 2026-12-16
-updated: 2026-12-16
-sources: ["[[raw/sources/SRC-014-persistent-personal-assistant-experience]]","[[raw/sources/SRC-015-principal-aware-shared-agent-definitions]]"]
-related: ["[[QR-003-tenant-isolation]]","[[QR-021-bounded-unattended-work]]","[[QR-027-revoked-or-stale-authority-cannot-authorize-new-effects]]"]
+updated: 2026-12-19
+sources: ["[[raw/sources/SRC-014-persistent-personal-assistant-experience]]","[[raw/sources/SRC-015-principal-aware-shared-agent-definitions]]","[[raw/sources/SRC-017-personal-assistant-product-epic-and-daily-life-journeys]]"]
+related: ["[[QR-003-tenant-isolation]]","[[QR-021-bounded-unattended-work]]","[[QR-027-revoked-or-stale-authority-cannot-authorize-new-effects]]","[[CON-013-personal-assistant-communicates-only-with-its-owner]]","[[FR-150-prepare-owner-controlled-handoffs-for-external-tasks]]"]
 tags: [quality-requirement]
 dimensions: ["secure","safe"]
 priority: must
@@ -34,3 +34,5 @@ testable: false
 > [!note] Draft quality scenario; proposed criteria are not measured results or approved SLOs. Reference fixtures and performance budgets require review.
 
 The concurrent principal personalization and resource-resolution scenario is specified in [[QR-046-personalization-is-isolated-and-reproducible]].
+
+**Personal profile scope.** Under [[CON-013-personal-assistant-communicates-only-with-its-owner]], include zero outbound third-party communications in the adversarial suite. Owner-approved structured actions and owner-directed notifications are distinct and independently authorized.
