@@ -1,13 +1,18 @@
 # Robotelos architecture and requirements
 
+> **This repository has moved.** The specification now lives in
+> [robotelos/robotelos, `architecture/arc`](https://github.com/robotelos/robotelos/tree/main/architecture/arc)
+> and is published at [robotelos.dev/architecture](https://robotelos.dev/architecture/).
+> Make changes there. This repository keeps the history, and
+> arc.robotelos.dev redirects each former page to its new address.
+
 This repository describes **what [Robotelos](https://github.com/robotelos/robotelos)
 must do and how it is built**, in a form you can read without opening the code.
 Robotelos is an open-source platform for the full AI agent lifecycle, from development and evaluation to deployment and operation. Its target is durable, goal-driven and proactive agents with native multimodal interaction, inspired by autonomous robotics and independent of a mandatory Kubernetes deployment.
 
 The carrier communications target adds numberless web/app access, native IMS, qualified multimedia participation and external CCaaS handover, without a mandatory communications vendor. See [SOL-018](wiki/solution-strategy/SOL-018-carrier-multimedia-communication-and-external-handover.md).
 
-**Browse it:** [arc.robotelos.dev](https://arc.robotelos.dev/)
-(rebuilt on every push to `main`).
+**Browse it:** [robotelos.dev/architecture](https://robotelos.dev/architecture/)
 
 ## Where to start
 
