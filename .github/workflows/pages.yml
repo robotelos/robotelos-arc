@@ -28,9 +28,9 @@ jobs:
       - name: Build the redirect pages
         run: redirects/build.sh public
       - name: Check that each new address answers
-        run: |
-          tail -n +2 redirects/routes.tsv | cut -f2 | sort -u |
-            xargs -P 4 -I{} sh -c 'curl -sSfL --retry 3 -o /dev/null "$1" || { echo "no answer: $1"; exit 1; }' _ {}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: redirects/check.sh
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request'
         with:
